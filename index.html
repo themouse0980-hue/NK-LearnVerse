@@ -424,6 +424,7 @@
     .ic-green { background: linear-gradient(135deg, #22c55e, #15803d); }
     .ic-pink { background: linear-gradient(135deg, #ec4899, #9d174d); }
     .ic-cyan { background: linear-gradient(135deg, #06b6d4, #0369a1); }
+    .ic-gold { background: linear-gradient(135deg, #f59e0b, #b45309); }
 
     .card h3 {
       font-size: 0.98rem;
@@ -755,7 +756,7 @@
           <span>Platforms</span>
         </div>
         <div class="stat-pill">
-          <strong>16+</strong>
+          <strong>23+</strong>
           <span>Active Servers</span>
         </div>
         <div class="stat-pill">
@@ -768,7 +769,7 @@
         <p><strong>NK Learn<span style="color:#4dff1a;">Verse</span></strong> — One Place, Unlimited Learning 🚀</p>
         <div class="quick-btns">
           <button class="btn-green" onclick="switchPage('courses')">Start Learning →</button>
-          <button class="btn-outline" onclick="switchPage('math')">Maths Servers (8)</button>
+          <button class="btn-outline" onclick="switchPage('mocks')">Mocks Hub (7)</button>
         </div>
       </div>
     </section>
@@ -801,7 +802,7 @@
     <section class="section fade-in" id="coursesSection">
       <div class="section-head-row">
         <h2 class="section-heading">Our <span>Courses</span></h2>
-        <span class="count-pill">5 Subjects</span>
+        <span class="count-pill">6 Sections</span>
       </div>
       <div class="cards-grid">
         <div class="card searchable" onclick="switchPage('math')">
@@ -856,6 +857,17 @@
           <div>
             <h3>And More...</h3>
             <span class="sub">All Batches & Hubs</span>
+          </div>
+        </div>
+
+        <div class="card searchable" onclick="switchPage('mocks')">
+          <div class="card-top">
+            <div class="icon-box ic-gold">📝</div>
+            <span style="color:var(--green-neon); font-weight:800;">→</span>
+          </div>
+          <div>
+            <h3>Mocks</h3>
+            <span class="sub">7 Portals • Open Page</span>
           </div>
         </div>
       </div>
@@ -1020,11 +1032,23 @@
       <div class="server-column-list" id="parmarList"></div>
     </section>
 
-    <!-- 8. About Page Section -->
+    <!-- 8. Dedicated Mocks & Typing Hub Page -->
+    <section class="section fade-in" id="mocksPageSection" style="display: none;">
+      <div class="page-header-bar">
+        <div>
+          <h2 class="section-heading" style="margin-bottom: 4px;">📝 <span>Mocks</span> — Study, Typing & Test Hub</h2>
+          <p style="color: var(--text-soft); font-size: 0.85rem;">No Subscription • No Hidden Charges • Practice Tests, Typing, Vocab & PYQs Free</p>
+        </div>
+        <button class="back-btn" onclick="switchPage('courses')">← Back to Courses</button>
+      </div>
+      <div class="server-column-list" id="mocksList"></div>
+    </section>
+
+    <!-- 9. About Page Section -->
     <section class="section fade-in" id="aboutPageSection" style="display: none;">
       <div class="about-card">
         <h3>About NK LearnVerse</h3>
-        <p><strong>NK LearnVerse</strong> is an all-in-one free educational hub built to organize top educators, batches, and practice portals in one fast interface.</p>
+        <p><strong>NK LearnVerse</strong> is an all-in-one free educational hub built to organize top educators, batches, mock tests, typing portals, and practice resources in one fast interface.</p>
         <p style="margin-top: 10px;">Tap <strong>⭐</strong> to pin favorites, <strong>📋</strong> to copy any server URL, and check <strong>Recently Opened</strong> for quick access to your last visited links.</p>
       </div>
     </section>
@@ -1058,6 +1082,15 @@
         { id: "p1", title: "Parmar Academy Main", sub: "GS & Toppers Batch", url: "https://parmartoppers.edgeone.dev/" },
         { id: "p2", title: "Parmar 5.0 GK", sub: "GK Special Batch", url: "https://dora-dora-rouge.vercel.app/Parmar-Academy/Parmar-5.0-GK/" },
         { id: "p3", title: "Parmar Academy Combo", sub: "All-in-One Combo Batch", url: "https://parmar-academy-combo.vercel.app/" }
+      ],
+      mocks: [
+        { id: "mk1", title: "SPH Typing Test Portal", sub: "Hindi & English Typing, 30+ Passages, WPM & Accuracy", url: "https://sphtypingtest.pages.dev/" },
+        { id: "mk2", title: "All-in-One Educational Portal", sub: "Complete Study Hub & Resources", url: "https://ankitspecial.silentpreparationhub.workers.dev/" },
+        { id: "mk3", title: "GK Compilation Practice", sub: "GK Practice Sets & Compilation", url: "https://lingering-poetry-7369.gkcompilation.workers.dev/" },
+        { id: "mk4", title: "Black Book English Vocab Practice", sub: "English Vocabulary Practice", url: "https://share.google/w5VyTSVOEn0vwZ1wn" },
+        { id: "mk5", title: "Chapter-Wise Mock Test Platform", sub: "Chapter-Wise Mock Tests", url: "https://ankitprep.silentpreparationhub.workers.dev/" },
+        { id: "mk6", title: "Pareeksha Kendra Mock Test Portal", sub: "Full & Sectional Mock Tests", url: "https://pareekshakendra.pareekshakendraankit.workers.dev/" },
+        { id: "mk7", title: "SPH SSC & Railway PYQ Website", sub: "SSC & Railway Previous Year Questions", url: "https://sph-math.silentpreparationhub.workers.dev/" }
       ]
     };
 
@@ -1082,7 +1115,8 @@
         { key: "math", containerId: "mathList" },
         { key: "science", containerId: "scienceList" },
         { key: "reasoning", containerId: "reasoningList" },
-        { key: "parmar", containerId: "parmarList" }
+        { key: "parmar", containerId: "parmarList" },
+        { key: "mocks", containerId: "mocksList" }
       ];
 
       mapping.forEach(({ key, containerId }) => {
@@ -1158,7 +1192,7 @@
       const sections = [
         'bannerSection', 'coursesSection', 'platformsSection',
         'mathPageSection', 'sciencePageSection', 'reasoningPageSection',
-        'parmarPageSection', 'aboutPageSection'
+        'parmarPageSection', 'mocksPageSection', 'aboutPageSection'
       ];
       sections.forEach(id => document.getElementById(id).style.display = 'none');
       document.querySelectorAll('.nav-links button').forEach(btn => btn.classList.remove('active'));
@@ -1190,6 +1224,9 @@
       } else if (page === 'parmar') {
         document.getElementById('parmarPageSection').style.display = 'block';
         document.getElementById('nav-resources').classList.add('active');
+      } else if (page === 'mocks') {
+        document.getElementById('mocksPageSection').style.display = 'block';
+        document.getElementById('nav-courses').classList.add('active');
       }
 
       renderPinnedBar();
@@ -1210,6 +1247,7 @@
         document.getElementById('sciencePageSection').style.display = 'block';
         document.getElementById('reasoningPageSection').style.display = 'block';
         document.getElementById('parmarPageSection').style.display = 'block';
+        document.getElementById('mocksPageSection').style.display = 'block';
       } else {
         switchPage('home');
         return;
@@ -1219,7 +1257,7 @@
       const items = document.querySelectorAll('.searchable');
       items.forEach(item => {
         const match = item.innerText.toLowerCase().includes(q);
-        item.style.display = match ? (item.classList.contains('server-row') ? 'flex' : 'flex') : 'none';
+        item.style.display = match ? 'flex' : 'none';
         if (match) visibleCount++;
       });
 
