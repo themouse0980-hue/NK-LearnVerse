@@ -8,6 +8,7 @@
     :root {
       --bg-black: #030704;
       --bg-panel: #08130a;
+      --bg-item: #0d1f11;
       --green-neon: #4dff1a;
       --green-mid: #16a34a;
       --text-white: #ffffff;
@@ -140,7 +141,7 @@
       display: block;
     }
 
-    /* Quick Action Bar below artwork */
+    /* Quick Action Bar */
     .quick-bar {
       display: flex;
       flex-wrap: wrap;
@@ -219,23 +220,127 @@
       text-decoration: none;
       transition: 0.2s;
       display: block;
+      cursor: pointer;
     }
 
-    .card:hover {
+    .card:hover,
+    .card.active-course {
       transform: translateY(-3px);
       border-color: var(--green-neon);
-      box-shadow: 0 8px 22px rgba(77, 255, 26, 0.18);
+      box-shadow: 0 8px 22px rgba(77, 255, 26, 0.22);
     }
 
     .card h3 {
       font-size: 1.05rem;
       margin-bottom: 5px;
       color: #eaffea;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .card span {
       font-size: 0.84rem;
       color: var(--text-soft);
+    }
+
+    /* Mathematics Single Column Server List */
+    .math-drawer {
+      margin-top: 18px;
+      background: var(--bg-panel);
+      border: 1px solid var(--green-neon);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(77, 255, 26, 0.14);
+    }
+
+    .math-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-green);
+    }
+
+    .math-drawer-header h3 {
+      font-size: 1.15rem;
+      color: var(--green-neon);
+    }
+
+    .math-drawer-header small {
+      color: var(--text-soft);
+      font-size: 0.82rem;
+    }
+
+    .server-column-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .server-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-item);
+      border: 1px solid var(--border-green);
+      border-radius: 13px;
+      padding: 13px 16px;
+      text-decoration: none;
+      color: #fff;
+      transition: 0.2s;
+    }
+
+    .server-row:hover {
+      border-color: var(--green-neon);
+      background: #122b18;
+      transform: translateX(4px);
+    }
+
+    .server-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .server-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(77, 255, 26, 0.15);
+      border: 1px solid var(--border-green);
+      color: var(--green-neon);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .server-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #ffffff;
+    }
+
+    .server-sub {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      display: block;
+    }
+
+    .server-badge {
+      background: linear-gradient(135deg, var(--green-neon), var(--green-mid));
+      color: #031105;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     footer {
@@ -270,7 +375,7 @@
 
     <div class="nav-search">
       <span>🔍</span>
-      <input type="text" id="liveSearch" placeholder="Search..." onkeyup="filterAll()" />
+      <input type="text" id="liveSearch" placeholder="Search sir, batch..." onkeyup="filterAll()" />
     </div>
   </header>
 
@@ -293,10 +398,10 @@
   <section class="section" id="courses">
     <h2 class="section-heading">Our <span>Courses</span></h2>
     <div class="cards-grid">
-      <a href="#platforms" class="card searchable">
-        <h3>➗ Mathematics</h3>
-        <span>Arithmetic, Advance & Practice</span>
-      </a>
+      <div class="card active-course searchable" id="mathCard" onclick="toggleMathList()">
+        <h3><span>➗ Mathematics</span> <span id="mathArrow">▼</span></h3>
+        <span>7 Servers Available • Tap to View List</span>
+      </div>
       <a href="#platforms" class="card searchable">
         <h3>📖 Science</h3>
         <span>Physics, Chemistry & Biology</span>
@@ -313,6 +418,93 @@
         <h3>🎯 And More...</h3>
         <span>PDFs, Notes & Mock Tests</span>
       </a>
+    </div>
+
+    <!-- Mathematics Servers Column List -->
+    <div class="math-drawer" id="mathServerBox">
+      <div class="math-drawer-header">
+        <h3>➗ Mathematics — All Teachers & Batches</h3>
+        <small>7 Active Servers</small>
+      </div>
+
+      <div class="server-column-list">
+        <a href="https://shivering-beige-nufdeci7.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
+          <div class="server-info">
+            <div class="server-num">1</div>
+            <div>
+              <div class="server-title">Bhuteshwar sir</div>
+              <span class="server-sub">Mathematics Batch</span>
+            </div>
+          </div>
+          <span class="server-badge">Server 1 ↗</span>
+        </a>
+
+        <a href="https://stiff-turquoise-szlc17jn.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
+          <div class="server-info">
+            <div class="server-num">2</div>
+            <div>
+              <div class="server-title">Aditya ranjan sir</div>
+              <span class="server-sub">Mathematics Batch</span>
+            </div>
+          </div>
+          <span class="server-badge">Server 2 ↗</span>
+        </a>
+
+        <a href="https://compatible-peach-nxcc4lra.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
+          <div class="server-info">
+            <div class="server-num">3</div>
+            <div>
+              <div class="server-title">Rakesh sir</div>
+              <span class="server-sub">Mathematics Batch</span>
+            </div>
+          </div>
+          <span class="server-badge">Server 3 ↗</span>
+        </a>
+
+        <a href="https://straight-olive-0gfzpouc.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
+          <div class="server-info">
+            <div class="server-num">4</div>
+            <div>
+              <div class="server-title">Abhinay sir</div>
+              <span class="server-sub">Mathematics Batch</span>
+            </div>
+          </div>
+          <span class="server-badge">Server 4 ↗</span>
+        </a>
+
+        <a href="https://electric-black-ssbibzw7.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
+          <div class="server-info">
+            <div class="server-num">5</div>
+            <div>
+              <div class="server-title">Maths mania</div>
+              <span class="server-sub">Mathematics Batch</span>
+            </div>
+          </div>
+          <span class="server-badge">Server 5 ↗</span>
+        </a>
+
+        <a href="https://wonderful-gold-9eg5wvn9.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
+          <div class="server-info">
+            <div class="server-num">6</div>
+            <div>
+              <div class="server-title">Spartan foundation</div>
+              <span class="server-sub">Foundation Batch</span>
+            </div>
+          </div>
+          <span class="server-badge">Server 6 ↗</span>
+        </a>
+
+        <a href="https://unchanged-olive-tsad0som.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
+          <div class="server-info">
+            <div class="server-num">7</div>
+            <div>
+              <div class="server-title">Super 100</div>
+              <span class="server-sub">Special Batch</span>
+            </div>
+          </div>
+          <span class="server-badge">Server 7 ↗</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -361,12 +553,27 @@
   </footer>
 
   <script>
+    function toggleMathList() {
+      const box = document.getElementById('mathServerBox');
+      const arrow = document.getElementById('mathArrow');
+      const card = document.getElementById('mathCard');
+      if (box.style.display === 'none') {
+        box.style.display = 'block';
+        arrow.textContent = '▼';
+        card.classList.add('active-course');
+      } else {
+        box.style.display = 'none';
+        arrow.textContent = '▶';
+        card.classList.remove('active-course');
+      }
+    }
+
     function filterAll() {
       const q = document.getElementById('liveSearch').value.toLowerCase();
       const items = document.querySelectorAll('.searchable');
       items.forEach(item => {
         const match = item.innerText.toLowerCase().includes(q);
-        item.style.display = match ? 'block' : 'none';
+        item.style.display = match ? (item.classList.contains('server-row') ? 'flex' : 'block') : 'none';
       });
     }
   </script>
