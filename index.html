@@ -57,17 +57,19 @@
       cursor: pointer;
     }
 
+    /* Exact Banner-style NK + Tilted Cap Badge */
     .logo-badge {
-      width: 48px;
-      height: 48px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      border: 2px solid var(--green-neon);
-      background: radial-gradient(circle, #0c2610 0%, #040a05 100%);
+      border: 2.5px solid var(--green-neon);
+      background: radial-gradient(circle at 35% 30%, #133618 0%, #030704 75%);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 15px rgba(77, 255, 26, 0.4);
+      box-shadow: 0 0 16px rgba(77, 255, 26, 0.45), inset 0 0 10px rgba(77, 255, 26, 0.2);
       flex-shrink: 0;
+      overflow: hidden;
     }
 
     .brand-text {
@@ -392,12 +394,19 @@
   <!-- Top Navigation -->
   <header class="topbar">
     <div class="logo-wrap" onclick="switchPage('home')">
-      <div class="logo-badge" aria-label="NK Logo with Graduation Cap">
-        <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="32,6 56,16 32,26 8,16" fill="#4dff1a"/>
-          <path d="M18 20V28C18 31 24 34 32 34C40 34 46 31 46 28V20" stroke="#ffffff" stroke-width="2.5"/>
-          <line x1="52" y1="18" x2="52" y2="30" stroke="#4dff1a" stroke-width="2.5"/>
-          <text x="32" y="53" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="19">NK</text>
+      <div class="logo-badge" aria-label="NK Banner Logo">
+        <!-- Tilted Graduation Cap + Big Bold N (White) & K (Neon Green) -->
+        <svg width="44" height="44" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tilted Graduation Cap -->
+          <g transform="translate(39, 21) rotate(-14)">
+            <polygon points="0,-12 24,-2 0,8 -24,-2" fill="#ffffff" stroke="#4dff1a" stroke-width="1.2"/>
+            <path d="M-12,2V9C-12,12 -6,14 0,14C6,14 12,12 12,9V2" fill="#1b4d22" stroke="#ffffff" stroke-width="1.8"/>
+            <path d="M21,-1V11" stroke="#4dff1a" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="21" cy="12.5" r="2.2" fill="#4dff1a"/>
+          </g>
+          <!-- Big Bold NK: N White, K Neon Green -->
+          <text x="11" y="64" fill="#ffffff" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="33" letter-spacing="-2">N</text>
+          <text x="38" y="64" fill="#4dff1a" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="33" letter-spacing="-1">K</text>
         </svg>
       </div>
       <div class="brand-text">
