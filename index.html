@@ -15,7 +15,6 @@
       --text-white: #ffffff;
       --text-soft: #b5cbb8;
       --border-green: rgba(77, 255, 26, 0.28);
-      --border-bright: rgba(77, 255, 26, 0.75);
     }
 
     * {
@@ -39,7 +38,6 @@
       overflow-x: hidden;
     }
 
-    /* Subtle Animated Star/Particle Grid */
     body::before {
       content: "";
       position: fixed;
@@ -358,9 +356,29 @@
       justify-content: space-between;
     }
 
+    /* Image Logo Styling */
+    .logo-container {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      overflow: hidden;
+      border: 1.5px solid rgba(77, 255, 26, 0.3);
+      padding: 2px;
+    }
+
+    .logo-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
     .icon-box {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       display: flex;
       align-items: center;
@@ -375,7 +393,6 @@
     .ic-orange { background: linear-gradient(135deg, #f97316, #c2410c); }
     .ic-green { background: linear-gradient(135deg, #22c55e, #15803d); }
     .ic-pink { background: linear-gradient(135deg, #ec4899, #9d174d); }
-    .ic-gold { background: linear-gradient(135deg, #eab308, #a16207); }
 
     .card h3 {
       font-size: 1rem;
@@ -404,7 +421,7 @@
       font-weight: 700;
     }
 
-    /* Dedicated Sub-Pages & Server Column List */
+    /* Server Column List */
     .page-header-bar {
       display: flex;
       flex-wrap: wrap;
@@ -667,7 +684,7 @@
       </div>
     </section>
 
-    <!-- Pinned Favorites Section (Auto-shows when user stars any server) -->
+    <!-- Pinned Favorites Section -->
     <section class="section" id="pinnedSection" style="display: none;">
       <div class="pinned-box">
         <h3>⭐ Your Pinned Servers</h3>
@@ -675,7 +692,7 @@
       </div>
     </section>
 
-    <!-- 2. Our Courses Section (2-Column Premium Cards) -->
+    <!-- 2. Our Courses Section -->
     <section class="section fade-in" id="coursesSection">
       <div class="section-head-row">
         <h2 class="section-heading">Our <span>Courses</span></h2>
@@ -746,7 +763,9 @@
       <div class="cards-grid">
         <a href="https://swstudyhulk.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="card searchable">
           <div class="card-top">
-            <div class="icon-box ic-green">SW</div>
+            <div class="logo-container">
+              <img src="selection.png" alt="Selection Way Logo" />
+            </div>
             <span style="color:var(--green-neon); font-weight:800;">↗</span>
           </div>
           <div>
@@ -757,7 +776,9 @@
 
         <div class="card coming-card searchable">
           <div class="card-top">
-            <div class="icon-box ic-gold">RW</div>
+            <div class="logo-container" style="background:#fff;">
+              <img src="rwa.png" alt="RWA Logo" />
+            </div>
             <span class="coming-tag">Soon</span>
           </div>
           <div>
@@ -768,7 +789,9 @@
 
         <a href="http://studyhulkxpw.ai.studio/" target="_blank" rel="noopener noreferrer" class="card searchable">
           <div class="card-top">
-            <div class="icon-box ic-purple">PW</div>
+            <div class="logo-container">
+              <img src="pw.jpg" alt="PW Logo" />
+            </div>
             <span style="color:var(--green-neon); font-weight:800;">↗</span>
           </div>
           <div>
@@ -779,7 +802,9 @@
 
         <div class="card searchable" onclick="switchPage('parmar')">
           <div class="card-top">
-            <div class="icon-box ic-orange">PA</div>
+            <div class="logo-container" style="background:#fff;">
+              <img src="Parmar.png" alt="Parmar Academy Logo" />
+            </div>
             <span style="color:var(--green-neon); font-weight:800;">→</span>
           </div>
           <div>
@@ -790,7 +815,9 @@
 
         <a href="http://vgstudyhulk.vercel.app/" target="_blank" rel="noopener noreferrer" class="card searchable">
           <div class="card-top">
-            <div class="icon-box ic-blue">VG</div>
+            <div class="logo-container" style="background:#091d0e;">
+              <img src="vidya.png" alt="Vidyagram Logo" />
+            </div>
             <span style="color:var(--green-neon); font-weight:800;">↗</span>
           </div>
           <div>
@@ -801,7 +828,9 @@
 
         <a href="http://mjstudyhulk.vercel.app" target="_blank" rel="noopener noreferrer" class="card searchable">
           <div class="card-top">
-            <div class="icon-box ic-pink">NT</div>
+            <div class="logo-container">
+              <img src="topper.png" alt="Next Toppers Logo" />
+            </div>
             <span style="color:var(--green-neon); font-weight:800;">↗</span>
           </div>
           <div>
@@ -812,7 +841,9 @@
 
         <a href="http://mjstudyhulk.vercel.app/" target="_blank" rel="noopener noreferrer" class="card searchable">
           <div class="card-top">
-            <div class="icon-box ic-green">MJ</div>
+            <div class="logo-container" style="background:#000;">
+              <img src="mission.png" alt="Mission Jeet Logo" />
+            </div>
             <span style="color:var(--green-neon); font-weight:800;">↗</span>
           </div>
           <div>
