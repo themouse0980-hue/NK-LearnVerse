@@ -53,16 +53,16 @@
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #9333ea, #e879f9);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #1a0b2e;
+      border: 1px solid var(--border-purple);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      color: #fff;
-      font-size: 0.9rem;
+      font-size: 1.3rem;
+      box-shadow: 0 0 12px rgba(217, 70, 239, 0.25);
     }
 
     .brand span.highlight {
@@ -213,7 +213,7 @@
 
     .platforms-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
     }
 
@@ -231,10 +231,11 @@
     .platform-card:hover {
       border-color: var(--purple-bright);
       transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(181, 23, 242, 0.2);
     }
 
     .platform-card h3 {
-      font-size: 1rem;
+      font-size: 1.02rem;
       margin-bottom: 4px;
       color: #f5d0fe;
     }
@@ -249,7 +250,7 @@
 
   <header>
     <a href="#" class="brand">
-      <div class="brand-icon">NK</div>
+      <div class="brand-icon">🐼</div>
       <span>NK <span class="highlight">LearnVerse</span></span>
     </a>
     <button class="admin-btn" onclick="alert('Admin panel jald hi connect hoga!')">Admin Login</button>
@@ -264,7 +265,6 @@
       Explore learning platforms, find available batches and open authorized class links — all in one simple place.
     </p>
 
-    <!-- Aapki upload ki hui photo yahan show hogi -->
     <div class="banner-box">
       <img src="NKLearnVerse.png" alt="NK LearnVerse Banner" />
     </div>
@@ -276,15 +276,15 @@
 
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-num" id="platformCount">4</div>
+        <div class="stat-num" id="platformCount">8</div>
         <div class="stat-label">Platforms</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num" id="serverCount">4</div>
+        <div class="stat-num" id="serverCount">8</div>
         <div class="stat-label">Servers</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num" id="linkCount">4</div>
+        <div class="stat-num" id="linkCount">8</div>
         <div class="stat-label">Class links</div>
       </div>
     </div>
@@ -295,20 +295,36 @@
 
       <div class="platforms-list" id="platformsList">
         <a href="#" class="platform-card">
-          <h3>Physics Wallah</h3>
+          <h3>Selection way</h3>
           <span>Server 1 • Batches & Classes</span>
         </a>
         <a href="#" class="platform-card">
-          <h3>YouTube</h3>
-          <span>Server 2 • Live & Recorded</span>
+          <h3>RWA</h3>
+          <span>Server 2 • Batches & Classes</span>
         </a>
         <a href="#" class="platform-card">
-          <h3>Telegram</h3>
-          <span>Server 3 • PDFs & Updates</span>
+          <h3>PW</h3>
+          <span>Server 3 • Batches & Classes</span>
         </a>
         <a href="#" class="platform-card">
-          <h3>Testbook</h3>
-          <span>Server 4 • Mock Tests</span>
+          <h3>Parmar Academy</h3>
+          <span>Server 4 • Batches & Classes</span>
+        </a>
+        <a href="#" class="platform-card">
+          <h3>Vidyagram</h3>
+          <span>Server 5 • Batches & Classes</span>
+        </a>
+        <a href="#" class="platform-card">
+          <h3>KGS</h3>
+          <span>Server 6 • Batches & Classes</span>
+        </a>
+        <a href="#" class="platform-card">
+          <h3>Next Toppers</h3>
+          <span>Server 7 • Batches & Classes</span>
+        </a>
+        <a href="#" class="platform-card">
+          <h3>Mission Jeet 6</h3>
+          <span>Server 8 • Batches & Classes</span>
         </a>
       </div>
     </div>
