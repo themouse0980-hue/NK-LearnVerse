@@ -28,6 +28,8 @@
       background: radial-gradient(circle at 20% 25%, #0e3b14 0%, var(--bg-black) 55%);
       color: var(--text-white);
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     /* Top Navbar */
@@ -37,7 +39,7 @@
       justify-content: space-between;
       gap: 14px;
       padding: 12px 4%;
-      background: rgba(3, 8, 4, 0.94);
+      background: rgba(3, 8, 4, 0.96);
       border-bottom: 1px solid var(--border-green);
       position: sticky;
       top: 0;
@@ -49,31 +51,37 @@
     .logo-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       text-decoration: none;
       color: var(--text-white);
+      cursor: pointer;
     }
 
-    .logo-circle {
-      width: 46px;
-      height: 46px;
+    .logo-badge {
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       border: 2px solid var(--green-neon);
-      background: #071709;
+      background: radial-gradient(circle, #0c2610 0%, #040a05 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.55rem;
-      box-shadow: 0 0 14px rgba(77, 255, 26, 0.35);
+      box-shadow: 0 0 15px rgba(77, 255, 26, 0.4);
+      flex-shrink: 0;
     }
 
     .brand-text {
-      font-weight: 800;
-      font-size: 1.05rem;
-      line-height: 1.05;
+      font-weight: 900;
+      font-size: 1.08rem;
+      line-height: 1.08;
+      letter-spacing: 0.2px;
     }
 
-    .brand-text span {
+    .brand-text .white-part {
+      color: #ffffff;
+    }
+
+    .brand-text .green-part {
       color: var(--green-neon);
     }
 
@@ -84,18 +92,20 @@
       flex-wrap: wrap;
     }
 
-    .nav-links a {
+    .nav-links button {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
       color: #e2ece2;
-      text-decoration: none;
       font-weight: 600;
       font-size: 0.92rem;
-      padding-bottom: 4px;
-      border-bottom: 2px solid transparent;
+      padding: 4px 2px 6px;
+      cursor: pointer;
       transition: 0.2s;
     }
 
-    .nav-links a:hover,
-    .nav-links a.active {
+    .nav-links button:hover,
+    .nav-links button.active {
       color: var(--green-neon);
       border-bottom-color: var(--green-neon);
     }
@@ -116,10 +126,14 @@
       outline: none;
       color: #fff;
       font-size: 0.88rem;
-      width: 140px;
+      width: 145px;
     }
 
-    /* Main Artwork Showcase */
+    main {
+      flex: 1;
+    }
+
+    /* Banner Section (Home Only) */
     .showcase-wrap {
       max-width: 1120px;
       margin: 18px auto 28px;
@@ -127,7 +141,6 @@
     }
 
     .artwork-frame {
-      position: relative;
       border-radius: 20px;
       overflow: hidden;
       border: 1px solid var(--border-green);
@@ -141,7 +154,6 @@
       display: block;
     }
 
-    /* Quick Action Bar */
     .quick-bar {
       display: flex;
       flex-wrap: wrap;
@@ -170,10 +182,11 @@
       background: linear-gradient(135deg, var(--green-neon), var(--green-mid));
       color: #041205;
       font-weight: 800;
-      text-decoration: none;
+      border: none;
       padding: 9px 18px;
       border-radius: 25px;
       font-size: 0.88rem;
+      cursor: pointer;
       box-shadow: 0 0 14px rgba(77, 255, 26, 0.35);
     }
 
@@ -182,16 +195,16 @@
       color: #fff;
       background: rgba(77, 255, 26, 0.08);
       font-weight: 700;
-      text-decoration: none;
       padding: 9px 16px;
       border-radius: 25px;
       font-size: 0.88rem;
+      cursor: pointer;
     }
 
     /* Sections */
     .section {
       max-width: 1120px;
-      margin: 0 auto 42px;
+      margin: 22px auto 38px;
       padding: 0 14px;
     }
 
@@ -223,8 +236,7 @@
       cursor: pointer;
     }
 
-    .card:hover,
-    .card.active-course {
+    .card:hover {
       transform: translateY(-3px);
       border-color: var(--green-neon);
       box-shadow: 0 8px 22px rgba(77, 255, 26, 0.22);
@@ -244,39 +256,41 @@
       color: var(--text-soft);
     }
 
-    /* Mathematics Single Column Server List */
-    .math-drawer {
-      margin-top: 18px;
-      background: var(--bg-panel);
-      border: 1px solid var(--green-neon);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 10px 30px rgba(77, 255, 26, 0.14);
-    }
-
-    .math-drawer-header {
+    /* Dedicated Mathematics Page View */
+    .page-header-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-green);
+      gap: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--green-neon);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 25px rgba(77, 255, 26, 0.14);
     }
 
-    .math-drawer-header h3 {
-      font-size: 1.15rem;
+    .back-btn {
+      background: rgba(77, 255, 26, 0.12);
+      border: 1px solid var(--green-neon);
       color: var(--green-neon);
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 22px;
+      cursor: pointer;
+      font-size: 0.88rem;
     }
 
-    .math-drawer-header small {
-      color: var(--text-soft);
-      font-size: 0.82rem;
+    .back-btn:hover {
+      background: var(--green-neon);
+      color: #030a04;
     }
 
     .server-column-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .server-row {
@@ -284,10 +298,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--bg-item);
+      background: var(--bg-panel);
       border: 1px solid var(--border-green);
-      border-radius: 13px;
-      padding: 13px 16px;
+      border-radius: 14px;
+      padding: 15px 18px;
       text-decoration: none;
       color: #fff;
       transition: 0.2s;
@@ -295,25 +309,25 @@
 
     .server-row:hover {
       border-color: var(--green-neon);
-      background: #122b18;
+      background: var(--bg-item);
       transform: translateX(4px);
     }
 
     .server-info {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
     }
 
     .server-num {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       background: rgba(77, 255, 26, 0.15);
       border: 1px solid var(--border-green);
       color: var(--green-neon);
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -322,30 +336,46 @@
 
     .server-title {
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 1.02rem;
       color: #ffffff;
     }
 
     .server-sub {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-soft);
       display: block;
+      margin-top: 2px;
     }
 
     .server-badge {
       background: linear-gradient(135deg, var(--green-neon), var(--green-mid));
       color: #031105;
       font-weight: 800;
-      font-size: 0.8rem;
-      padding: 6px 14px;
+      font-size: 0.82rem;
+      padding: 7px 15px;
       border-radius: 20px;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
+    .about-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-green);
+      border-radius: 18px;
+      padding: 24px;
+      line-height: 1.7;
+      color: var(--text-soft);
+    }
+
+    .about-card h3 {
+      color: var(--green-neon);
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
     footer {
       text-align: center;
-      padding: 24px 14px;
+      padding: 22px 14px;
       border-top: 1px solid var(--border-green);
       background: #020503;
       color: var(--text-soft);
@@ -361,16 +391,26 @@
 
   <!-- Top Navigation -->
   <header class="topbar">
-    <a href="#top" class="logo-wrap">
-      <div class="logo-circle" aria-label="Panda">🐼</div>
-      <div class="brand-text">NK<br /><span>LearnVerse</span></div>
-    </a>
+    <div class="logo-wrap" onclick="switchPage('home')">
+      <div class="logo-badge" aria-label="NK Logo with Graduation Cap">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="32,6 56,16 32,26 8,16" fill="#4dff1a"/>
+          <path d="M18 20V28C18 31 24 34 32 34C40 34 46 31 46 28V20" stroke="#ffffff" stroke-width="2.5"/>
+          <line x1="52" y1="18" x2="52" y2="30" stroke="#4dff1a" stroke-width="2.5"/>
+          <text x="32" y="53" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="19">NK</text>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="white-part">NK</span><br />
+        <span class="white-part">Learn</span><span class="green-part">Verse</span>
+      </div>
+    </div>
 
     <nav class="nav-links">
-      <a href="#top" class="active">🏠 Home</a>
-      <a href="#courses">⊞ Courses</a>
-      <a href="#platforms">▶ Resources</a>
-      <a href="#about">ⓘ About</a>
+      <button id="nav-home" class="active" onclick="switchPage('home')">🏠 Home</button>
+      <button id="nav-courses" onclick="switchPage('courses')">⊞ Courses</button>
+      <button id="nav-resources" onclick="switchPage('resources')">▶ Resources</button>
+      <button id="nav-about" onclick="switchPage('about')">ⓘ About</button>
     </nav>
 
     <div class="nav-search">
@@ -379,52 +419,96 @@
     </div>
   </header>
 
-  <!-- Main Banner Image -->
-  <section class="showcase-wrap" id="top">
-    <div class="artwork-frame">
-      <img src="NKLearnVerse.png" alt="NK LearnVerse — One Place, Unlimited Learning" />
-    </div>
-
-    <div class="quick-bar">
-      <p>🐼 <strong>NK LearnVerse</strong> — One Place, Unlimited Learning 🚀</p>
-      <div class="quick-btns">
-        <a href="#courses" class="btn-green">Start Learning →</a>
-        <a href="#platforms" class="btn-outline">All Batches (8)</a>
+  <main>
+    <!-- 1. Banner Section (Visible only on Home) -->
+    <section class="showcase-wrap" id="bannerSection">
+      <div class="artwork-frame">
+        <img src="NKLearnVerse.png" alt="NK LearnVerse — One Place, Unlimited Learning" />
       </div>
-    </div>
-  </section>
 
-  <!-- Courses Section -->
-  <section class="section" id="courses">
-    <h2 class="section-heading">Our <span>Courses</span></h2>
-    <div class="cards-grid">
-      <div class="card active-course searchable" id="mathCard" onclick="toggleMathList()">
-        <h3><span>➗ Mathematics</span> <span id="mathArrow">▼</span></h3>
-        <span>7 Servers Available • Tap to View List</span>
+      <div class="quick-bar">
+        <p><strong>NK Learn<span style="color:#4dff1a;">Verse</span></strong> — One Place, Unlimited Learning 🚀</p>
+        <div class="quick-btns">
+          <button class="btn-green" onclick="switchPage('courses')">Start Learning →</button>
+          <button class="btn-outline" onclick="switchPage('math')">Mathematics Servers (7)</button>
+        </div>
       </div>
-      <a href="#platforms" class="card searchable">
-        <h3>📖 Science</h3>
-        <span>Physics, Chemistry & Biology</span>
-      </a>
-      <a href="#platforms" class="card searchable">
-        <h3>⚛️ Reasoning</h3>
-        <span>Verbal, Non-Verbal & Tricks</span>
-      </a>
-      <a href="#platforms" class="card searchable">
-        <h3>📚 General Studies</h3>
-        <span>GK, GS, Polity, History & CA</span>
-      </a>
-      <a href="#platforms" class="card searchable">
-        <h3>🎯 And More...</h3>
-        <span>PDFs, Notes & Mock Tests</span>
-      </a>
-    </div>
+    </section>
 
-    <!-- Mathematics Servers Column List -->
-    <div class="math-drawer" id="mathServerBox">
-      <div class="math-drawer-header">
-        <h3>➗ Mathematics — All Teachers & Batches</h3>
-        <small>7 Active Servers</small>
+    <!-- 2. Our Courses Section (Visible on Home & Courses) -->
+    <section class="section" id="coursesSection">
+      <h2 class="section-heading">Our <span>Courses</span></h2>
+      <div class="cards-grid">
+        <div class="card searchable" onclick="switchPage('math')">
+          <h3><span>➗ Mathematics</span> <span>→</span></h3>
+          <span>7 Servers • Open Dedicated Page</span>
+        </div>
+        <div class="card searchable" onclick="switchPage('resources')">
+          <h3><span>📖 Science</span> <span>→</span></h3>
+          <span>Physics, Chemistry & Biology</span>
+        </div>
+        <div class="card searchable" onclick="switchPage('resources')">
+          <h3><span>⚛️ Reasoning</span> <span>→</span></h3>
+          <span>Verbal, Non-Verbal & Tricks</span>
+        </div>
+        <div class="card searchable" onclick="switchPage('resources')">
+          <h3><span>📚 General Studies</span> <span>→</span></h3>
+          <span>GK, GS, Polity, History & CA</span>
+        </div>
+        <div class="card searchable" onclick="switchPage('resources')">
+          <h3><span>🎯 And More...</span> <span>→</span></h3>
+          <span>PDFs, Notes & Mock Tests</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Platforms / Batches Section (Visible on Home, Courses & Resources) -->
+    <section class="section" id="platformsSection">
+      <h2 class="section-heading">Explore <span>Platforms & Batches</span></h2>
+      <div class="cards-grid">
+        <a href="#" class="card searchable">
+          <h3>Selection way</h3>
+          <span>Batches & Study Material</span>
+        </a>
+        <a href="#" class="card searchable">
+          <h3>RWA</h3>
+          <span>Batches & Study Material</span>
+        </a>
+        <a href="#" class="card searchable">
+          <h3>PW</h3>
+          <span>Batches & Study Material</span>
+        </a>
+        <a href="#" class="card searchable">
+          <h3>Parmar Academy</h3>
+          <span>Batches & Study Material</span>
+        </a>
+        <a href="#" class="card searchable">
+          <h3>Vidyagram</h3>
+          <span>Batches & Study Material</span>
+        </a>
+        <a href="#" class="card searchable">
+          <h3>KGS</h3>
+          <span>Batches & Study Material</span>
+        </a>
+        <a href="#" class="card searchable">
+          <h3>Next Toppers</h3>
+          <span>Batches & Study Material</span>
+        </a>
+        <a href="#" class="card searchable">
+          <h3>Mission Jeet 6</h3>
+          <span>Batches & Study Material</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. Dedicated Mathematics Page -->
+    <section class="section" id="mathPageSection" style="display: none;">
+      <div class="page-header-bar">
+        <div>
+          <h2 class="section-heading" style="margin-bottom: 4px;">➗ <span>Mathematics</span> — Servers & Batches</h2>
+          <p style="color: var(--text-soft); font-size: 0.88rem;">Select any teacher or batch below to open the server link</p>
+        </div>
+        <button class="back-btn" onclick="switchPage('courses')">← Back to Courses</button>
       </div>
 
       <div class="server-column-list">
@@ -505,71 +589,69 @@
           <span class="server-badge">Server 7 ↗</span>
         </a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Platforms / Batches Section -->
-  <section class="section" id="platforms">
-    <h2 class="section-heading">Explore <span>Platforms & Batches</span></h2>
-    <div class="cards-grid">
-      <a href="#" class="card searchable">
-        <h3>Selection way</h3>
-        <span>Batches & Study Material</span>
-      </a>
-      <a href="#" class="card searchable">
-        <h3>RWA</h3>
-        <span>Batches & Study Material</span>
-      </a>
-      <a href="#" class="card searchable">
-        <h3>PW</h3>
-        <span>Batches & Study Material</span>
-      </a>
-      <a href="#" class="card searchable">
-        <h3>Parmar Academy</h3>
-        <span>Batches & Study Material</span>
-      </a>
-      <a href="#" class="card searchable">
-        <h3>Vidyagram</h3>
-        <span>Batches & Study Material</span>
-      </a>
-      <a href="#" class="card searchable">
-        <h3>KGS</h3>
-        <span>Batches & Study Material</span>
-      </a>
-      <a href="#" class="card searchable">
-        <h3>Next Toppers</h3>
-        <span>Batches & Study Material</span>
-      </a>
-      <a href="#" class="card searchable">
-        <h3>Mission Jeet 6</h3>
-        <span>Batches & Study Material</span>
-      </a>
-    </div>
-  </section>
+    <!-- 5. About Page Section -->
+    <section class="section" id="aboutPageSection" style="display: none;">
+      <div class="about-card">
+        <h3>About NK LearnVerse</h3>
+        <p><strong>NK LearnVerse</strong> is an all-in-one free educational hub created to bring top teachers, batches, study materials, and practice resources together in one clean place.</p>
+        <p style="margin-top: 10px;">Use the <strong>Courses</strong> tab to explore subjects like Mathematics, Science, Reasoning, and General Studies, or check <strong>Resources</strong> for platform-wise batches.</p>
+      </div>
+    </section>
+  </main>
 
   <!-- Footer -->
-  <footer id="about">
+  <footer>
     <p>🏆 Let’s Learn, Grow & <strong>Succeed Together...</strong> | NK LearnVerse</p>
   </footer>
 
   <script>
-    function toggleMathList() {
-      const box = document.getElementById('mathServerBox');
-      const arrow = document.getElementById('mathArrow');
-      const card = document.getElementById('mathCard');
-      if (box.style.display === 'none') {
-        box.style.display = 'block';
-        arrow.textContent = '▼';
-        card.classList.add('active-course');
-      } else {
-        box.style.display = 'none';
-        arrow.textContent = '▶';
-        card.classList.remove('active-course');
+    function switchPage(page) {
+      const banner = document.getElementById('bannerSection');
+      const courses = document.getElementById('coursesSection');
+      const platforms = document.getElementById('platformsSection');
+      const mathPage = document.getElementById('mathPageSection');
+      const aboutPage = document.getElementById('aboutPageSection');
+
+      document.querySelectorAll('.nav-links button').forEach(btn => btn.classList.remove('active'));
+
+      banner.style.display = 'none';
+      courses.style.display = 'none';
+      platforms.style.display = 'none';
+      mathPage.style.display = 'none';
+      aboutPage.style.display = 'none';
+
+      if (page === 'home') {
+        banner.style.display = 'block';
+        courses.style.display = 'block';
+        platforms.style.display = 'block';
+        document.getElementById('nav-home').classList.add('active');
+      } else if (page === 'courses') {
+        courses.style.display = 'block';
+        platforms.style.display = 'block';
+        document.getElementById('nav-courses').classList.add('active');
+      } else if (page === 'resources') {
+        platforms.style.display = 'block';
+        document.getElementById('nav-resources').classList.add('active');
+      } else if (page === 'about') {
+        aboutPage.style.display = 'block';
+        document.getElementById('nav-about').classList.add('active');
+      } else if (page === 'math') {
+        mathPage.style.display = 'block';
+        document.getElementById('nav-courses').classList.add('active');
       }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function filterAll() {
       const q = document.getElementById('liveSearch').value.toLowerCase();
+      if (q.length > 0) {
+        document.getElementById('coursesSection').style.display = 'block';
+        document.getElementById('platformsSection').style.display = 'block';
+        document.getElementById('mathPageSection').style.display = 'block';
+      }
       const items = document.querySelectorAll('.searchable');
       items.forEach(item => {
         const match = item.innerText.toLowerCase().includes(q);
