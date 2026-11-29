@@ -244,6 +244,11 @@
       box-shadow: 0 8px 22px rgba(77, 255, 26, 0.22);
     }
 
+    .card.coming-card {
+      cursor: default;
+      opacity: 0.85;
+    }
+
     .card h3 {
       font-size: 1.05rem;
       margin-bottom: 5px;
@@ -251,6 +256,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .card span {
@@ -258,7 +264,17 @@
       color: var(--text-soft);
     }
 
-    /* Dedicated Mathematics Page View */
+    .coming-tag {
+      background: rgba(77, 255, 26, 0.14);
+      color: var(--green-neon);
+      border: 1px solid var(--border-green);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    /* Dedicated Subject Sub-Pages */
     .page-header-bar {
       display: flex;
       flex-wrap: wrap;
@@ -395,16 +411,13 @@
   <header class="topbar">
     <div class="logo-wrap" onclick="switchPage('home')">
       <div class="logo-badge" aria-label="NK Banner Logo">
-        <!-- Tilted Graduation Cap + Big Bold N (White) & K (Neon Green) -->
         <svg width="44" height="44" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Tilted Graduation Cap -->
           <g transform="translate(39, 21) rotate(-14)">
             <polygon points="0,-12 24,-2 0,8 -24,-2" fill="#ffffff" stroke="#4dff1a" stroke-width="1.2"/>
             <path d="M-12,2V9C-12,12 -6,14 0,14C6,14 12,12 12,9V2" fill="#1b4d22" stroke="#ffffff" stroke-width="1.8"/>
             <path d="M21,-1V11" stroke="#4dff1a" stroke-width="2.4" stroke-linecap="round"/>
             <circle cx="21" cy="12.5" r="2.2" fill="#4dff1a"/>
           </g>
-          <!-- Big Bold NK: N White, K Neon Green -->
           <text x="11" y="64" fill="#ffffff" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="33" letter-spacing="-2">N</text>
           <text x="38" y="64" fill="#4dff1a" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="33" letter-spacing="-1">K</text>
         </svg>
@@ -452,60 +465,62 @@
           <h3><span>➗ Mathematics</span> <span>→</span></h3>
           <span>7 Servers • Open Dedicated Page</span>
         </div>
-        <div class="card searchable" onclick="switchPage('resources')">
+        <div class="card searchable" onclick="switchPage('science')">
           <h3><span>📖 Science</span> <span>→</span></h3>
-          <span>Physics, Chemistry & Biology</span>
+          <span>1 Server • Open Dedicated Page</span>
         </div>
-        <div class="card searchable" onclick="switchPage('resources')">
+        <div class="card searchable" onclick="switchPage('reasoning')">
           <h3><span>⚛️ Reasoning</span> <span>→</span></h3>
-          <span>Verbal, Non-Verbal & Tricks</span>
+          <span>1 Server • Open Dedicated Page</span>
         </div>
-        <div class="card searchable" onclick="switchPage('resources')">
-          <h3><span>📚 General Studies</span> <span>→</span></h3>
-          <span>GK, GS, Polity, History & CA</span>
-        </div>
+        <a href="https://parmartoppers.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="card searchable">
+          <h3><span>📚 General Studies</span> <span>↗</span></h3>
+          <span>Open GS Server Link</span>
+        </a>
         <div class="card searchable" onclick="switchPage('resources')">
           <h3><span>🎯 And More...</span> <span>→</span></h3>
-          <span>PDFs, Notes & Mock Tests</span>
+          <span>Explore All Platforms & Batches</span>
         </div>
       </div>
     </section>
 
-    <!-- 3. Platforms / Batches Section (Visible on Home, Courses & Resources) -->
+    <!-- 3. Platforms / Batches Section -->
     <section class="section" id="platformsSection">
       <h2 class="section-heading">Explore <span>Platforms & Batches</span></h2>
       <div class="cards-grid">
-        <a href="#" class="card searchable">
-          <h3>Selection way</h3>
-          <span>Batches & Study Material</span>
+        <a href="https://swstudyhulk.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="card searchable">
+          <h3><span>Selection way</span> <span>↗</span></h3>
+          <span>Open Selection way Server</span>
         </a>
-        <a href="#" class="card searchable">
-          <h3>RWA</h3>
-          <span>Batches & Study Material</span>
+
+        <div class="card coming-card searchable">
+          <h3><span>RWA</span> <span class="coming-tag">Coming Soon</span></h3>
+          <span>Batches Coming Soon</span>
+        </div>
+
+        <a href="http://studyhulkxpw.ai.studio/" target="_blank" rel="noopener noreferrer" class="card searchable">
+          <h3><span>PW</span> <span>↗</span></h3>
+          <span>Open PW Server</span>
         </a>
-        <a href="#" class="card searchable">
-          <h3>PW</h3>
-          <span>Batches & Study Material</span>
+
+        <a href="https://parmartoppers.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="card searchable">
+          <h3><span>Parmar Academy</span> <span>↗</span></h3>
+          <span>Open Parmar Academy Server</span>
         </a>
-        <a href="#" class="card searchable">
-          <h3>Parmar Academy</h3>
-          <span>Batches & Study Material</span>
+
+        <a href="http://vgstudyhulk.vercel.app/" target="_blank" rel="noopener noreferrer" class="card searchable">
+          <h3><span>Vidyagram</span> <span>↗</span></h3>
+          <span>Open Vidyagram Server</span>
         </a>
-        <a href="#" class="card searchable">
-          <h3>Vidyagram</h3>
-          <span>Batches & Study Material</span>
+
+        <a href="http://mjstudyhulk.vercel.app" target="_blank" rel="noopener noreferrer" class="card searchable">
+          <h3><span>Next toppers</span> <span>↗</span></h3>
+          <span>Open Next toppers Server</span>
         </a>
-        <a href="#" class="card searchable">
-          <h3>KGS</h3>
-          <span>Batches & Study Material</span>
-        </a>
-        <a href="#" class="card searchable">
-          <h3>Next Toppers</h3>
-          <span>Batches & Study Material</span>
-        </a>
-        <a href="#" class="card searchable">
-          <h3>Mission Jeet 6</h3>
-          <span>Batches & Study Material</span>
+
+        <a href="http://mjstudyhulk.vercel.app/" target="_blank" rel="noopener noreferrer" class="card searchable">
+          <h3><span>Mission jeet</span> <span>↗</span></h3>
+          <span>Open Mission jeet Server</span>
         </a>
       </div>
     </section>
@@ -600,7 +615,55 @@
       </div>
     </section>
 
-    <!-- 5. About Page Section -->
+    <!-- 5. Dedicated Science Page -->
+    <section class="section" id="sciencePageSection" style="display: none;">
+      <div class="page-header-bar">
+        <div>
+          <h2 class="section-heading" style="margin-bottom: 4px;">📖 <span>Science</span> — Servers & Batches</h2>
+          <p style="color: var(--text-soft); font-size: 0.88rem;">Select a server below to open Science batches</p>
+        </div>
+        <button class="back-btn" onclick="switchPage('courses')">← Back to Courses</button>
+      </div>
+
+      <div class="server-column-list">
+        <a href="https://troubled-beige-d2ktwr2j.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
+          <div class="server-info">
+            <div class="server-num">1</div>
+            <div>
+              <div class="server-title">Science Batch</div>
+              <span class="server-sub">Physics, Chemistry & Biology</span>
+            </div>
+          </div>
+          <span class="server-badge">Server 1 ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 6. Dedicated Reasoning Page -->
+    <section class="section" id="reasoningPageSection" style="display: none;">
+      <div class="page-header-bar">
+        <div>
+          <h2 class="section-heading" style="margin-bottom: 4px;">⚛️ <span>Reasoning</span> — Servers & Batches</h2>
+          <p style="color: var(--text-soft); font-size: 0.88rem;">Select a teacher or batch below to open Reasoning classes</p>
+        </div>
+        <button class="back-btn" onclick="switchPage('courses')">← Back to Courses</button>
+      </div>
+
+      <div class="server-column-list">
+        <a href="https://reasspl61gg.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
+          <div class="server-info">
+            <div class="server-num">1</div>
+            <div>
+              <div class="server-title">Piyush sir reasoning</div>
+              <span class="server-sub">Reasoning Batch</span>
+            </div>
+          </div>
+          <span class="server-badge">Server 1 ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 7. About Page Section -->
     <section class="section" id="aboutPageSection" style="display: none;">
       <div class="about-card">
         <h3>About NK LearnVerse</h3>
@@ -621,6 +684,8 @@
       const courses = document.getElementById('coursesSection');
       const platforms = document.getElementById('platformsSection');
       const mathPage = document.getElementById('mathPageSection');
+      const sciencePage = document.getElementById('sciencePageSection');
+      const reasoningPage = document.getElementById('reasoningPageSection');
       const aboutPage = document.getElementById('aboutPageSection');
 
       document.querySelectorAll('.nav-links button').forEach(btn => btn.classList.remove('active'));
@@ -629,6 +694,8 @@
       courses.style.display = 'none';
       platforms.style.display = 'none';
       mathPage.style.display = 'none';
+      sciencePage.style.display = 'none';
+      reasoningPage.style.display = 'none';
       aboutPage.style.display = 'none';
 
       if (page === 'home') {
@@ -649,6 +716,12 @@
       } else if (page === 'math') {
         mathPage.style.display = 'block';
         document.getElementById('nav-courses').classList.add('active');
+      } else if (page === 'science') {
+        sciencePage.style.display = 'block';
+        document.getElementById('nav-courses').classList.add('active');
+      } else if (page === 'reasoning') {
+        reasoningPage.style.display = 'block';
+        document.getElementById('nav-courses').classList.add('active');
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -660,6 +733,8 @@
         document.getElementById('coursesSection').style.display = 'block';
         document.getElementById('platformsSection').style.display = 'block';
         document.getElementById('mathPageSection').style.display = 'block';
+        document.getElementById('sciencePageSection').style.display = 'block';
+        document.getElementById('reasoningPageSection').style.display = 'block';
       }
       const items = document.querySelectorAll('.searchable');
       items.forEach(item => {
