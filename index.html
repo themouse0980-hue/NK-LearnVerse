@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NK LearnVerse — One Place, Unlimited Learning</title>
+  <title>NK LearnVerse — Premium Learning Hub</title>
   <style>
     :root {
-      --bg-black: #030704;
-      --bg-panel: #08130a;
-      --bg-item: #0d1f11;
+      --bg-black: #020604;
+      --bg-panel: rgba(10, 24, 14, 0.78);
+      --bg-card: rgba(13, 31, 18, 0.85);
       --green-neon: #4dff1a;
       --green-mid: #16a34a;
+      --gold-accent: #fbbf24;
       --text-white: #ffffff;
-      --text-soft: #b8ccb9;
-      --border-green: rgba(77, 255, 26, 0.35);
+      --text-soft: #b5cbb8;
+      --border-green: rgba(77, 255, 26, 0.28);
+      --border-bright: rgba(77, 255, 26, 0.75);
     }
 
     * {
@@ -25,26 +27,44 @@
     }
 
     body {
-      background: radial-gradient(circle at 20% 25%, #0e3b14 0%, var(--bg-black) 55%);
+      background-color: var(--bg-black);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(22, 163, 74, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(77, 255, 26, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.14) 0%, transparent 50%);
       color: var(--text-white);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
 
-    /* Top Navbar */
+    /* Subtle Animated Star/Particle Grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(77, 255, 26, 0.28) 1px, transparent 1px);
+      background-size: 36px 36px;
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Translucent Glass Navbar */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       padding: 12px 4%;
-      background: rgba(3, 8, 4, 0.96);
+      background: rgba(3, 9, 5, 0.82);
       border-bottom: 1px solid var(--border-green);
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       flex-wrap: wrap;
     }
 
@@ -52,74 +72,81 @@
       display: flex;
       align-items: center;
       gap: 11px;
-      text-decoration: none;
-      color: var(--text-white);
       cursor: pointer;
     }
 
-    /* Exact Banner-style NK + Tilted Cap Badge */
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+
     .logo-badge {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
-      border: 2.5px solid var(--green-neon);
-      background: radial-gradient(circle at 35% 30%, #133618 0%, #030704 75%);
+      border: 2px solid var(--green-neon);
+      background: radial-gradient(circle at 35% 30%, #163d1c 0%, #030704 75%);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 16px rgba(77, 255, 26, 0.45), inset 0 0 10px rgba(77, 255, 26, 0.2);
+      box-shadow: 0 0 18px rgba(77, 255, 26, 0.45), inset 0 0 10px rgba(77, 255, 26, 0.25);
+      animation: floatBob 3.2s ease-in-out infinite;
       flex-shrink: 0;
-      overflow: hidden;
     }
 
     .brand-text {
       font-weight: 900;
       font-size: 1.08rem;
       line-height: 1.08;
-      letter-spacing: 0.2px;
     }
 
-    .brand-text .white-part {
-      color: #ffffff;
-    }
-
+    .brand-text .white-part { color: #ffffff; }
     .brand-text .green-part {
       color: var(--green-neon);
+      text-shadow: 0 0 10px rgba(77, 255, 26, 0.45);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .nav-links button {
-      background: transparent;
-      border: none;
-      border-bottom: 2px solid transparent;
-      color: #e2ece2;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      border-radius: 20px;
+      color: #d6e6d8;
       font-weight: 600;
-      font-size: 0.92rem;
-      padding: 4px 2px 6px;
+      font-size: 0.88rem;
+      padding: 6px 13px;
       cursor: pointer;
-      transition: 0.2s;
+      transition: 0.25s;
     }
 
     .nav-links button:hover,
     .nav-links button.active {
-      color: var(--green-neon);
-      border-bottom-color: var(--green-neon);
+      color: #031005;
+      background: var(--green-neon);
+      font-weight: 800;
+      box-shadow: 0 0 14px rgba(77, 255, 26, 0.45);
     }
 
     .nav-search {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: #09150b;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(9, 22, 12, 0.9);
+      border: 1px solid var(--border-green);
       border-radius: 25px;
       padding: 6px 14px;
+      transition: 0.2s;
+    }
+
+    .nav-search:focus-within {
+      border-color: var(--green-neon);
+      box-shadow: 0 0 14px rgba(77, 255, 26, 0.28);
     }
 
     .nav-search input {
@@ -133,21 +160,33 @@
 
     main {
       flex: 1;
+      position: relative;
+      z-index: 1;
     }
 
-    /* Banner Section (Home Only) */
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeSlide 0.35s ease;
+    }
+
+    /* Banner Showcase */
     .showcase-wrap {
       max-width: 1120px;
-      margin: 18px auto 28px;
+      margin: 18px auto 24px;
       padding: 0 14px;
     }
 
     .artwork-frame {
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
-      border: 1px solid var(--border-green);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75), 0 0 25px rgba(77, 255, 26, 0.16);
+      border: 1.5px solid var(--border-green);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.8), 0 0 30px rgba(77, 255, 26, 0.18);
       background: var(--bg-panel);
+      position: relative;
     }
 
     .artwork-frame img {
@@ -156,15 +195,46 @@
       display: block;
     }
 
+    /* Live Stats & Quick Bar */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat-pill {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-green);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--green-neon);
+      text-shadow: 0 0 10px rgba(77, 255, 26, 0.35);
+    }
+
+    .stat-pill span {
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
     .quick-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 14px 18px;
-      background: var(--bg-panel);
+      background: linear-gradient(135deg, rgba(12, 30, 16, 0.9), rgba(6, 16, 9, 0.9));
       border: 1px solid var(--border-green);
       border-radius: 16px;
     }
@@ -182,15 +252,18 @@
 
     .btn-green {
       background: linear-gradient(135deg, var(--green-neon), var(--green-mid));
-      color: #041205;
+      color: #031105;
       font-weight: 800;
       border: none;
       padding: 9px 18px;
       border-radius: 25px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
-      box-shadow: 0 0 14px rgba(77, 255, 26, 0.35);
+      box-shadow: 0 0 16px rgba(77, 255, 26, 0.4);
+      transition: 0.2s;
     }
+
+    .btn-green:hover { transform: scale(1.03); }
 
     .btn-outline {
       border: 1px solid var(--border-green);
@@ -199,82 +272,139 @@
       font-weight: 700;
       padding: 9px 16px;
       border-radius: 25px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--green-neon);
+      background: rgba(77, 255, 26, 0.16);
     }
 
     /* Sections */
     .section {
       max-width: 1120px;
-      margin: 22px auto 38px;
+      margin: 22px auto 34px;
       padding: 0 14px;
     }
 
+    .section-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
     .section-heading {
-      font-size: 1.5rem;
+      font-size: 1.38rem;
       font-weight: 800;
-      margin-bottom: 16px;
+      letter-spacing: 0.2px;
     }
 
     .section-heading span {
       color: var(--green-neon);
     }
 
+    /* 2-Column Premium Cards Grid */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
     }
 
     .card {
-      background: var(--bg-panel);
+      background: var(--bg-card);
       border: 1px solid var(--border-green);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 18px;
+      padding: 16px 14px;
       color: #fff;
       text-decoration: none;
-      transition: 0.2s;
-      display: block;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
       cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(77, 255, 26, 0.12), transparent);
+      transition: 0.5s;
+    }
+
+    .card:hover::after {
+      left: 130%;
     }
 
     .card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       border-color: var(--green-neon);
-      box-shadow: 0 8px 22px rgba(77, 255, 26, 0.22);
+      box-shadow: 0 10px 26px rgba(77, 255, 26, 0.24);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .ic-blue { background: linear-gradient(135deg, #0ea5e9, #1d4ed8); }
+    .ic-purple { background: linear-gradient(135deg, #a855f7, #6b21a8); }
+    .ic-orange { background: linear-gradient(135deg, #f97316, #c2410c); }
+    .ic-green { background: linear-gradient(135deg, #22c55e, #15803d); }
+    .ic-pink { background: linear-gradient(135deg, #ec4899, #9d174d); }
+    .ic-gold { background: linear-gradient(135deg, #eab308, #a16207); }
+
+    .card h3 {
+      font-size: 1rem;
+      color: #f4fff4;
+      margin-bottom: 3px;
+    }
+
+    .card span.sub {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      display: block;
     }
 
     .card.coming-card {
       cursor: default;
-      opacity: 0.85;
-    }
-
-    .card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 5px;
-      color: #eaffea;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .card span {
-      font-size: 0.84rem;
-      color: var(--text-soft);
+      opacity: 0.78;
     }
 
     .coming-tag {
-      background: rgba(77, 255, 26, 0.14);
-      color: var(--green-neon);
-      border: 1px solid var(--border-green);
-      font-size: 0.72rem;
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--gold-accent);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      font-size: 0.68rem;
       padding: 3px 8px;
-      border-radius: 12px;
+      border-radius: 10px;
       font-weight: 700;
     }
 
-    /* Dedicated Sub-Pages */
+    /* Dedicated Sub-Pages & Server Column List */
     .page-header-bar {
       display: flex;
       flex-wrap: wrap;
@@ -286,18 +416,19 @@
       border-radius: 16px;
       padding: 16px 18px;
       margin-bottom: 18px;
-      box-shadow: 0 8px 25px rgba(77, 255, 26, 0.14);
+      box-shadow: 0 8px 25px rgba(77, 255, 26, 0.16);
     }
 
     .back-btn {
-      background: rgba(77, 255, 26, 0.12);
+      background: rgba(77, 255, 26, 0.14);
       border: 1px solid var(--green-neon);
       color: var(--green-neon);
       font-weight: 700;
       padding: 8px 16px;
       border-radius: 22px;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+      transition: 0.2s;
     }
 
     .back-btn:hover {
@@ -308,33 +439,35 @@
     .server-column-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .server-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: var(--bg-panel);
+      gap: 10px;
+      background: var(--bg-card);
       border: 1px solid var(--border-green);
-      border-radius: 14px;
-      padding: 15px 18px;
-      text-decoration: none;
+      border-radius: 15px;
+      padding: 14px 16px;
       color: #fff;
       transition: 0.2s;
     }
 
     .server-row:hover {
       border-color: var(--green-neon);
-      background: var(--bg-item);
-      transform: translateX(4px);
+      background: rgba(18, 44, 24, 0.95);
+      transform: translateX(3px);
     }
 
-    .server-info {
+    .server-left {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+      flex: 1;
     }
 
     .server-num {
@@ -354,26 +487,86 @@
 
     .server-title {
       font-weight: 700;
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: #ffffff;
     }
 
     .server-sub {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-soft);
       display: block;
       margin-top: 2px;
+    }
+
+    .server-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pin-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+
+    .pin-btn.pinned {
+      color: var(--gold-accent);
+      border-color: var(--gold-accent);
+      background: rgba(251, 191, 36, 0.15);
     }
 
     .server-badge {
       background: linear-gradient(135deg, var(--green-neon), var(--green-mid));
       color: #031105;
       font-weight: 800;
-      font-size: 0.82rem;
-      padding: 7px 15px;
+      font-size: 0.8rem;
+      padding: 7px 14px;
       border-radius: 20px;
+      text-decoration: none;
       white-space: nowrap;
-      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(77, 255, 26, 0.3);
+    }
+
+    /* Pinned / Favorites Strip */
+    .pinned-box {
+      background: rgba(251, 191, 36, 0.07);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .pinned-box h3 {
+      font-size: 0.95rem;
+      color: var(--gold-accent);
+      margin-bottom: 10px;
+    }
+
+    .pinned-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pinned-chip {
+      background: rgba(10, 24, 14, 0.95);
+      border: 1px solid var(--gold-accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
     }
 
     .about-card {
@@ -395,9 +588,11 @@
       text-align: center;
       padding: 22px 14px;
       border-top: 1px solid var(--border-green);
-      background: #020503;
+      background: rgba(2, 6, 3, 0.95);
       color: var(--text-soft);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      position: relative;
+      z-index: 1;
     }
 
     footer strong {
@@ -411,7 +606,7 @@
   <header class="topbar">
     <div class="logo-wrap" onclick="switchPage('home')">
       <div class="logo-badge" aria-label="NK Banner Logo">
-        <svg width="44" height="44" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg width="42" height="42" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g transform="translate(39, 21) rotate(-14)">
             <polygon points="0,-12 24,-2 0,8 -24,-2" fill="#ffffff" stroke="#4dff1a" stroke-width="1.2"/>
             <path d="M-12,2V9C-12,12 -6,14 0,14C6,14 12,12 12,9V2" fill="#1b4d22" stroke="#ffffff" stroke-width="1.8"/>
@@ -442,290 +637,250 @@
   </header>
 
   <main>
-    <!-- 1. Banner Section (Visible only on Home) -->
-    <section class="showcase-wrap" id="bannerSection">
+    <!-- 1. Banner & Live Stats (Home Only) -->
+    <section class="showcase-wrap fade-in" id="bannerSection">
       <div class="artwork-frame">
         <img src="NKLearnVerse.png" alt="NK LearnVerse — One Place, Unlimited Learning" />
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-pill">
+          <strong>7</strong>
+          <span>Platforms</span>
+        </div>
+        <div class="stat-pill">
+          <strong>16+</strong>
+          <span>Active Servers</span>
+        </div>
+        <div class="stat-pill">
+          <strong>100%</strong>
+          <span>Free Access</span>
+        </div>
       </div>
 
       <div class="quick-bar">
         <p><strong>NK Learn<span style="color:#4dff1a;">Verse</span></strong> — One Place, Unlimited Learning 🚀</p>
         <div class="quick-btns">
           <button class="btn-green" onclick="switchPage('courses')">Start Learning →</button>
-          <button class="btn-outline" onclick="switchPage('math')">Mathematics Servers (8)</button>
+          <button class="btn-outline" onclick="switchPage('math')">Maths Servers (8)</button>
         </div>
       </div>
     </section>
 
-    <!-- 2. Our Courses Section (Visible on Home & Courses) -->
-    <section class="section" id="coursesSection">
-      <h2 class="section-heading">Our <span>Courses</span></h2>
+    <!-- Pinned Favorites Section (Auto-shows when user stars any server) -->
+    <section class="section" id="pinnedSection" style="display: none;">
+      <div class="pinned-box">
+        <h3>⭐ Your Pinned Servers</h3>
+        <div class="pinned-chips" id="pinnedChips"></div>
+      </div>
+    </section>
+
+    <!-- 2. Our Courses Section (2-Column Premium Cards) -->
+    <section class="section fade-in" id="coursesSection">
+      <div class="section-head-row">
+        <h2 class="section-heading">Our <span>Courses</span></h2>
+      </div>
       <div class="cards-grid">
         <div class="card searchable" onclick="switchPage('math')">
-          <h3><span>➗ Mathematics</span> <span>→</span></h3>
-          <span>8 Servers • Open Dedicated Page</span>
+          <div class="card-top">
+            <div class="icon-box ic-blue">➗</div>
+            <span style="color:var(--green-neon); font-weight:800;">→</span>
+          </div>
+          <div>
+            <h3>Mathematics</h3>
+            <span class="sub">8 Servers • Open Page</span>
+          </div>
         </div>
+
         <div class="card searchable" onclick="switchPage('science')">
-          <h3><span>📖 Science</span> <span>→</span></h3>
-          <span>1 Server • Open Dedicated Page</span>
+          <div class="card-top">
+            <div class="icon-box ic-purple">🔬</div>
+            <span style="color:var(--green-neon); font-weight:800;">→</span>
+          </div>
+          <div>
+            <h3>Science</h3>
+            <span class="sub">1 Server • Open Page</span>
+          </div>
         </div>
+
         <div class="card searchable" onclick="switchPage('reasoning')">
-          <h3><span>⚛️ Reasoning</span> <span>→</span></h3>
-          <span>1 Server • Open Dedicated Page</span>
+          <div class="card-top">
+            <div class="icon-box ic-orange">⚛️</div>
+            <span style="color:var(--green-neon); font-weight:800;">→</span>
+          </div>
+          <div>
+            <h3>Reasoning</h3>
+            <span class="sub">1 Server • Open Page</span>
+          </div>
         </div>
+
         <a href="https://parmartoppers.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="card searchable">
-          <h3><span>📚 General Studies</span> <span>↗</span></h3>
-          <span>Open GS Server Link</span>
+          <div class="card-top">
+            <div class="icon-box ic-green">🌍</div>
+            <span style="color:var(--green-neon); font-weight:800;">↗</span>
+          </div>
+          <div>
+            <h3>General Studies</h3>
+            <span class="sub">Open GS Server</span>
+          </div>
         </a>
+
         <div class="card searchable" onclick="switchPage('resources')">
-          <h3><span>🎯 And More...</span> <span>→</span></h3>
-          <span>Explore All Platforms & Batches</span>
+          <div class="card-top">
+            <div class="icon-box ic-pink">🎯</div>
+            <span style="color:var(--green-neon); font-weight:800;">→</span>
+          </div>
+          <div>
+            <h3>And More...</h3>
+            <span class="sub">All Batches & Hubs</span>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 3. Platforms / Batches Section -->
-    <section class="section" id="platformsSection">
-      <h2 class="section-heading">Explore <span>Platforms & Batches</span></h2>
+    <section class="section fade-in" id="platformsSection">
+      <div class="section-head-row">
+        <h2 class="section-heading">Explore <span>Platforms & Batches</span></h2>
+      </div>
       <div class="cards-grid">
         <a href="https://swstudyhulk.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="card searchable">
-          <h3><span>Selection way</span> <span>↗</span></h3>
-          <span>Open Selection way Server</span>
+          <div class="card-top">
+            <div class="icon-box ic-green">SW</div>
+            <span style="color:var(--green-neon); font-weight:800;">↗</span>
+          </div>
+          <div>
+            <h3>Selection way</h3>
+            <span class="sub">Open Selection way</span>
+          </div>
         </a>
 
         <div class="card coming-card searchable">
-          <h3><span>RWA</span> <span class="coming-tag">Coming Soon</span></h3>
-          <span>Batches Coming Soon</span>
+          <div class="card-top">
+            <div class="icon-box ic-gold">RW</div>
+            <span class="coming-tag">Soon</span>
+          </div>
+          <div>
+            <h3>RWA</h3>
+            <span class="sub">Coming Soon</span>
+          </div>
         </div>
 
         <a href="http://studyhulkxpw.ai.studio/" target="_blank" rel="noopener noreferrer" class="card searchable">
-          <h3><span>PW</span> <span>↗</span></h3>
-          <span>Open PW Server</span>
+          <div class="card-top">
+            <div class="icon-box ic-purple">PW</div>
+            <span style="color:var(--green-neon); font-weight:800;">↗</span>
+          </div>
+          <div>
+            <h3>PW</h3>
+            <span class="sub">Open PW Server</span>
+          </div>
         </a>
 
         <div class="card searchable" onclick="switchPage('parmar')">
-          <h3><span>Parmar Academy</span> <span>→</span></h3>
-          <span>3 Servers • Open Dedicated Page</span>
+          <div class="card-top">
+            <div class="icon-box ic-orange">PA</div>
+            <span style="color:var(--green-neon); font-weight:800;">→</span>
+          </div>
+          <div>
+            <h3>Parmar Academy</h3>
+            <span class="sub">3 Servers • Open Page</span>
+          </div>
         </div>
 
         <a href="http://vgstudyhulk.vercel.app/" target="_blank" rel="noopener noreferrer" class="card searchable">
-          <h3><span>Vidyagram</span> <span>↗</span></h3>
-          <span>Open Vidyagram Server</span>
+          <div class="card-top">
+            <div class="icon-box ic-blue">VG</div>
+            <span style="color:var(--green-neon); font-weight:800;">↗</span>
+          </div>
+          <div>
+            <h3>Vidyagram</h3>
+            <span class="sub">Open Vidyagram</span>
+          </div>
         </a>
 
         <a href="http://mjstudyhulk.vercel.app" target="_blank" rel="noopener noreferrer" class="card searchable">
-          <h3><span>Next toppers</span> <span>↗</span></h3>
-          <span>Open Next toppers Server</span>
+          <div class="card-top">
+            <div class="icon-box ic-pink">NT</div>
+            <span style="color:var(--green-neon); font-weight:800;">↗</span>
+          </div>
+          <div>
+            <h3>Next toppers</h3>
+            <span class="sub">Open Next toppers</span>
+          </div>
         </a>
 
         <a href="http://mjstudyhulk.vercel.app/" target="_blank" rel="noopener noreferrer" class="card searchable">
-          <h3><span>Mission jeet</span> <span>↗</span></h3>
-          <span>Open Mission jeet Server</span>
+          <div class="card-top">
+            <div class="icon-box ic-green">MJ</div>
+            <span style="color:var(--green-neon); font-weight:800;">↗</span>
+          </div>
+          <div>
+            <h3>Mission jeet</h3>
+            <span class="sub">Open Mission jeet</span>
+          </div>
         </a>
       </div>
     </section>
 
     <!-- 4. Dedicated Mathematics Page -->
-    <section class="section" id="mathPageSection" style="display: none;">
+    <section class="section fade-in" id="mathPageSection" style="display: none;">
       <div class="page-header-bar">
         <div>
           <h2 class="section-heading" style="margin-bottom: 4px;">➗ <span>Mathematics</span> — Servers & Batches</h2>
-          <p style="color: var(--text-soft); font-size: 0.88rem;">Select any teacher or batch below to open the server link</p>
+          <p style="color: var(--text-soft); font-size: 0.85rem;">Tap ⭐ to pin any favorite server to top</p>
         </div>
         <button class="back-btn" onclick="switchPage('courses')">← Back to Courses</button>
       </div>
 
-      <div class="server-column-list">
-        <a href="https://shivering-beige-nufdeci7.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
-          <div class="server-info">
-            <div class="server-num">1</div>
-            <div>
-              <div class="server-title">Bhuteshwar sir</div>
-              <span class="server-sub">Mathematics Batch</span>
-            </div>
-          </div>
-          <span class="server-badge">Server 1 ↗</span>
-        </a>
-
-        <a href="https://stiff-turquoise-szlc17jn.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
-          <div class="server-info">
-            <div class="server-num">2</div>
-            <div>
-              <div class="server-title">Aditya ranjan sir</div>
-              <span class="server-sub">Mathematics Batch</span>
-            </div>
-          </div>
-          <span class="server-badge">Server 2 ↗</span>
-        </a>
-
-        <a href="https://compatible-peach-nxcc4lra.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
-          <div class="server-info">
-            <div class="server-num">3</div>
-            <div>
-              <div class="server-title">Rakesh sir</div>
-              <span class="server-sub">Mathematics Batch</span>
-            </div>
-          </div>
-          <span class="server-badge">Server 3 ↗</span>
-        </a>
-
-        <a href="https://straight-olive-0gfzpouc.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
-          <div class="server-info">
-            <div class="server-num">4</div>
-            <div>
-              <div class="server-title">Abhinay sir</div>
-              <span class="server-sub">Mathematics Batch</span>
-            </div>
-          </div>
-          <span class="server-badge">Server 4 ↗</span>
-        </a>
-
-        <a href="https://electric-black-ssbibzw7.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
-          <div class="server-info">
-            <div class="server-num">5</div>
-            <div>
-              <div class="server-title">Maths mania</div>
-              <span class="server-sub">Mathematics Batch</span>
-            </div>
-          </div>
-          <span class="server-badge">Server 5 ↗</span>
-        </a>
-
-        <a href="https://wonderful-gold-9eg5wvn9.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
-          <div class="server-info">
-            <div class="server-num">6</div>
-            <div>
-              <div class="server-title">Spartan foundation</div>
-              <span class="server-sub">Foundation Batch</span>
-            </div>
-          </div>
-          <span class="server-badge">Server 6 ↗</span>
-        </a>
-
-        <a href="https://unchanged-olive-tsad0som.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
-          <div class="server-info">
-            <div class="server-num">7</div>
-            <div>
-              <div class="server-title">Super 100</div>
-              <span class="server-sub">Special Batch</span>
-            </div>
-          </div>
-          <span class="server-badge">Server 7 ↗</span>
-        </a>
-
-        <a href="https://dora-dora-rouge.vercel.app/Vidyagram/Ultra-Calci-1.1" target="_blank" rel="noopener noreferrer" class="server-row searchable">
-          <div class="server-info">
-            <div class="server-num">8</div>
-            <div>
-              <div class="server-title">Ultra calc</div>
-              <span class="server-sub">Calculation Batch</span>
-            </div>
-          </div>
-          <span class="server-badge">Server 8 ↗</span>
-        </a>
-      </div>
+      <div class="server-column-list" id="mathList"></div>
     </section>
 
     <!-- 5. Dedicated Science Page -->
-    <section class="section" id="sciencePageSection" style="display: none;">
+    <section class="section fade-in" id="sciencePageSection" style="display: none;">
       <div class="page-header-bar">
         <div>
-          <h2 class="section-heading" style="margin-bottom: 4px;">📖 <span>Science</span> — Servers & Batches</h2>
-          <p style="color: var(--text-soft); font-size: 0.88rem;">Select a server below to open Science batches</p>
+          <h2 class="section-heading" style="margin-bottom: 4px;">🔬 <span>Science</span> — Servers & Batches</h2>
+          <p style="color: var(--text-soft); font-size: 0.85rem;">Select a server below to open Science batches</p>
         </div>
         <button class="back-btn" onclick="switchPage('courses')">← Back to Courses</button>
       </div>
 
-      <div class="server-column-list">
-        <a href="https://troubled-beige-d2ktwr2j.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
-          <div class="server-info">
-            <div class="server-num">1</div>
-            <div>
-              <div class="server-title">Science Batch</div>
-              <span class="server-sub">Physics, Chemistry & Biology</span>
-            </div>
-          </div>
-          <span class="server-badge">Server 1 ↗</span>
-        </a>
-      </div>
+      <div class="server-column-list" id="scienceList"></div>
     </section>
 
     <!-- 6. Dedicated Reasoning Page -->
-    <section class="section" id="reasoningPageSection" style="display: none;">
+    <section class="section fade-in" id="reasoningPageSection" style="display: none;">
       <div class="page-header-bar">
         <div>
           <h2 class="section-heading" style="margin-bottom: 4px;">⚛️ <span>Reasoning</span> — Servers & Batches</h2>
-          <p style="color: var(--text-soft); font-size: 0.88rem;">Select a teacher or batch below to open Reasoning classes</p>
+          <p style="color: var(--text-soft); font-size: 0.85rem;">Select a teacher or batch below to open Reasoning classes</p>
         </div>
         <button class="back-btn" onclick="switchPage('courses')">← Back to Courses</button>
       </div>
 
-      <div class="server-column-list">
-        <a href="https://reasspl61gg.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
-          <div class="server-info">
-            <div class="server-num">1</div>
-            <div>
-              <div class="server-title">Piyush sir reasoning</div>
-              <span class="server-sub">Reasoning Batch</span>
-            </div>
-          </div>
-          <span class="server-badge">Server 1 ↗</span>
-        </a>
-      </div>
+      <div class="server-column-list" id="reasoningList"></div>
     </section>
 
     <!-- 7. Dedicated Parmar Academy Page -->
-    <section class="section" id="parmarPageSection" style="display: none;">
+    <section class="section fade-in" id="parmarPageSection" style="display: none;">
       <div class="page-header-bar">
         <div>
           <h2 class="section-heading" style="margin-bottom: 4px;">🏛️ <span>Parmar Academy</span> — All Servers</h2>
-          <p style="color: var(--text-soft); font-size: 0.88rem;">Select a batch or server below to open Parmar Academy</p>
+          <p style="color: var(--text-soft); font-size: 0.85rem;">Select a batch or server below to open Parmar Academy</p>
         </div>
         <button class="back-btn" onclick="switchPage('resources')">← Back to Resources</button>
       </div>
 
-      <div class="server-column-list">
-        <a href="https://parmartoppers.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
-          <div class="server-info">
-            <div class="server-num">1</div>
-            <div>
-              <div class="server-title">Parmar Academy Main</div>
-              <span class="server-sub">GS & Toppers Batch</span>
-            </div>
-          </div>
-          <span class="server-badge">Server 1 ↗</span>
-        </a>
-
-        <a href="https://dora-dora-rouge.vercel.app/Parmar-Academy/Parmar-5.0-GK/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
-          <div class="server-info">
-            <div class="server-num">2</div>
-            <div>
-              <div class="server-title">Parmar 5.0 GK</div>
-              <span class="server-sub">GK Special Batch</span>
-            </div>
-          </div>
-          <span class="server-badge">Server 2 ↗</span>
-        </a>
-
-        <a href="https://parmar-academy-combo.vercel.app/" target="_blank" rel="noopener noreferrer" class="server-row searchable">
-          <div class="server-info">
-            <div class="server-num">3</div>
-            <div>
-              <div class="server-title">Parmar Academy Combo</div>
-              <span class="server-sub">All-in-One Combo Batch</span>
-            </div>
-          </div>
-          <span class="server-badge">Server 3 ↗</span>
-        </a>
-      </div>
+      <div class="server-column-list" id="parmarList"></div>
     </section>
 
     <!-- 8. About Page Section -->
-    <section class="section" id="aboutPageSection" style="display: none;">
+    <section class="section fade-in" id="aboutPageSection" style="display: none;">
       <div class="about-card">
         <h3>About NK LearnVerse</h3>
-        <p><strong>NK LearnVerse</strong> is an all-in-one free educational hub created to bring top teachers, batches, study materials, and practice resources together in one clean place.</p>
-        <p style="margin-top: 10px;">Use the <strong>Courses</strong> tab to explore subjects like Mathematics, Science, Reasoning, and General Studies, or check <strong>Resources</strong> for platform-wise batches.</p>
+        <p><strong>NK LearnVerse</strong> is a premium, all-in-one free educational hub built to organize top educators, batches, and practice portals in one fast interface.</p>
+        <p style="margin-top: 10px;">Tap the <strong>⭐ star icon</strong> next to any teacher or batch to pin it directly to your home screen for instant access.</p>
       </div>
     </section>
   </main>
@@ -736,53 +891,129 @@
   </footer>
 
   <script>
-    function switchPage(page) {
-      const banner = document.getElementById('bannerSection');
-      const courses = document.getElementById('coursesSection');
-      const platforms = document.getElementById('platformsSection');
-      const mathPage = document.getElementById('mathPageSection');
-      const sciencePage = document.getElementById('sciencePageSection');
-      const reasoningPage = document.getElementById('reasoningPageSection');
-      const parmarPage = document.getElementById('parmarPageSection');
-      const aboutPage = document.getElementById('aboutPageSection');
+    const serverData = {
+      math: [
+        { id: "m1", title: "Bhuteshwar sir", sub: "Mathematics Batch", url: "https://shivering-beige-nufdeci7.edgeone.dev/" },
+        { id: "m2", title: "Aditya ranjan sir", sub: "Mathematics Batch", url: "https://stiff-turquoise-szlc17jn.edgeone.dev/" },
+        { id: "m3", title: "Rakesh sir", sub: "Mathematics Batch", url: "https://compatible-peach-nxcc4lra.edgeone.dev/" },
+        { id: "m4", title: "Abhinay sir", sub: "Mathematics Batch", url: "https://straight-olive-0gfzpouc.edgeone.dev/" },
+        { id: "m5", title: "Maths mania", sub: "Mathematics Batch", url: "https://electric-black-ssbibzw7.edgeone.dev/" },
+        { id: "m6", title: "Spartan foundation", sub: "Foundation Batch", url: "https://wonderful-gold-9eg5wvn9.edgeone.dev/" },
+        { id: "m7", title: "Super 100", sub: "Special Batch", url: "https://unchanged-olive-tsad0som.edgeone.dev/" },
+        { id: "m8", title: "Ultra calc", sub: "Calculation Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Ultra-Calci-1.1" }
+      ],
+      science: [
+        { id: "s1", title: "Science Batch", sub: "Physics, Chemistry & Biology", url: "https://troubled-beige-d2ktwr2j.edgeone.dev/" }
+      ],
+      reasoning: [
+        { id: "r1", title: "Piyush sir reasoning", sub: "Reasoning Batch", url: "https://reasspl61gg.edgeone.dev/" }
+      ],
+      parmar: [
+        { id: "p1", title: "Parmar Academy Main", sub: "GS & Toppers Batch", url: "https://parmartoppers.edgeone.dev/" },
+        { id: "p2", title: "Parmar 5.0 GK", sub: "GK Special Batch", url: "https://dora-dora-rouge.vercel.app/Parmar-Academy/Parmar-5.0-GK/" },
+        { id: "p3", title: "Parmar Academy Combo", sub: "All-in-One Combo Batch", url: "https://parmar-academy-combo.vercel.app/" }
+      ]
+    };
 
+    let pinnedIds = JSON.parse(localStorage.getItem("nk_pinned_servers") || "[]");
+
+    function renderServerLists() {
+      const mapping = [
+        { key: "math", containerId: "mathList" },
+        { key: "science", containerId: "scienceList" },
+        { key: "reasoning", containerId: "reasoningList" },
+        { key: "parmar", containerId: "parmarList" }
+      ];
+
+      mapping.forEach(({ key, containerId }) => {
+        const container = document.getElementById(containerId);
+        container.innerHTML = serverData[key].map((item, idx) => {
+          const isPinned = pinnedIds.includes(item.id);
+          return `
+            <div class="server-row searchable">
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="server-left">
+                <div class="server-num">${idx + 1}</div>
+                <div>
+                  <div class="server-title">${item.title}</div>
+                  <span class="server-sub">${item.sub}</span>
+                </div>
+              </a>
+              <div class="server-actions">
+                <button class="pin-btn ${isPinned ? 'pinned' : ''}" onclick="togglePin('${item.id}')" title="Pin Server">
+                  ${isPinned ? '⭐' : '☆'}
+                </button>
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="server-badge">Server ${idx + 1} ↗</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+      });
+
+      renderPinnedBar();
+    }
+
+    function togglePin(id) {
+      if (pinnedIds.includes(id)) {
+        pinnedIds = pinnedIds.filter(x => x !== id);
+      } else {
+        pinnedIds.push(id);
+      }
+      localStorage.setItem("nk_pinned_servers", JSON.stringify(pinnedIds));
+      renderServerLists();
+    }
+
+    function renderPinnedBar() {
+      const section = document.getElementById("pinnedSection");
+      const chips = document.getElementById("pinnedChips");
+      const allItems = Object.values(serverData).flat();
+      const pinnedItems = allItems.filter(item => pinnedIds.includes(item.id));
+
+      if (pinnedItems.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      chips.innerHTML = pinnedItems.map(item => `
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="pinned-chip">⭐ ${item.title} ↗</a>
+      `).join("");
+    }
+
+    function switchPage(page) {
+      const sections = [
+        'bannerSection', 'coursesSection', 'platformsSection',
+        'mathPageSection', 'sciencePageSection', 'reasoningPageSection',
+        'parmarPageSection', 'aboutPageSection'
+      ];
+      sections.forEach(id => document.getElementById(id).style.display = 'none');
       document.querySelectorAll('.nav-links button').forEach(btn => btn.classList.remove('active'));
 
-      banner.style.display = 'none';
-      courses.style.display = 'none';
-      platforms.style.display = 'none';
-      mathPage.style.display = 'none';
-      sciencePage.style.display = 'none';
-      reasoningPage.style.display = 'none';
-      parmarPage.style.display = 'none';
-      aboutPage.style.display = 'none';
-
       if (page === 'home') {
-        banner.style.display = 'block';
-        courses.style.display = 'block';
-        platforms.style.display = 'block';
+        document.getElementById('bannerSection').style.display = 'block';
+        document.getElementById('coursesSection').style.display = 'block';
+        document.getElementById('platformsSection').style.display = 'block';
         document.getElementById('nav-home').classList.add('active');
       } else if (page === 'courses') {
-        courses.style.display = 'block';
-        platforms.style.display = 'block';
+        document.getElementById('coursesSection').style.display = 'block';
+        document.getElementById('platformsSection').style.display = 'block';
         document.getElementById('nav-courses').classList.add('active');
       } else if (page === 'resources') {
-        platforms.style.display = 'block';
+        document.getElementById('platformsSection').style.display = 'block';
         document.getElementById('nav-resources').classList.add('active');
       } else if (page === 'about') {
-        aboutPage.style.display = 'block';
+        document.getElementById('aboutPageSection').style.display = 'block';
         document.getElementById('nav-about').classList.add('active');
       } else if (page === 'math') {
-        mathPage.style.display = 'block';
+        document.getElementById('mathPageSection').style.display = 'block';
         document.getElementById('nav-courses').classList.add('active');
       } else if (page === 'science') {
-        sciencePage.style.display = 'block';
+        document.getElementById('sciencePageSection').style.display = 'block';
         document.getElementById('nav-courses').classList.add('active');
       } else if (page === 'reasoning') {
-        reasoningPage.style.display = 'block';
+        document.getElementById('reasoningPageSection').style.display = 'block';
         document.getElementById('nav-courses').classList.add('active');
       } else if (page === 'parmar') {
-        parmarPage.style.display = 'block';
+        document.getElementById('parmarPageSection').style.display = 'block';
         document.getElementById('nav-resources').classList.add('active');
       }
 
@@ -802,9 +1033,11 @@
       const items = document.querySelectorAll('.searchable');
       items.forEach(item => {
         const match = item.innerText.toLowerCase().includes(q);
-        item.style.display = match ? (item.classList.contains('server-row') ? 'flex' : 'block') : 'none';
+        item.style.display = match ? 'flex' : 'none';
       });
     }
+
+    renderServerLists();
   </script>
 
 </body>
