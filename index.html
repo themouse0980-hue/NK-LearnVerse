@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NK LearnVerse — One Place, Unlimited Learning</title>
+  <title>NK LearnVerse — All Platforms, One Destination</title>
   <style>
     :root {
-      --bg-dark: #060b07;
-      --bg-card: #0e1810;
-      --neon-green: #39ff14;
-      --green-soft: #1db954;
+      --bg-dark: #07030c;
+      --bg-card: #12081d;
+      --purple-glow: #b517f2;
+      --purple-bright: #d946ef;
       --text-main: #ffffff;
-      --text-muted: #b3c2b7;
-      --border-glow: rgba(57, 255, 20, 0.35);
+      --text-muted: #c4b5d4;
+      --border-purple: rgba(181, 23, 242, 0.35);
     }
 
     * {
@@ -23,371 +23,304 @@
     }
 
     body {
-      background: radial-gradient(circle at top right, #0d2b12 0%, var(--bg-dark) 55%);
+      background: radial-gradient(circle at top center, #2a0944 0%, var(--bg-dark) 60%);
       color: var(--text-main);
       min-height: 100vh;
-      line-height: 1.6;
     }
 
-    /* Navbar */
+    /* Top Navbar */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 6%;
-      background: rgba(6, 11, 7, 0.9);
-      border-bottom: 1px solid var(--border-glow);
+      padding: 14px 5%;
+      background: rgba(10, 4, 18, 0.92);
+      border-bottom: 1px solid var(--border-purple);
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 50;
       backdrop-filter: blur(8px);
-      flex-wrap: wrap;
-      gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.4rem;
-      font-weight: 800;
       text-decoration: none;
       color: var(--text-main);
+      font-weight: 800;
+      font-size: 1.2rem;
     }
 
-    .brand-badge {
-      background: var(--neon-green);
-      color: #000;
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-weight: 900;
-      box-shadow: 0 0 12px var(--neon-green);
-    }
-
-    .brand span.green {
-      color: var(--neon-green);
-    }
-
-    nav {
-      display: flex;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: 0.2s;
-    }
-
-    nav a:hover, nav a.active {
-      color: var(--neon-green);
-    }
-
-    .search-box {
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #9333ea, #e879f9);
       display: flex;
       align-items: center;
-      background: #111d14;
-      border: 1px solid var(--border-glow);
-      border-radius: 25px;
-      padding: 6px 14px;
+      justify-content: center;
+      font-weight: 900;
+      color: #fff;
+      font-size: 0.9rem;
     }
 
-    .search-box input {
+    .brand span.highlight {
+      color: var(--purple-bright);
+    }
+
+    .admin-btn {
+      background: linear-gradient(90deg, #9333ea, #d946ef);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(217, 70, 239, 0.4);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+      text-align: center;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      background: rgba(147, 51, 234, 0.18);
+      border: 1px solid var(--border-purple);
+      color: #e9d5ff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 6vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero-title span {
+      color: var(--purple-bright);
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 620px;
+      margin: 0 auto 22px;
+      line-height: 1.5;
+    }
+
+    /* Uploaded Banner Photo */
+    .banner-box {
+      margin: 0 auto 24px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-purple);
+      box-shadow: 0 10px 30px rgba(147, 51, 234, 0.25);
+      background: var(--bg-card);
+    }
+
+    .banner-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Search Bar */
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-purple);
+      border-radius: 16px;
+      padding: 6px 6px 6px 16px;
+      margin-bottom: 20px;
+      box-shadow: inset 0 0 12px rgba(147, 51, 234, 0.15);
+    }
+
+    .search-wrap input {
+      flex: 1;
       background: transparent;
       border: none;
       outline: none;
       color: #fff;
-      font-size: 0.9rem;
-      width: 160px;
-    }
-
-    /* Hero Section */
-    .hero {
-      text-align: center;
-      padding: 70px 6% 45px;
-      max-width: 950px;
-      margin: auto;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      padding: 6px 16px;
-      border: 1px solid var(--border-glow);
-      border-radius: 20px;
-      color: var(--neon-green);
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-      background: rgba(57, 255, 20, 0.08);
-    }
-
-    .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.8rem);
-      font-weight: 900;
-      letter-spacing: -0.5px;
-      margin-bottom: 12px;
-    }
-
-    .hero h1 span {
-      color: var(--neon-green);
-      text-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
-    }
-
-    .hero p {
-      font-size: 1.2rem;
-      color: var(--text-muted);
-      margin-bottom: 30px;
-    }
-
-    .hero p span {
-      color: #ffd700;
-      font-weight: 700;
-    }
-
-    .cta-btn {
-      display: inline-block;
-      background: linear-gradient(135deg, var(--neon-green), var(--green-soft));
-      color: #031205;
-      font-weight: 800;
-      padding: 14px 32px;
-      border-radius: 30px;
-      text-decoration: none;
-      font-size: 1.05rem;
-      box-shadow: 0 0 22px rgba(57, 255, 20, 0.45);
-      transition: transform 0.2s;
-    }
-
-    .cta-btn:hover {
-      transform: translateY(-2px);
-    }
-
-    /* Feature Strip */
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      max-width: 1100px;
-      margin: 20px auto 55px;
-      padding: 20px;
-      background: rgba(14, 24, 16, 0.85);
-      border: 1px solid var(--border-glow);
-      border-radius: 16px;
-    }
-
-    .feature-item {
-      text-align: center;
-      padding: 10px;
-      border-right: 1px solid rgba(57, 255, 20, 0.15);
-    }
-
-    .feature-item:last-child {
-      border-right: none;
-    }
-
-    .feature-item h3 {
-      color: var(--neon-green);
-      font-size: 1rem;
-      margin-bottom: 4px;
-    }
-
-    .feature-item p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    /* Courses / Sections */
-    .section {
-      max-width: 1100px;
-      margin: 0 auto 60px;
-      padding: 0 6%;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 2rem;
-      font-weight: 800;
-      margin-bottom: 30px;
-    }
-
-    .section-title span {
-      color: var(--neon-green);
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glow);
-      border-radius: 16px;
-      padding: 26px 20px;
-      text-align: center;
-      text-decoration: none;
-      color: var(--text-main);
-      transition: 0.25s;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: var(--neon-green);
-      box-shadow: 0 8px 25px rgba(57, 255, 20, 0.2);
-    }
-
-    .card-icon {
-      font-size: 2.2rem;
-      background: rgba(57, 255, 20, 0.12);
-      width: 64px;
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 14px;
-      border: 1px solid var(--border-glow);
-    }
-
-    .card h3 {
-      font-size: 1.15rem;
-    }
-
-    .card p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 28px 6%;
-      border-top: 1px solid var(--border-glow);
-      background: #040805;
-      color: var(--text-muted);
       font-size: 0.95rem;
     }
 
-    footer strong {
-      color: var(--neon-green);
+    .search-wrap button {
+      background: linear-gradient(90deg, #9333ea, #c026d3);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    @media (max-width: 700px) {
-      .feature-item {
-        border-right: none;
-        border-bottom: 1px solid rgba(57, 255, 20, 0.15);
-      }
-      .feature-item:last-child {
-        border-bottom: none;
-      }
+    /* Stats Row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-purple);
+      border-radius: 14px;
+      padding: 16px 10px;
+    }
+
+    .stat-num {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Explore Section */
+    .section-left {
+      text-align: left;
+    }
+
+    .section-left h2 {
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    .section-left p.desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .platforms-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .platform-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-purple);
+      border-radius: 14px;
+      padding: 16px;
+      color: #fff;
+      text-decoration: none;
+      display: block;
+      transition: 0.2s;
+    }
+
+    .platform-card:hover {
+      border-color: var(--purple-bright);
+      transform: translateY(-2px);
+    }
+
+    .platform-card h3 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: #f5d0fe;
+    }
+
+    .platform-card span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
   <header>
     <a href="#" class="brand">
-      <span class="brand-badge">NK</span>
-      <span>NK <span class="green">LearnVerse</span></span>
+      <div class="brand-icon">NK</div>
+      <span>NK <span class="highlight">LearnVerse</span></span>
     </a>
-
-    <nav>
-      <a href="#home" class="active">Home</a>
-      <a href="#courses">Courses</a>
-      <a href="#resources">Resources</a>
-      <a href="#about">About</a>
-    </nav>
-
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Search subject..." onkeyup="filterCards()" />
-    </div>
+    <button class="admin-btn" onclick="alert('Admin panel jald hi connect hoga!')">Admin Login</button>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero" id="home">
-    <div class="hero-tag">EDUCATION MUST BE FREE FOR EVERYONE</div>
-    <h1>Welcome to NK <span>LearnVerse</span></h1>
-    <p>One Place, <span>Unlimited</span> Learning 🚀</p>
-    <a href="#courses" class="cta-btn">Start Learning →</a>
-  </section>
+  <main class="container">
+    <div class="pill-badge">✦ YOUR LEARNING HUB ✦</div>
 
-  <!-- Feature Strip -->
-  <div class="section">
-    <div class="features">
-      <div class="feature-item">
-        <h3>🎥 Expert Content</h3>
-        <p>Live & Recorded Classes</p>
+    <h1 class="hero-title">All Platforms,<br /><span>One Destination.</span></h1>
+
+    <p class="hero-sub">
+      Explore learning platforms, find available batches and open authorized class links — all in one simple place.
+    </p>
+
+    <!-- Aapki upload ki hui photo yahan show hogi -->
+    <div class="banner-box">
+      <img src="NKLearnVerse.png" alt="NK LearnVerse Banner" />
+    </div>
+
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search platform, server or class.." onkeyup="searchItems()" />
+      <button onclick="searchItems()">Search</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="platformCount">4</div>
+        <div class="stat-label">Platforms</div>
       </div>
-      <div class="feature-item">
-        <h3>⚡ Free Access</h3>
-        <p>100% Free for Everyone</p>
+      <div class="stat-card">
+        <div class="stat-num" id="serverCount">4</div>
+        <div class="stat-label">Servers</div>
       </div>
-      <div class="feature-item">
-        <h3>📚 Study Material</h3>
-        <p>PDF Notes & Practice Sets</p>
-      </div>
-      <div class="feature-item">
-        <h3>🏆 Community</h3>
-        <p>Learn & Grow Together</p>
+      <div class="stat-card">
+        <div class="stat-num" id="linkCount">4</div>
+        <div class="stat-label">Class links</div>
       </div>
     </div>
-  </div>
 
-  <!-- Courses Section -->
-  <section class="section" id="courses">
-    <h2 class="section-title">Our <span>Courses</span></h2>
-    <div class="cards-grid" id="cardsGrid">
-      <a href="#" class="card">
-        <div class="card-icon">➗</div>
-        <h3>Mathematics</h3>
-        <p>Arithmetic, Advance Maths & Short Tricks</p>
-      </a>
+    <div class="section-left">
+      <h2>Explore Platforms</h2>
+      <p class="desc">Choose a platform to see its available servers.</p>
 
-      <a href="#" class="card">
-        <div class="card-icon">🔬</div>
-        <h3>Science</h3>
-        <p>Physics, Chemistry & Biology Classes</p>
-      </a>
-
-      <a href="#" class="card">
-        <div class="card-icon">🧠</div>
-        <h3>Reasoning</h3>
-        <p>Verbal & Non-Verbal Practice</p>
-      </a>
-
-      <a href="#" class="card">
-        <div class="card-icon">🌍</div>
-        <h3>General Studies</h3>
-        <p>History, Polity, Geography & Current Affairs</p>
-      </a>
-
-      <a href="#" class="card">
-        <div class="card-icon">🎯</div>
-        <h3>Mock Tests & PDFs</h3>
-        <p>Previous Year Papers & Quizzes</p>
-      </a>
+      <div class="platforms-list" id="platformsList">
+        <a href="#" class="platform-card">
+          <h3>Physics Wallah</h3>
+          <span>Server 1 • Batches & Classes</span>
+        </a>
+        <a href="#" class="platform-card">
+          <h3>YouTube</h3>
+          <span>Server 2 • Live & Recorded</span>
+        </a>
+        <a href="#" class="platform-card">
+          <h3>Telegram</h3>
+          <span>Server 3 • PDFs & Updates</span>
+        </a>
+        <a href="#" class="platform-card">
+          <h3>Testbook</h3>
+          <span>Server 4 • Mock Tests</span>
+        </a>
+      </div>
     </div>
-  </section>
-
-  <!-- Footer -->
-  <footer id="about">
-    <p>Let’s Learn, Grow & <strong>Succeed Together...</strong> | © 2026 NK LearnVerse</p>
-  </footer>
+  </main>
 
   <script>
-    function filterCards() {
-      const input = document.getElementById('searchInput').value.toLowerCase();
-      const cards = document.querySelectorAll('.card');
+    function searchItems() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.platform-card');
       cards.forEach(card => {
         const text = card.innerText.toLowerCase();
-        card.style.display = text.includes(input) ? 'flex' : 'none';
+        card.style.display = text.includes(q) ? 'block' : 'none';
       });
     }
   </script>
