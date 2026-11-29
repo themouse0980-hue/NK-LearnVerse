@@ -752,11 +752,11 @@
 
       <div class="stats-strip">
         <div class="stat-pill">
-          <strong>7</strong>
+          <strong>9</strong>
           <span>Platforms</span>
         </div>
         <div class="stat-pill">
-          <strong>23+</strong>
+          <strong>25+</strong>
           <span>Active Servers</span>
         </div>
         <div class="stat-pill">
@@ -877,7 +877,7 @@
     <section class="section fade-in" id="platformsSection">
       <div class="section-head-row">
         <h2 class="section-heading">Explore <span>Platforms & Batches</span></h2>
-        <span class="count-pill">7 Platforms</span>
+        <span class="count-pill">9 Platforms</span>
       </div>
       <div class="cards-grid">
         <a href="https://swstudyhulk.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('Selection way', 'https://swstudyhulk.edgeone.dev/')">
@@ -971,6 +971,19 @@
           </div>
         </a>
 
+        <a href="https://all.codewithvivek.qzz.io/eduteria" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('Edu Teria', 'https://all.codewithvivek.qzz.io/eduteria')">
+          <div class="card-top">
+            <div class="logo-container" style="background:#fff;">
+              <img src="eduteria.png" alt="Edu Teria Logo" />
+            </div>
+            <span style="color:var(--green-neon); font-weight:800;">↗</span>
+          </div>
+          <div>
+            <h3>Edu Teria</h3>
+            <span class="sub">Open Edu Teria Server</span>
+          </div>
+        </a>
+
         <div class="card searchable" onclick="switchPage('math')">
           <div class="card-top">
             <div class="icon-box ic-cyan">🧮</div>
@@ -979,6 +992,19 @@
           <div>
             <h3>Maths Servers</h3>
             <span class="sub">8 Top Teachers & Calc</span>
+          </div>
+        </div>
+
+        <div class="card searchable" onclick="switchPage('futurekul')">
+          <div class="card-top">
+            <div class="logo-container" style="background:#fff;">
+              <img src="futurekul.png" alt="Futurekul Logo" />
+            </div>
+            <span style="color:var(--green-neon); font-weight:800;">→</span>
+          </div>
+          <div>
+            <h3>Futurekul</h3>
+            <span class="sub">2 Servers • Open Page</span>
           </div>
         </div>
       </div>
@@ -1032,7 +1058,19 @@
       <div class="server-column-list" id="parmarList"></div>
     </section>
 
-    <!-- 8. Dedicated Mocks & Typing Hub Page -->
+    <!-- 8. Dedicated Futurekul Page -->
+    <section class="section fade-in" id="futurekulPageSection" style="display: none;">
+      <div class="page-header-bar">
+        <div>
+          <h2 class="section-heading" style="margin-bottom: 4px;">🚀 <span>Futurekul</span> — All Servers</h2>
+          <p style="color: var(--text-soft); font-size: 0.85rem;">Select a server below to open Futurekul</p>
+        </div>
+        <button class="back-btn" onclick="switchPage('resources')">← Back to Resources</button>
+      </div>
+      <div class="server-column-list" id="futurekulList"></div>
+    </section>
+
+    <!-- 9. Dedicated Mocks & Typing Hub Page -->
     <section class="section fade-in" id="mocksPageSection" style="display: none;">
       <div class="page-header-bar">
         <div>
@@ -1044,7 +1082,7 @@
       <div class="server-column-list" id="mocksList"></div>
     </section>
 
-    <!-- 9. About Page Section -->
+    <!-- 10. About Page Section -->
     <section class="section fade-in" id="aboutPageSection" style="display: none;">
       <div class="about-card">
         <h3>About NK LearnVerse</h3>
@@ -1083,6 +1121,10 @@
         { id: "p2", title: "Parmar 5.0 GK", sub: "GK Special Batch", url: "https://dora-dora-rouge.vercel.app/Parmar-Academy/Parmar-5.0-GK/" },
         { id: "p3", title: "Parmar Academy Combo", sub: "All-in-One Combo Batch", url: "https://parmar-academy-combo.vercel.app/" }
       ],
+      futurekul: [
+        { id: "fk1", title: "Futurekul Server 1", sub: "Futurekul Main Portal", url: "https://all.codewithvivek.qzz.io/futurekul" },
+        { id: "fk2", title: "Futurekul Server 2", sub: "Futurekul Backup Portal", url: "https://studybison-fc.space-z.ai/" }
+      ],
       mocks: [
         { id: "mk1", title: "SPH Typing Test Portal", sub: "Hindi & English Typing, 30+ Passages, WPM & Accuracy", url: "https://sphtypingtest.pages.dev/" },
         { id: "mk2", title: "All-in-One Educational Portal", sub: "Complete Study Hub & Resources", url: "https://ankitspecial.silentpreparationhub.workers.dev/" },
@@ -1116,6 +1158,7 @@
         { key: "science", containerId: "scienceList" },
         { key: "reasoning", containerId: "reasoningList" },
         { key: "parmar", containerId: "parmarList" },
+        { key: "futurekul", containerId: "futurekulList" },
         { key: "mocks", containerId: "mocksList" }
       ];
 
@@ -1192,7 +1235,7 @@
       const sections = [
         'bannerSection', 'coursesSection', 'platformsSection',
         'mathPageSection', 'sciencePageSection', 'reasoningPageSection',
-        'parmarPageSection', 'mocksPageSection', 'aboutPageSection'
+        'parmarPageSection', 'futurekulPageSection', 'mocksPageSection', 'aboutPageSection'
       ];
       sections.forEach(id => document.getElementById(id).style.display = 'none');
       document.querySelectorAll('.nav-links button').forEach(btn => btn.classList.remove('active'));
@@ -1224,6 +1267,9 @@
       } else if (page === 'parmar') {
         document.getElementById('parmarPageSection').style.display = 'block';
         document.getElementById('nav-resources').classList.add('active');
+      } else if (page === 'futurekul') {
+        document.getElementById('futurekulPageSection').style.display = 'block';
+        document.getElementById('nav-resources').classList.add('active');
       } else if (page === 'mocks') {
         document.getElementById('mocksPageSection').style.display = 'block';
         document.getElementById('nav-courses').classList.add('active');
@@ -1247,6 +1293,7 @@
         document.getElementById('sciencePageSection').style.display = 'block';
         document.getElementById('reasoningPageSection').style.display = 'block';
         document.getElementById('parmarPageSection').style.display = 'block';
+        document.getElementById('futurekulPageSection').style.display = 'block';
         document.getElementById('mocksPageSection').style.display = 'block';
       } else {
         switchPage('home');
