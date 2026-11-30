@@ -531,16 +531,26 @@
       border: 1px solid var(--border-green);
       color: #fff;
       text-decoration: none;
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 20px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .chip-link:hover {
       border-color: var(--green-neon);
       color: var(--green-neon);
+    }
+
+    .chip-meta {
+      color: var(--green-neon);
+      font-size: 0.75rem;
+      font-weight: 800;
     }
 
     .utility-box.pinned-style .chip-link {
@@ -773,7 +783,7 @@
         </div>
       </div>
 
-      <a href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener noreferrer" class="telegram-btn" onclick="trackRecent('Telegram', 'https://t.me/+ci3EnMDrgswxMjc1')">
+      <a href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener noreferrer" class="telegram-btn" onclick="trackRecent('Telegram', 'https://t.me/+ci3EnMDrgswxMjc1', 'Community', 'Official Channel')">
         <span class="tg-icon-circle" aria-hidden="true">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M21.4 4.2L2.8 11.4C1.5 11.9 1.5 12.6 2.5 12.9L7.3 14.4L18.4 7.4C18.9 7.1 19.4 7.2 19 7.6L10 15.7H10L9.7 20.1C10.1 20.1 10.3 19.9 10.5 19.7L12.8 17.5L17.6 21C18.5 21.5 19.1 21.2 19.3 20.2L22.5 5.4C22.8 4.2 22.1 3.9 21.4 4.2Z" fill="#4dff1a"/>
@@ -903,7 +913,7 @@
           </div>
         </div>
 
-        <a href="https://parmartoppers.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('General Studies', 'https://parmartoppers.edgeone.dev/')">
+        <a href="https://parmartoppers.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('General Studies', 'https://parmartoppers.edgeone.dev/', 'General Studies', 'Direct Server')">
           <div class="card-top">
             <div class="icon-box ic-green">🌍</div>
             <span style="color:var(--green-neon); font-weight:800;">↗</span>
@@ -945,7 +955,7 @@
         <span class="count-pill">9 Platforms</span>
       </div>
       <div class="cards-grid">
-        <a href="https://swstudyhulk.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('Selection way', 'https://swstudyhulk.edgeone.dev/')">
+        <a href="https://swstudyhulk.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('Selection way', 'https://swstudyhulk.edgeone.dev/', 'Platforms', 'Direct Server')">
           <div class="card-top">
             <div class="logo-container">
               <img src="selectionway.png" alt="Selection Way Logo" />
@@ -997,7 +1007,7 @@
           </div>
         </div>
 
-        <a href="http://vgstudyhulk.vercel.app/" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('Vidyagram', 'http://vgstudyhulk.vercel.app/')">
+        <a href="http://vgstudyhulk.vercel.app/" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('Vidyagram', 'http://vgstudyhulk.vercel.app/', 'Platforms', 'Direct Server')">
           <div class="card-top">
             <div class="logo-container" style="background:#091d0e;">
               <img src="vidya.png" alt="Vidyagram Logo" />
@@ -1010,7 +1020,7 @@
           </div>
         </a>
 
-        <a href="http://mjstudyhulk.vercel.app" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('Next toppers', 'http://mjstudyhulk.vercel.app')">
+        <a href="http://mjstudyhulk.vercel.app" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('Next toppers', 'http://mjstudyhulk.vercel.app', 'Platforms', 'Direct Server')">
           <div class="card-top">
             <div class="logo-container">
               <img src="topper.png" alt="Next Toppers Logo" />
@@ -1023,7 +1033,7 @@
           </div>
         </a>
 
-        <a href="http://mjstudyhulk.vercel.app/" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('Mission jeet', 'http://mjstudyhulk.vercel.app/')">
+        <a href="http://mjstudyhulk.vercel.app/" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('Mission jeet', 'http://mjstudyhulk.vercel.app/', 'Platforms', 'Direct Server')">
           <div class="card-top">
             <div class="logo-container" style="background:#000;">
               <img src="mission.png" alt="Mission Jeet Logo" />
@@ -1036,7 +1046,7 @@
           </div>
         </a>
 
-        <a href="https://all.codewithvivek.qzz.io/eduteria" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('Edu Teria', 'https://all.codewithvivek.qzz.io/eduteria')">
+        <a href="https://all.codewithvivek.qzz.io/eduteria" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('Edu Teria', 'https://all.codewithvivek.qzz.io/eduteria', 'Platforms', 'Direct Server')">
           <div class="card-top">
             <div class="logo-container" style="background:#fff;">
               <img src="eduteria.png" alt="Edu Teria Logo" />
@@ -1176,7 +1186,7 @@
       <div class="about-card">
         <h3>About NK LearnVerse</h3>
         <p><strong>NK LearnVerse</strong> is an all-in-one free educational hub built to organize top educators, batches, mock tests, typing portals, and practice resources in one fast interface.</p>
-        <p style="margin-top: 10px;">Tap <strong>⭐</strong> to pin favorites, <strong>📋</strong> to copy any server URL, and check <strong>Recently Opened</strong> for quick access to your last visited links.</p>
+        <p style="margin-top: 10px;">Tap <strong>⭐</strong> to pin favorites, <strong>📋</strong> to copy any server URL, and check <strong>Recently Opened</strong> for quick access to your last visited link.</p>
       </div>
     </section>
   </main>
@@ -1240,11 +1250,22 @@
       ]
     };
 
-    let pinnedIds = JSON.parse(localStorage.getItem("nk_pinned_servers") || "[]");
-    let recentItems = JSON.parse(localStorage.getItem("nk_recent_servers") || "[]");
+    const serviceLabels = {
+      math: "Mathematics",
+      science: "Science",
+      reasoning: "Reasoning",
+      english: "English",
+      pw: "PW",
+      parmar: "Parmar Academy",
+      futurekul: "Futurekul",
+      mocks: "Mocks"
+    };
 
-    function trackRecent(title, url) {
-      recentItems = [{ title, url }, ...recentItems.filter(x => x.url !== url)].slice(0, 6);
+    let pinnedIds = JSON.parse(localStorage.getItem("nk_pinned_servers") || "[]");
+    let recentItems = JSON.parse(localStorage.getItem("nk_recent_servers") || "[]").slice(0, 1);
+
+    function trackRecent(title, url, service = "Server", serverLabel = "") {
+      recentItems = [{ title, url, service, serverLabel }].slice(0, 1);
       localStorage.setItem("nk_recent_servers", JSON.stringify(recentItems));
       renderRecentBar();
     }
@@ -1270,11 +1291,13 @@
 
       mapping.forEach(({ key, containerId }) => {
         const container = document.getElementById(containerId);
+        const serviceName = serviceLabels[key] || "Server";
         container.innerHTML = serverData[key].map((item, idx) => {
           const isPinned = pinnedIds.includes(item.id);
+          const serverLabel = `Server ${idx + 1}`;
           return `
             <div class="server-row searchable">
-              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="server-left" onclick="trackRecent('${item.title.replace(/'/g, "\\'")}', '${item.url}')">
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="server-left" onclick="trackRecent('${item.title.replace(/'/g, "\\'")}', '${item.url}', '${serviceName.replace(/'/g, "\\'")}', '${serverLabel}')">
                 <div class="server-num">${idx + 1}</div>
                 <div>
                   <div class="server-title">${item.title}</div>
@@ -1286,7 +1309,7 @@
                   ${isPinned ? '⭐' : '☆'}
                 </button>
                 <button class="icon-action-btn" onclick="copyServerLink('${item.url}', this)" title="Copy Link">📋</button>
-                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="server-badge" onclick="trackRecent('${item.title.replace(/'/g, "\\'")}', '${item.url}')">Server ${idx + 1} ↗</a>
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="server-badge" onclick="trackRecent('${item.title.replace(/'/g, "\\'")}', '${item.url}', '${serviceName.replace(/'/g, "\\'")}', '${serverLabel}')">${serverLabel} ↗</a>
               </div>
             </div>
           `;
@@ -1310,7 +1333,9 @@
     function renderPinnedBar() {
       const section = document.getElementById("pinnedSection");
       const chips = document.getElementById("pinnedChips");
-      const allItems = Object.values(serverData).flat();
+      const allItems = Object.entries(serverData).flatMap(([key, arr]) =>
+        arr.map((item, idx) => ({ ...item, service: serviceLabels[key] || "Server", serverLabel: `Server ${idx + 1}` }))
+      );
       const pinnedItems = allItems.filter(item => pinnedIds.includes(item.id));
 
       if (pinnedItems.length === 0) {
@@ -1320,7 +1345,10 @@
 
       section.style.display = "block";
       chips.innerHTML = pinnedItems.map(item => `
-        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="chip-link" onclick="trackRecent('${item.title.replace(/'/g, "\\'")}', '${item.url}')">⭐ ${item.title} ↗</a>
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="chip-link" onclick="trackRecent('${item.title.replace(/'/g, "\\'")}', '${item.url}', '${item.service.replace(/'/g, "\\'")}', '${item.serverLabel}')">
+          <span>⭐ ${item.title}</span>
+          <span class="chip-meta">• ${item.service} (${item.serverLabel}) ↗</span>
+        </a>
       `).join("");
     }
 
@@ -1331,10 +1359,16 @@
         section.style.display = "none";
         return;
       }
+      const latest = recentItems[0];
+      const metaText = [latest.service, latest.serverLabel].filter(Boolean).join(" • ");
       section.style.display = "block";
-      chips.innerHTML = recentItems.map(item => `
-        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="chip-link" onclick="trackRecent('${item.title.replace(/'/g, "\\'")}', '${item.url}')">🕒 ${item.title} ↗</a>
-      `).join("");
+      chips.innerHTML = `
+        <a href="${latest.url}" target="_blank" rel="noopener noreferrer" class="chip-link" onclick="trackRecent('${latest.title.replace(/'/g, "\\'")}', '${latest.url}', '${(latest.service || "Server").replace(/'/g, "\\'")}', '${(latest.serverLabel || "").replace(/'/g, "\\'")}')">
+          <span>🕒 ${latest.title}</span>
+          ${metaText ? `<span class="chip-meta">• ${metaText}</span>` : ""}
+          <span>↗</span>
+        </a>
+      `;
     }
 
     function switchPage(page) {
