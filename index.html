@@ -392,7 +392,7 @@
       padding: 16px 14px;
       color: #fff;
       text-decoration: none;
-      transition: all 0.25s ease;
+      transition: all 0.22s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -401,6 +401,7 @@
       position: relative;
       overflow: hidden;
       backdrop-filter: blur(8px);
+      -webkit-tap-highlight-color: transparent;
     }
 
     .card::after {
@@ -422,6 +423,14 @@
       transform: translateY(-4px);
       border-color: var(--green-neon);
       box-shadow: 0 10px 26px rgba(77, 255, 26, 0.24);
+    }
+
+    .card.clicked-highlight,
+    .card:active {
+      border-color: var(--green-neon) !important;
+      background: linear-gradient(145deg, rgba(22, 163, 74, 0.28), rgba(11, 34, 17, 0.96)) !important;
+      box-shadow: 0 0 22px rgba(77, 255, 26, 0.52), inset 0 0 14px rgba(77, 255, 26, 0.22) !important;
+      transform: scale(0.985);
     }
 
     .card-top {
@@ -606,11 +615,19 @@
       padding: 14px 16px;
       color: #fff;
       transition: 0.2s;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .server-row:hover {
       border-color: var(--green-neon);
       background: rgba(18, 44, 24, 0.95);
+    }
+
+    .server-row.clicked-highlight,
+    .server-row:active {
+      border-color: var(--green-neon) !important;
+      background: linear-gradient(145deg, rgba(22, 163, 74, 0.28), rgba(11, 34, 17, 0.96)) !important;
+      box-shadow: 0 0 20px rgba(77, 255, 26, 0.48), inset 0 0 12px rgba(77, 255, 26, 0.2) !important;
     }
 
     .server-left {
@@ -1059,17 +1076,6 @@
           </div>
         </a>
 
-        <div class="card searchable" onclick="switchPage('english')">
-          <div class="card-top">
-            <div class="icon-box ic-cyan">📖</div>
-            <span style="color:var(--green-neon); font-weight:800;">→</span>
-          </div>
-          <div>
-            <h3>English</h3>
-            <span class="sub">3 Batches & Practice</span>
-          </div>
-        </div>
-
         <div class="card searchable" onclick="switchPage('futurekul')">
           <div class="card-top">
             <div class="logo-container" style="background:#fff;">
@@ -1263,6 +1269,24 @@
 
     let pinnedIds = JSON.parse(localStorage.getItem("nk_pinned_servers") || "[]");
     let recentItems = JSON.parse(localStorage.getItem("nk_recent_servers") || "[]").slice(0, 1);
+
+    function highlightElementGreen(el) {
+      if (!el) return;
+      document.querySelectorAll('.card.clicked-highlight, .server-row.clicked-highlight').forEach(node => {
+        node.classList.remove('clicked-highlight');
+      });
+      el.classList.add('clicked-highlight');
+      setTimeout(() => {
+        el.classList.remove('clicked-highlight');
+      }, 900);
+    }
+
+    document.addEventListener('click', function (e) {
+      const targetCard = e.target.closest('.card, .server-row');
+      if (targetCard) {
+        highlightElementGreen(targetCard);
+      }
+    });
 
     function trackRecent(title, url, service = "Server", serverLabel = "") {
       recentItems = [{ title, url, service, serverLabel }].slice(0, 1);
