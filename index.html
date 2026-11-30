@@ -810,7 +810,7 @@
           <span>Platforms</span>
         </div>
         <div class="stat-pill">
-          <strong>25+</strong>
+          <strong>33+</strong>
           <span>Active Servers</span>
         </div>
         <div class="stat-pill">
@@ -856,7 +856,7 @@
     <section class="section fade-in" id="coursesSection">
       <div class="section-head-row">
         <h2 class="section-heading">Our <span>Courses</span></h2>
-        <span class="count-pill">6 Sections</span>
+        <span class="count-pill">7 Sections</span>
       </div>
       <div class="cards-grid">
         <div class="card searchable" onclick="switchPage('math')">
@@ -866,7 +866,7 @@
           </div>
           <div>
             <h3>Mathematics</h3>
-            <span class="sub">8 Servers • Open Page</span>
+            <span class="sub">12 Servers • Open Page</span>
           </div>
         </div>
 
@@ -877,7 +877,7 @@
           </div>
           <div>
             <h3>Science</h3>
-            <span class="sub">1 Server • Open Page</span>
+            <span class="sub">2 Servers • Open Page</span>
           </div>
         </div>
 
@@ -889,6 +889,17 @@
           <div>
             <h3>Reasoning</h3>
             <span class="sub">1 Server • Open Page</span>
+          </div>
+        </div>
+
+        <div class="card searchable" onclick="switchPage('english')">
+          <div class="card-top">
+            <div class="icon-box ic-cyan">📖</div>
+            <span style="color:var(--green-neon); font-weight:800;">→</span>
+          </div>
+          <div>
+            <h3>English</h3>
+            <span class="sub">3 Servers • Open Page</span>
           </div>
         </div>
 
@@ -1038,14 +1049,14 @@
           </div>
         </a>
 
-        <div class="card searchable" onclick="switchPage('math')">
+        <div class="card searchable" onclick="switchPage('english')">
           <div class="card-top">
-            <div class="icon-box ic-cyan">🧮</div>
+            <div class="icon-box ic-cyan">📖</div>
             <span style="color:var(--green-neon); font-weight:800;">→</span>
           </div>
           <div>
-            <h3>Maths Servers</h3>
-            <span class="sub">8 Top Teachers & Calc</span>
+            <h3>English</h3>
+            <span class="sub">3 Batches & Practice</span>
           </div>
         </div>
 
@@ -1100,7 +1111,19 @@
       <div class="server-column-list" id="reasoningList"></div>
     </section>
 
-    <!-- 7. Dedicated Parmar Academy Page -->
+    <!-- 7. Dedicated English Page -->
+    <section class="section fade-in" id="englishPageSection" style="display: none;">
+      <div class="page-header-bar">
+        <div>
+          <h2 class="section-heading" style="margin-bottom: 4px;">📖 <span>English</span> — Servers & Batches</h2>
+          <p style="color: var(--text-soft); font-size: 0.85rem;">Select a batch below to open English classes & practice</p>
+        </div>
+        <button class="back-btn" onclick="switchPage('courses')">← Back to Courses</button>
+      </div>
+      <div class="server-column-list" id="englishList"></div>
+    </section>
+
+    <!-- 8. Dedicated Parmar Academy Page -->
     <section class="section fade-in" id="parmarPageSection" style="display: none;">
       <div class="page-header-bar">
         <div>
@@ -1112,7 +1135,7 @@
       <div class="server-column-list" id="parmarList"></div>
     </section>
 
-    <!-- 8. Dedicated Futurekul Page -->
+    <!-- 9. Dedicated Futurekul Page -->
     <section class="section fade-in" id="futurekulPageSection" style="display: none;">
       <div class="page-header-bar">
         <div>
@@ -1124,7 +1147,7 @@
       <div class="server-column-list" id="futurekulList"></div>
     </section>
 
-    <!-- 9. Dedicated Mocks & Typing Hub Page -->
+    <!-- 10. Dedicated Mocks & Typing Hub Page -->
     <section class="section fade-in" id="mocksPageSection" style="display: none;">
       <div class="page-header-bar">
         <div>
@@ -1136,7 +1159,7 @@
       <div class="server-column-list" id="mocksList"></div>
     </section>
 
-    <!-- 10. About Page Section -->
+    <!-- 11. About Page Section -->
     <section class="section fade-in" id="aboutPageSection" style="display: none;">
       <div class="about-card">
         <h3>About NK LearnVerse</h3>
@@ -1162,13 +1185,23 @@
         { id: "m5", title: "Maths mania", sub: "Mathematics Batch", url: "https://electric-black-ssbibzw7.edgeone.dev/" },
         { id: "m6", title: "Spartan foundation", sub: "Foundation Batch", url: "https://wonderful-gold-9eg5wvn9.edgeone.dev/" },
         { id: "m7", title: "Super 100", sub: "Special Batch", url: "https://unchanged-olive-tsad0som.edgeone.dev/" },
-        { id: "m8", title: "Ultra calc", sub: "Calculation Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Ultra-Calci-1.1" }
+        { id: "m8", title: "Ultra calc", sub: "Calculation Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Ultra-Calci-1.1" },
+        { id: "m9", title: "CHAMPIONS 5.0 — Quadratic Equations", sub: "Mathematics Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Champions-5.0/Quadratic-Equations/index.html" },
+        { id: "m10", title: "CHAMPIONS 5.0 — Profit And Loss", sub: "Mathematics Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Champions-5.0/Proft-And-Loss/index.html" },
+        { id: "m11", title: "STATION MASTER DI ADITYA RANJAN", sub: "DI & Maths Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/Maths/" },
+        { id: "m12", title: "ABHINAY MAINS PRACTICE — Algebra", sub: "Mains Practice Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Abhinay-Mains-Practice/Algebra" }
       ],
       science: [
-        { id: "s1", title: "Science Batch", sub: "Physics, Chemistry & Biology", url: "https://troubled-beige-d2ktwr2j.edgeone.dev/" }
+        { id: "s1", title: "Science Batch", sub: "Physics, Chemistry & Biology", url: "https://troubled-beige-d2ktwr2j.edgeone.dev/" },
+        { id: "s2", title: "STATION MASTER PHYSICS", sub: "Physics Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/Physics/" }
       ],
       reasoning: [
         { id: "r1", title: "Piyush sir reasoning", sub: "Reasoning Batch", url: "https://reasspl61gg.edgeone.dev/" }
+      ],
+      english: [
+        { id: "e1", title: "STATION MASTER ENGLISH — Reading Comprehension", sub: "English Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/English/Reading-Comprehension" },
+        { id: "e2", title: "AMAN SIR VOD 7.0 — Basics Of English", sub: "English Batch", url: "https://dora-dora-rouge.vercel.app/Selection-Way/Aman-Vod/Basics-Of-English" },
+        { id: "e3", title: "AMAN SIR VOD 7.0 — Pronoun", sub: "English Batch", url: "https://dora-dora-rouge.vercel.app/Selection-Way/Aman-Vod/Pronoun" }
       ],
       parmar: [
         { id: "p1", title: "Parmar Academy Main", sub: "GS & Toppers Batch", url: "https://parmartoppers.edgeone.dev/" },
@@ -1211,6 +1244,7 @@
         { key: "math", containerId: "mathList" },
         { key: "science", containerId: "scienceList" },
         { key: "reasoning", containerId: "reasoningList" },
+        { key: "english", containerId: "englishList" },
         { key: "parmar", containerId: "parmarList" },
         { key: "futurekul", containerId: "futurekulList" },
         { key: "mocks", containerId: "mocksList" }
@@ -1289,7 +1323,8 @@
       const sections = [
         'bannerSection', 'coursesSection', 'platformsSection',
         'mathPageSection', 'sciencePageSection', 'reasoningPageSection',
-        'parmarPageSection', 'futurekulPageSection', 'mocksPageSection', 'aboutPageSection'
+        'englishPageSection', 'parmarPageSection', 'futurekulPageSection',
+        'mocksPageSection', 'aboutPageSection'
       ];
       sections.forEach(id => document.getElementById(id).style.display = 'none');
       document.querySelectorAll('.nav-links button').forEach(btn => btn.classList.remove('active'));
@@ -1317,6 +1352,9 @@
         document.getElementById('nav-courses').classList.add('active');
       } else if (page === 'reasoning') {
         document.getElementById('reasoningPageSection').style.display = 'block';
+        document.getElementById('nav-courses').classList.add('active');
+      } else if (page === 'english') {
+        document.getElementById('englishPageSection').style.display = 'block';
         document.getElementById('nav-courses').classList.add('active');
       } else if (page === 'parmar') {
         document.getElementById('parmarPageSection').style.display = 'block';
@@ -1346,6 +1384,7 @@
         document.getElementById('mathPageSection').style.display = 'block';
         document.getElementById('sciencePageSection').style.display = 'block';
         document.getElementById('reasoningPageSection').style.display = 'block';
+        document.getElementById('englishPageSection').style.display = 'block';
         document.getElementById('parmarPageSection').style.display = 'block';
         document.getElementById('futurekulPageSection').style.display = 'block';
         document.getElementById('mocksPageSection').style.display = 'block';
