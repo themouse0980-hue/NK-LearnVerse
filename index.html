@@ -7,8 +7,8 @@
   <style>
     :root {
       --bg-void: #05020d;
-      --bg-panel: rgba(20, 10, 42, 0.84);
-      --bg-card: rgba(25, 12, 52, 0.9);
+      --bg-panel: rgba(20, 10, 42, 0.86);
+      --bg-card: rgba(25, 12, 52, 0.92);
       --purple-neon: #a855f7;
       --violet-bright: #c084fc;
       --indigo-glow: #6366f1;
@@ -17,7 +17,7 @@
       --green-mid: #16a34a;
       --text-white: #ffffff;
       --text-soft: #d8c7f5;
-      --border-purple: rgba(168, 85, 247, 0.36);
+      --border-purple: rgba(168, 85, 247, 0.38);
     }
 
     * {
@@ -52,9 +52,9 @@
       z-index: 0;
     }
 
-    /* Top Announcement Strip */
+    /* Top Ticker */
     .top-ticker {
-      background: linear-gradient(90deg, rgba(88, 28, 135, 0.55), rgba(49, 46, 129, 0.55), rgba(88, 28, 135, 0.55));
+      background: linear-gradient(90deg, rgba(88, 28, 135, 0.58), rgba(49, 46, 129, 0.58), rgba(88, 28, 135, 0.58));
       border-bottom: 1px solid var(--border-purple);
       padding: 7px 14px;
       display: flex;
@@ -79,7 +79,7 @@
       box-shadow: 0 0 14px rgba(168, 85, 247, 0.45);
     }
 
-    /* Top Navigation Bar */
+    /* Navbar */
     .topbar {
       display: flex;
       align-items: center;
@@ -142,6 +142,7 @@
       color: var(--violet-bright);
       text-shadow: 0 0 12px rgba(168, 85, 247, 0.55);
     }
+
     .brand-tagline {
       display: block;
       font-size: 0.66rem;
@@ -263,106 +264,140 @@
       animation: fadeSlide 0.35s ease;
     }
 
-    /* Cosmic Hero Showcase */
+    /* Banner Scene: Krishna + Panda on Books */
     .showcase-wrap {
       max-width: 1120px;
       margin: 18px auto 24px;
       padding: 0 14px;
     }
 
-    .cosmic-hero {
+    .scene-banner {
+      position: relative;
       border-radius: 24px;
-      border: 1.5px solid var(--border-purple);
+      overflow: hidden;
+      border: 1.5px solid rgba(192, 132, 252, 0.45);
       background:
-        radial-gradient(circle at 22% 35%, rgba(168, 85, 247, 0.36), transparent 48%),
-        radial-gradient(circle at 78% 30%, rgba(99, 102, 241, 0.32), transparent 48%),
-        linear-gradient(155deg, rgba(24, 10, 54, 0.95), rgba(10, 5, 25, 0.96));
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.82), 0 0 36px rgba(168, 85, 247, 0.24);
-      padding: 26px 20px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-      align-items: center;
+        radial-gradient(circle at 22% 35%, rgba(129, 140, 248, 0.34), transparent 45%),
+        radial-gradient(circle at 52% 42%, rgba(168, 85, 247, 0.42), transparent 52%),
+        radial-gradient(circle at 84% 25%, rgba(192, 132, 252, 0.25), transparent 45%),
+        linear-gradient(160deg, #160936 0%, #090418 58%, #13072b 100%);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.85), 0 0 38px rgba(168, 85, 247, 0.28);
+      padding: 24px 18px 26px;
     }
 
     @media (min-width: 820px) {
-      .cosmic-hero {
-        grid-template-columns: 1.15fr 0.85fr;
+      .scene-banner {
         padding: 32px 28px;
       }
     }
 
-    .hero-badge {
+    .scene-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (min-width: 820px) {
+      .scene-grid {
+        grid-template-columns: 1.02fr 0.98fr;
+      }
+    }
+
+    .visual-stage {
+      position: relative;
+      min-height: 290px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-top: 12px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 55% 45%, rgba(168, 85, 247, 0.24), rgba(8, 4, 20, 0.55) 75%);
+      border: 1px solid rgba(192, 132, 252, 0.22);
+      overflow: hidden;
+    }
+
+    .krishna-backdrop {
+      position: absolute;
+      left: 4px;
+      top: 8px;
+      width: 145px;
+      height: 215px;
+      opacity: 0.72;
+      pointer-events: none;
+      filter: drop-shadow(0 0 16px rgba(129, 140, 248, 0.55));
+    }
+
+    .panda-books-wrap {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translateY(4px);
+    }
+
+    .banner-copy {
+      text-align: left;
+    }
+
+    .banner-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(168, 85, 247, 0.16);
-      border: 1px solid rgba(192, 132, 252, 0.45);
-      color: var(--violet-bright);
+      background: rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(192, 132, 252, 0.48);
+      color: #f3e8ff;
       font-size: 0.76rem;
       font-weight: 800;
       padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .hero-title {
-      font-size: 2.1rem;
+    .banner-title {
+      font-size: 2.15rem;
       font-weight: 900;
-      line-height: 1.1;
-      letter-spacing: -0.4px;
+      line-height: 1.06;
+      letter-spacing: -0.5px;
     }
 
     @media (min-width: 768px) {
-      .hero-title {
-        font-size: 2.75rem;
+      .banner-title {
+        font-size: 2.8rem;
       }
     }
 
-    .hero-title .grad {
-      background: linear-gradient(90deg, #e879f9, #a855f7, #818cf8);
+    .banner-title .grad {
+      background: linear-gradient(90deg, #f0abfc, #c084fc, #818cf8);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .hero-sub {
+    .banner-sub {
       margin-top: 10px;
       color: var(--text-soft);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       line-height: 1.55;
     }
 
-    .hero-checks {
+    .banner-checks {
       display: flex;
       flex-wrap: wrap;
       gap: 8px 14px;
       margin-top: 14px;
       font-size: 0.8rem;
-      color: #f3e8ff;
       font-weight: 700;
+      color: #faf5ff;
     }
 
-    .hero-actions {
+    .banner-btns {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       margin-top: 18px;
-    }
-
-    .mascot-card {
-      background: radial-gradient(circle at 50% 35%, rgba(168, 85, 247, 0.28), rgba(13, 6, 30, 0.92));
-      border: 1px solid rgba(192, 132, 252, 0.35);
-      border-radius: 20px;
-      padding: 18px;
-      text-align: center;
-      box-shadow: inset 0 0 24px rgba(168, 85, 247, 0.16);
-    }
-
-    .mascot-caption {
-      margin-top: 8px;
-      font-size: 0.82rem;
-      color: var(--text-soft);
-      font-weight: 700;
     }
 
     /* Stats Strip */
@@ -895,7 +930,7 @@
 </head>
 <body>
 
-  <!-- Top Announcement Strip -->
+  <!-- Top Ticker -->
   <div class="top-ticker">
     <span>🔥 <strong>Big Update:</strong> New Servers, Batches & Free Mock/Typing Hub Live Now!</span>
     <button class="ticker-pill" onclick="switchPage('courses')">Explore Now →</button>
@@ -949,41 +984,95 @@
   </header>
 
   <main>
-    <!-- 1. Cosmic Hero & Stats (Home Only) -->
+    <!-- 1. Hero Banner: Krishna + Panda on Books -->
     <section class="showcase-wrap fade-in" id="bannerSection">
-      <div class="cosmic-hero">
-        <div>
-          <div class="hero-badge">👑 Dream Big • Prepare Smart • Achieve More</div>
-          <h1 class="hero-title">NK <span class="grad">LearnVerse</span></h1>
-          <p class="hero-sub">Your ultimate cosmic learning hub — top educators, subject batches, mock test portals, typing practice, and PYQ servers in one place.</p>
-          <div class="hero-checks">
-            <span>✅ Top Educators</span>
-            <span>✅ Active Servers</span>
-            <span>✅ Mocks & Typing</span>
-            <span>✅ 100% Free</span>
-          </div>
-          <div class="hero-actions">
-            <button class="btn-purple" onclick="switchPage('courses')">🚀 Start Learning Now →</button>
-            <button class="btn-outline" onclick="switchPage('mocks')">📝 Mocks Hub (7)</button>
-          </div>
-        </div>
+      <div class="scene-banner">
+        <div class="scene-grid">
+          <!-- Visual Stage: Krishna + Panda + Books -->
+          <div class="visual-stage" aria-label="Krishna, Panda and Books Banner">
+            <!-- Krishna Silhouette with Bansuri -->
+            <svg class="krishna-backdrop" viewBox="0 0 150 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="64" cy="48" r="24" fill="rgba(168,85,247,0.18)"/>
+              <!-- Crown & Peacock Feather -->
+              <path d="M50 32 L64 16 L78 32 Z" fill="#c084fc" opacity="0.85"/>
+              <ellipse cx="64" cy="14" rx="5" ry="8" fill="#818cf8"/>
+              <!-- Head & Face -->
+              <circle cx="64" cy="44" r="13" fill="#6d28d9"/>
+              <!-- Torso & Robe -->
+              <path d="M44 108 C44 74 84 74 84 108 L90 198 L38 198 Z" fill="#4c1d95" opacity="0.9"/>
+              <!-- Flute (Bansuri) -->
+              <line x1="22" y1="88" x2="118" y2="66" stroke="#e879f9" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="52" cy="81" r="1.8" fill="#ffffff"/>
+              <circle cx="64" cy="78" r="1.8" fill="#ffffff"/>
+              <circle cx="76" cy="75" r="1.8" fill="#ffffff"/>
+            </svg>
 
-        <div class="mascot-card">
-          <svg width="160" height="145" viewBox="0 0 180 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NK LearnVerse Panda Mascot">
-            <ellipse cx="90" cy="144" rx="54" ry="9" fill="rgba(168,85,247,0.35)"/>
-            <circle cx="48" cy="44" r="18" fill="#1e1038" stroke="#c084fc" stroke-width="2"/>
-            <circle cx="132" cy="44" r="18" fill="#1e1038" stroke="#c084fc" stroke-width="2"/>
-            <circle cx="90" cy="76" r="42" fill="#ffffff" stroke="#c084fc" stroke-width="2.5"/>
-            <ellipse cx="72" cy="73" rx="11" ry="13" transform="rotate(-12 72 73)" fill="#1c0f36"/>
-            <ellipse cx="108" cy="73" rx="11" ry="13" transform="rotate(12 108 73)" fill="#1c0f36"/>
-            <circle cx="73" cy="72" r="4" fill="#e879f9"/>
-            <circle cx="107" cy="72" r="4" fill="#e879f9"/>
-            <ellipse cx="90" cy="84" rx="6" ry="4.5" fill="#1c0f36"/>
-            <path d="M82 92 Q90 99 98 92" stroke="#1c0f36" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-            <path d="M56 122 C56 108 124 108 124 122 L128 140 L52 140 Z" fill="#2e1065" stroke="#c084fc" stroke-width="2"/>
-            <text x="90" y="132" text-anchor="middle" fill="#e879f9" font-size="14" font-weight="900">NK</text>
-          </svg>
-          <div class="mascot-caption">Study Smart, Grow Big • NK LearnVerse</div>
+            <!-- Panda sitting on Books -->
+            <div class="panda-books-wrap">
+              <svg width="230" height="240" viewBox="0 0 240 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="122" cy="236" rx="84" ry="10" fill="rgba(168,85,247,0.36)"/>
+
+                <!-- Headphones -->
+                <path d="M74 82 C74 36 166 36 166 82" stroke="#e879f9" stroke-width="6" fill="none"/>
+                <rect x="62" y="72" width="18" height="32" rx="8" fill="#2e1065" stroke="#c084fc" stroke-width="2.5"/>
+                <rect x="160" y="72" width="18" height="32" rx="8" fill="#2e1065" stroke="#c084fc" stroke-width="2.5"/>
+
+                <!-- Panda Ears -->
+                <circle cx="84" cy="52" r="18" fill="#180b30" stroke="#c084fc" stroke-width="2"/>
+                <circle cx="156" cy="52" r="18" fill="#180b30" stroke="#c084fc" stroke-width="2"/>
+
+                <!-- Panda Head -->
+                <circle cx="120" cy="84" r="44" fill="#ffffff" stroke="#c084fc" stroke-width="2.5"/>
+
+                <!-- Eye Patches & Sunglasses -->
+                <ellipse cx="101" cy="80" rx="12" ry="14" transform="rotate(-10 101 80)" fill="#180b30"/>
+                <ellipse cx="139" cy="80" rx="12" ry="14" transform="rotate(10 139 80)" fill="#180b30"/>
+                <rect x="86" y="70" width="28" height="18" rx="5" fill="#090414" stroke="#e879f9" stroke-width="2"/>
+                <rect x="126" y="70" width="28" height="18" rx="5" fill="#090414" stroke="#e879f9" stroke-width="2"/>
+                <line x1="114" y1="77" x2="126" y2="77" stroke="#e879f9" stroke-width="2.5"/>
+
+                <!-- Nose & Smile -->
+                <ellipse cx="120" cy="95" rx="6.5" ry="4.5" fill="#180b30"/>
+                <path d="M111 103 Q120 111 129 103" stroke="#180b30" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+
+                <!-- Hoodie Body -->
+                <path d="M78 168 C78 130 162 130 162 168 L168 186 L72 186 Z" fill="#1e0b42" stroke="#c084fc" stroke-width="2.2"/>
+                <text x="120" y="154" text-anchor="middle" fill="#e879f9" font-size="15" font-weight="900">NK</text>
+
+                <!-- Mini Laptop in Panda's Lap -->
+                <polygon points="88,162 152,162 162,180 78,180" fill="#311069" stroke="#c084fc" stroke-width="2"/>
+                <rect x="96" y="142" width="48" height="20" rx="3" fill="#0f0624" stroke="#e879f9" stroke-width="1.8"/>
+                <text x="120" y="156" text-anchor="middle" fill="#f0abfc" font-size="10" font-weight="800">NK</text>
+
+                <!-- Stacked Books at Base -->
+                <rect x="52" y="182" width="136" height="16" rx="4" fill="#4c1d95" stroke="#c084fc" stroke-width="2"/>
+                <line x1="60" y1="187" x2="180" y2="187" stroke="#e9d5ff" stroke-width="1.5"/>
+
+                <rect x="62" y="198" width="122" height="16" rx="4" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
+                <line x1="70" y1="203" x2="176" y2="203" stroke="#dbeafe" stroke-width="1.5"/>
+
+                <rect x="44" y="214" width="152" height="18" rx="4" fill="#6b21a8" stroke="#f0abfc" stroke-width="2"/>
+                <line x1="52" y1="220" x2="188" y2="220" stroke="#fae8ff" stroke-width="1.5"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Banner Text & CTA -->
+          <div class="banner-copy">
+            <div class="banner-chip">👑 Study Smart • Grow Big • NK LearnVerse</div>
+            <h1 class="banner-title">NK <span class="grad">LearnVerse</span></h1>
+            <p class="banner-sub">Your ultimate learning hub — Krishna's grace, smart study focus, active batch servers, mock tests, and typing practice all in one place.</p>
+            <div class="banner-checks">
+              <span>✅ Active Servers</span>
+              <span>✅ Free Resources</span>
+              <span>✅ Mocks & Typing</span>
+              <span>✅ 100% Free</span>
+            </div>
+            <div class="banner-btns">
+              <button class="btn-purple" onclick="switchPage('courses')">🚀 Start Learning Now →</button>
+              <button class="btn-outline" onclick="switchPage('mocks')">📝 Mocks Hub (7)</button>
+            </div>
+          </div>
         </div>
       </div>
 
