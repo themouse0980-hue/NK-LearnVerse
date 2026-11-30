@@ -810,7 +810,7 @@
           <span>Platforms</span>
         </div>
         <div class="stat-pill">
-          <strong>33+</strong>
+          <strong>34+</strong>
           <span>Active Servers</span>
         </div>
         <div class="stat-pill">
@@ -971,18 +971,18 @@
           </div>
         </div>
 
-        <a href="http://studyhulkxpw.ai.studio/" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('PW', 'http://studyhulkxpw.ai.studio/')">
+        <div class="card searchable" onclick="switchPage('pw')">
           <div class="card-top">
             <div class="logo-container">
               <img src="pw.jpg" alt="PW Logo" />
             </div>
-            <span style="color:var(--green-neon); font-weight:800;">↗</span>
+            <span style="color:var(--green-neon); font-weight:800;">→</span>
           </div>
           <div>
             <h3>PW</h3>
-            <span class="sub">Open PW Server</span>
+            <span class="sub">2 Servers • Open Page</span>
           </div>
-        </a>
+        </div>
 
         <div class="card searchable" onclick="switchPage('parmar')">
           <div class="card-top">
@@ -1123,7 +1123,19 @@
       <div class="server-column-list" id="englishList"></div>
     </section>
 
-    <!-- 8. Dedicated Parmar Academy Page -->
+    <!-- 8. Dedicated PW Page -->
+    <section class="section fade-in" id="pwPageSection" style="display: none;">
+      <div class="page-header-bar">
+        <div>
+          <h2 class="section-heading" style="margin-bottom: 4px;">⚡ <span>PW</span> — All Servers</h2>
+          <p style="color: var(--text-soft); font-size: 0.85rem;">Select a server below to open PW batches</p>
+        </div>
+        <button class="back-btn" onclick="switchPage('resources')">← Back to Resources</button>
+      </div>
+      <div class="server-column-list" id="pwList"></div>
+    </section>
+
+    <!-- 9. Dedicated Parmar Academy Page -->
     <section class="section fade-in" id="parmarPageSection" style="display: none;">
       <div class="page-header-bar">
         <div>
@@ -1135,7 +1147,7 @@
       <div class="server-column-list" id="parmarList"></div>
     </section>
 
-    <!-- 9. Dedicated Futurekul Page -->
+    <!-- 10. Dedicated Futurekul Page -->
     <section class="section fade-in" id="futurekulPageSection" style="display: none;">
       <div class="page-header-bar">
         <div>
@@ -1147,7 +1159,7 @@
       <div class="server-column-list" id="futurekulList"></div>
     </section>
 
-    <!-- 10. Dedicated Mocks & Typing Hub Page -->
+    <!-- 11. Dedicated Mocks & Typing Hub Page -->
     <section class="section fade-in" id="mocksPageSection" style="display: none;">
       <div class="page-header-bar">
         <div>
@@ -1159,7 +1171,7 @@
       <div class="server-column-list" id="mocksList"></div>
     </section>
 
-    <!-- 11. About Page Section -->
+    <!-- 12. About Page Section -->
     <section class="section fade-in" id="aboutPageSection" style="display: none;">
       <div class="about-card">
         <h3>About NK LearnVerse</h3>
@@ -1203,6 +1215,10 @@
         { id: "e2", title: "AMAN SIR VOD 7.0 — Basics Of English", sub: "English Batch", url: "https://dora-dora-rouge.vercel.app/Selection-Way/Aman-Vod/Basics-Of-English" },
         { id: "e3", title: "AMAN SIR VOD 7.0 — Pronoun", sub: "English Batch", url: "https://dora-dora-rouge.vercel.app/Selection-Way/Aman-Vod/Pronoun" }
       ],
+      pw: [
+        { id: "pw1", title: "PW Server 1", sub: "PW Main Server", url: "http://studyhulkxpw.ai.studio/" },
+        { id: "pw2", title: "PW Server 2 (Batches)", sub: "PW Batches Stream", url: "https://stream.aryavidya.cc/#/batches" }
+      ],
       parmar: [
         { id: "p1", title: "Parmar Academy Main", sub: "GS & Toppers Batch", url: "https://parmartoppers.edgeone.dev/" },
         { id: "p2", title: "Parmar 5.0 GK", sub: "GK Special Batch", url: "https://dora-dora-rouge.vercel.app/Parmar-Academy/Parmar-5.0-GK/" },
@@ -1245,6 +1261,7 @@
         { key: "science", containerId: "scienceList" },
         { key: "reasoning", containerId: "reasoningList" },
         { key: "english", containerId: "englishList" },
+        { key: "pw", containerId: "pwList" },
         { key: "parmar", containerId: "parmarList" },
         { key: "futurekul", containerId: "futurekulList" },
         { key: "mocks", containerId: "mocksList" }
@@ -1323,8 +1340,8 @@
       const sections = [
         'bannerSection', 'coursesSection', 'platformsSection',
         'mathPageSection', 'sciencePageSection', 'reasoningPageSection',
-        'englishPageSection', 'parmarPageSection', 'futurekulPageSection',
-        'mocksPageSection', 'aboutPageSection'
+        'englishPageSection', 'pwPageSection', 'parmarPageSection',
+        'futurekulPageSection', 'mocksPageSection', 'aboutPageSection'
       ];
       sections.forEach(id => document.getElementById(id).style.display = 'none');
       document.querySelectorAll('.nav-links button').forEach(btn => btn.classList.remove('active'));
@@ -1356,6 +1373,9 @@
       } else if (page === 'english') {
         document.getElementById('englishPageSection').style.display = 'block';
         document.getElementById('nav-courses').classList.add('active');
+      } else if (page === 'pw') {
+        document.getElementById('pwPageSection').style.display = 'block';
+        document.getElementById('nav-resources').classList.add('active');
       } else if (page === 'parmar') {
         document.getElementById('parmarPageSection').style.display = 'block';
         document.getElementById('nav-resources').classList.add('active');
@@ -1385,6 +1405,7 @@
         document.getElementById('sciencePageSection').style.display = 'block';
         document.getElementById('reasoningPageSection').style.display = 'block';
         document.getElementById('englishPageSection').style.display = 'block';
+        document.getElementById('pwPageSection').style.display = 'block';
         document.getElementById('parmarPageSection').style.display = 'block';
         document.getElementById('futurekulPageSection').style.display = 'block';
         document.getElementById('mocksPageSection').style.display = 'block';
