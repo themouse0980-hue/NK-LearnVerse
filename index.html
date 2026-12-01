@@ -579,21 +579,6 @@
       display: block;
     }
 
-    .card.coming-card {
-      cursor: default;
-      opacity: 0.82;
-    }
-
-    .coming-tag {
-      background: rgba(251, 191, 36, 0.15);
-      color: var(--gold-accent);
-      border: 1px solid rgba(251, 191, 36, 0.4);
-      font-size: 0.68rem;
-      padding: 3px 8px;
-      border-radius: 10px;
-      font-weight: 700;
-    }
-
     /* Pinned & Recently Opened Strips */
     .utility-box {
       background: rgba(12, 28, 16, 0.85);
@@ -1074,18 +1059,18 @@
           </div>
         </a>
 
-        <div class="card coming-card searchable">
+        <a href="https://studyastra.xyz/rwa" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('RWA', 'https://studyastra.xyz/rwa', 'Platforms', 'Direct Server')">
           <div class="card-top">
             <div class="logo-container" style="background:#fff;">
               <img src="rwa.png" alt="RWA Logo" />
             </div>
-            <span class="coming-tag">Soon</span>
+            <span style="color:var(--green-neon); font-weight:800;">↗</span>
           </div>
           <div>
             <h3>RWA</h3>
-            <span class="sub">Coming Soon</span>
+            <span class="sub">Open RWA</span>
           </div>
-        </div>
+        </a>
 
         <div class="card searchable" onclick="switchPage('pw')">
           <div class="card-top">
