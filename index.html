@@ -204,7 +204,7 @@
       outline: none;
       color: #fff;
       font-size: 0.88rem;
-      width: 140px;
+      width: 150px;
     }
 
     .clear-search-btn {
@@ -219,7 +219,7 @@
 
     .clear-search-btn:hover { color: #fff; }
 
-    /* Quick Subject / Batch Filter Pills Bar */
+    /* Quick Subject / Batch / Exam Filter Pills Bar */
     .quick-filter-bar {
       width: 100%;
       display: flex;
@@ -248,12 +248,25 @@
       flex-shrink: 0;
     }
 
+    .filter-pill.exam-pill {
+      border-color: rgba(56, 189, 248, 0.36);
+      color: #bae6fd;
+      background: rgba(14, 116, 144, 0.14);
+    }
+
     .filter-pill:hover,
     .filter-pill.active {
       background: rgba(77, 255, 26, 0.18);
       border-color: var(--green-neon);
       color: var(--green-neon);
       box-shadow: 0 0 10px rgba(77, 255, 26, 0.22);
+    }
+
+    .filter-divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
     }
 
     main {
@@ -682,18 +695,40 @@
       animation: pulseDot 1.8s infinite;
     }
 
-    /* Pinned & Recently Opened Strips */
+    .backup-jump-link {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--cyan-accent);
+      text-decoration: none;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .backup-jump-link:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--cyan-accent);
+    }
+
+    /* Pinned, Freshly Added & Recently Opened Strips */
     .utility-box {
       background: rgba(12, 28, 16, 0.85);
       border: 1px solid var(--border-green);
       border-radius: 16px;
       padding: 14px 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .utility-box.pinned-style {
       background: rgba(251, 191, 36, 0.07);
       border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .utility-box.fresh-style {
+      background: rgba(22, 163, 74, 0.08);
+      border-color: rgba(77, 255, 26, 0.32);
     }
 
     .utility-box h3 {
@@ -862,7 +897,7 @@
     .server-actions {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -874,7 +909,7 @@
       height: 34px;
       border-radius: 50%;
       cursor: pointer;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -934,6 +969,13 @@
       color: var(--green-neon);
       margin-bottom: 10px;
       font-size: 1.25rem;
+    }
+
+    .shortcut-hint {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-top: 12px;
+      opacity: 0.88;
     }
 
     /* Report / Disclaimer Modal */
@@ -1102,11 +1144,11 @@
 
     <div class="nav-search">
       <span>🔍</span>
-      <input type="text" id="liveSearch" placeholder="Search sir, batch..." onkeyup="filterAll()" />
+      <input type="text" id="liveSearch" placeholder="Search sir, batch... (/)" onkeyup="filterAll()" />
       <button type="button" class="clear-search-btn" id="clearSearchBtn" onclick="clearSearch()" title="Clear Search">✕</button>
     </div>
 
-    <!-- Quick Subject / Batch Filter Pills -->
+    <!-- Quick Subject / Batch / Exam Filter Pills -->
     <div class="quick-filter-bar" id="quickFilterBar">
       <button class="filter-pill active" data-filter="home" onclick="quickFilter('home', this)">All</button>
       <button class="filter-pill" data-filter="math" onclick="quickFilter('math', this)">➗ Maths (12)</button>
@@ -1117,6 +1159,11 @@
       <button class="filter-pill" data-filter="parmar" onclick="quickFilter('parmar', this)">🏛️ Parmar (3)</button>
       <button class="filter-pill" data-filter="futurekul" onclick="quickFilter('futurekul', this)">🚀 Futurekul</button>
       <button class="filter-pill" data-filter="mocks" onclick="quickFilter('mocks', this)">📝 Mocks (7)</button>
+      <span class="filter-divider"></span>
+      <button class="filter-pill exam-pill" data-exam="ssc" onclick="examQuickSearch('ssc', this)">🎯 SSC</button>
+      <button class="filter-pill exam-pill" data-exam="railway" onclick="examQuickSearch('railway', this)">🚂 Railway</button>
+      <button class="filter-pill exam-pill" data-exam="gk" onclick="examQuickSearch('gk', this)">🌍 GS / GK</button>
+      <button class="filter-pill exam-pill" data-exam="typing" onclick="examQuickSearch('typing', this)">⌨️ Typing & Vocab</button>
     </div>
   </header>
 
@@ -1156,6 +1203,14 @@
       <div class="utility-box pinned-style">
         <h3>⭐ Pinned Favorites</h3>
         <div class="chips-wrap" id="pinnedChips"></div>
+      </div>
+    </section>
+
+    <!-- Freshly Added Strip -->
+    <section class="section" id="freshSection">
+      <div class="utility-box fresh-style">
+        <h3>✨ Freshly Added</h3>
+        <div class="chips-wrap" id="freshChips"></div>
       </div>
     </section>
 
@@ -1233,7 +1288,7 @@
           </div>
           <div>
             <h3>General Studies</h3>
-            <span class="sub">Open GS Server</span>
+            <span class="sub">Open GS Server • GK</span>
           </div>
         </a>
 
@@ -1255,7 +1310,7 @@
           </div>
           <div>
             <h3>Mocks</h3>
-            <span class="sub">7 Portals • Open Page</span>
+            <span class="sub">SSC • Railway • Typing • Vocab</span>
           </div>
         </div>
       </div>
@@ -1277,7 +1332,7 @@
           </div>
           <div>
             <h3>Selection way</h3>
-            <span class="sub">Open Selection way</span>
+            <span class="sub">Open Selection way • SSC</span>
           </div>
         </a>
 
@@ -1290,7 +1345,7 @@
           </div>
           <div>
             <h3>RWA</h3>
-            <span class="sub">Open RWA</span>
+            <span class="sub">Open RWA • SSC • Railway</span>
           </div>
         </a>
 
@@ -1303,7 +1358,7 @@
           </div>
           <div>
             <h3>PW</h3>
-            <span class="sub">3 Servers • Open Page</span>
+            <span class="sub">3 Servers • Backup Ready</span>
           </div>
         </div>
 
@@ -1316,7 +1371,7 @@
           </div>
           <div>
             <h3>Parmar Academy</h3>
-            <span class="sub">3 Servers • Open Page</span>
+            <span class="sub">3 Servers • GS • GK</span>
           </div>
         </div>
 
@@ -1368,7 +1423,7 @@
           </div>
           <div>
             <h3>Edu Teria</h3>
-            <span class="sub">Open Edu Teria Server</span>
+            <span class="sub">Open Edu Teria Server • GK</span>
           </div>
         </a>
 
@@ -1381,7 +1436,7 @@
           </div>
           <div>
             <h3>Futurekul</h3>
-            <span class="sub">2 Servers • Open Page</span>
+            <span class="sub">2 Servers • Backup Ready</span>
           </div>
         </div>
       </div>
@@ -1392,7 +1447,7 @@
       <div class="page-header-bar">
         <div>
           <h2 class="section-heading" style="margin-bottom: 4px;">➗ <span>Mathematics</span> — Servers & Batches</h2>
-          <p style="color: var(--text-soft); font-size: 0.85rem;">Tap ⭐ to pin, 📋 to copy link, or 🚩 to report dead link</p>
+          <p style="color: var(--text-soft); font-size: 0.85rem;">Tap ⭐ to pin, 📋 to copy, 📤 to share, or 🚩 to report dead link</p>
         </div>
         <button class="back-btn" onclick="switchPage('courses')">← Back to Courses</button>
       </div>
@@ -1440,7 +1495,7 @@
       <div class="page-header-bar">
         <div>
           <h2 class="section-heading" style="margin-bottom: 4px;">⚡ <span>PW</span> — All Servers</h2>
-          <p style="color: var(--text-soft); font-size: 0.85rem;">Select a server below to open PW batches</p>
+          <p style="color: var(--text-soft); font-size: 0.85rem;">3 servers available with instant backup switching</p>
         </div>
         <button class="back-btn" onclick="switchPage('resources')">← Back to Resources</button>
       </div>
@@ -1452,7 +1507,7 @@
       <div class="page-header-bar">
         <div>
           <h2 class="section-heading" style="margin-bottom: 4px;">🏛️ <span>Parmar Academy</span> — All Servers</h2>
-          <p style="color: var(--text-soft); font-size: 0.85rem;">Select a batch or server below to open Parmar Academy</p>
+          <p style="color: var(--text-soft); font-size: 0.85rem;">3 servers available for GS, GK & Combo batches</p>
         </div>
         <button class="back-btn" onclick="switchPage('resources')">← Back to Resources</button>
       </div>
@@ -1464,7 +1519,7 @@
       <div class="page-header-bar">
         <div>
           <h2 class="section-heading" style="margin-bottom: 4px;">🚀 <span>Futurekul</span> — All Servers</h2>
-          <p style="color: var(--text-soft); font-size: 0.85rem;">Select a server below to open Futurekul</p>
+          <p style="color: var(--text-soft); font-size: 0.85rem;">Main & backup server links for Futurekul</p>
         </div>
         <button class="back-btn" onclick="switchPage('resources')">← Back to Resources</button>
       </div>
@@ -1488,7 +1543,8 @@
       <div class="about-card">
         <h3>About NK LearnVerse</h3>
         <p><strong>NK LearnVerse</strong> is an all-in-one free educational hub built to organize top educators, batches, mock tests, typing portals, and practice resources in one fast interface.</p>
-        <p style="margin-top: 10px;">Tap <strong>⭐</strong> to pin favorites, <strong>📋</strong> to copy any server URL, <strong>🚩</strong> to report broken links, and check <strong>Recently Opened</strong> for quick access to your last visited link.</p>
+        <p style="margin-top: 10px;">Tap <strong>⭐</strong> to pin favorites, <strong>📋</strong> to copy any server URL, <strong>📤</strong> to share a batch/server link, <strong>🚩</strong> to report broken links, and check <strong>Freshly Added</strong> or <strong>Recently Opened</strong> for quick access.</p>
+        <p class="shortcut-hint">⌨️ Keyboard Shortcut: Press <strong>/</strong> to search quickly, and <strong>Esc</strong> to clear search or close modals.</p>
       </div>
     </section>
   </main>
@@ -1519,30 +1575,30 @@
   <script>
     const serverData = {
       math: [
-        { id: "m1", title: "Bhuteshwar sir", sub: "Mathematics Batch", url: "https://shivering-beige-nufdeci7.edgeone.dev/" },
-        { id: "m2", title: "Aditya ranjan sir", sub: "Mathematics Batch", url: "https://stiff-turquoise-szlc17jn.edgeone.dev/" },
-        { id: "m3", title: "Rakesh sir", sub: "Mathematics Batch", url: "https://compatible-peach-nxcc4lra.edgeone.dev/" },
-        { id: "m4", title: "Abhinay sir", sub: "Mathematics Batch", url: "https://straight-olive-0gfzpouc.edgeone.dev/" },
-        { id: "m5", title: "Maths mania", sub: "Mathematics Batch", url: "https://electric-black-ssbibzw7.edgeone.dev/" },
+        { id: "m1", title: "Bhuteshwar sir", sub: "Mathematics Batch • SSC", url: "https://shivering-beige-nufdeci7.edgeone.dev/" },
+        { id: "m2", title: "Aditya ranjan sir", sub: "Mathematics Batch • SSC & Railway", url: "https://stiff-turquoise-szlc17jn.edgeone.dev/" },
+        { id: "m3", title: "Rakesh sir", sub: "Mathematics Batch • SSC", url: "https://compatible-peach-nxcc4lra.edgeone.dev/" },
+        { id: "m4", title: "Abhinay sir", sub: "Mathematics Batch • SSC", url: "https://straight-olive-0gfzpouc.edgeone.dev/" },
+        { id: "m5", title: "Maths mania", sub: "Mathematics Batch • SSC & Railway", url: "https://electric-black-ssbibzw7.edgeone.dev/" },
         { id: "m6", title: "Spartan foundation", sub: "Foundation Batch", url: "https://wonderful-gold-9eg5wvn9.edgeone.dev/" },
         { id: "m7", title: "Super 100", sub: "Special Batch", url: "https://unchanged-olive-tsad0som.edgeone.dev/" },
         { id: "m8", title: "Ultra calc", sub: "Calculation Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Ultra-Calci-1.1" },
         { id: "m9", title: "CHAMPIONS 5.0 — Quadratic Equations", sub: "Mathematics Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Champions-5.0/Quadratic-Equations/index.html", badge: "HOT" },
         { id: "m10", title: "CHAMPIONS 5.0 — Profit And Loss", sub: "Mathematics Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Champions-5.0/Proft-And-Loss/index.html", badge: "HOT" },
-        { id: "m11", title: "STATION MASTER DI ADITYA RANJAN", sub: "DI & Maths Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/Maths/", badge: "NEW" },
-        { id: "m12", title: "ABHINAY MAINS PRACTICE — Algebra", sub: "Mains Practice Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Abhinay-Mains-Practice/Algebra" }
+        { id: "m11", title: "STATION MASTER DI ADITYA RANJAN", sub: "DI & Maths Batch • Railway", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/Maths/", badge: "NEW" },
+        { id: "m12", title: "ABHINAY MAINS PRACTICE — Algebra", sub: "Mains Practice Batch • SSC", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Abhinay-Mains-Practice/Algebra" }
       ],
       science: [
-        { id: "s1", title: "Science Batch", sub: "Physics, Chemistry & Biology", url: "https://troubled-beige-d2ktwr2j.edgeone.dev/" },
-        { id: "s2", title: "STATION MASTER PHYSICS", sub: "Physics Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/Physics/", badge: "NEW" }
+        { id: "s1", title: "Science Batch", sub: "Physics, Chemistry & Biology • Railway & SSC", url: "https://troubled-beige-d2ktwr2j.edgeone.dev/" },
+        { id: "s2", title: "STATION MASTER PHYSICS", sub: "Physics Batch • Railway", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/Physics/", badge: "NEW" }
       ],
       reasoning: [
-        { id: "r1", title: "Piyush sir reasoning", sub: "Reasoning Batch", url: "https://reasspl61gg.edgeone.dev/", badge: "HOT" }
+        { id: "r1", title: "Piyush sir reasoning", sub: "Reasoning Batch • SSC & Railway", url: "https://reasspl61gg.edgeone.dev/", badge: "HOT" }
       ],
       english: [
         { id: "e1", title: "STATION MASTER ENGLISH — Reading Comprehension", sub: "English Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/English/Reading-Comprehension", badge: "NEW" },
-        { id: "e2", title: "AMAN SIR VOD 7.0 — Basics Of English", sub: "English Batch", url: "https://dora-dora-rouge.vercel.app/Selection-Way/Aman-Vod/Basics-Of-English" },
-        { id: "e3", title: "AMAN SIR VOD 7.0 — Pronoun", sub: "English Batch", url: "https://dora-dora-rouge.vercel.app/Selection-Way/Aman-Vod/Pronoun" }
+        { id: "e2", title: "AMAN SIR VOD 7.0 — Basics Of English", sub: "English Batch • SSC", url: "https://dora-dora-rouge.vercel.app/Selection-Way/Aman-Vod/Basics-Of-English" },
+        { id: "e3", title: "AMAN SIR VOD 7.0 — Pronoun", sub: "English Batch • SSC", url: "https://dora-dora-rouge.vercel.app/Selection-Way/Aman-Vod/Pronoun" }
       ],
       pw: [
         { id: "pw1", title: "PW Server 1", sub: "PW Main Server", url: "http://studyhulkxpw.ai.studio/" },
@@ -1550,9 +1606,9 @@
         { id: "pw3", title: "PW Server 3 (Nexus Learnings)", sub: "PW Nexus Learnings Portal", url: "https://nexuslearnings.ai.studio/pw", badge: "NEW" }
       ],
       parmar: [
-        { id: "p1", title: "Parmar Academy Main", sub: "GS & Toppers Batch", url: "https://parmartoppers.edgeone.dev/", badge: "HOT" },
-        { id: "p2", title: "Parmar 5.0 GK", sub: "GK Special Batch", url: "https://dora-dora-rouge.vercel.app/Parmar-Academy/Parmar-5.0-GK/", badge: "NEW" },
-        { id: "p3", title: "Parmar Academy Combo", sub: "All-in-One Combo Batch", url: "https://parmar-academy-combo.vercel.app/" }
+        { id: "p1", title: "Parmar Academy Main", sub: "GS & Toppers Batch • GK", url: "https://parmartoppers.edgeone.dev/", badge: "HOT" },
+        { id: "p2", title: "Parmar 5.0 GK", sub: "GK Special Batch • SSC & Railway", url: "https://dora-dora-rouge.vercel.app/Parmar-Academy/Parmar-5.0-GK/", badge: "NEW" },
+        { id: "p3", title: "Parmar Academy Combo", sub: "All-in-One Combo Batch • GK", url: "https://parmar-academy-combo.vercel.app/" }
       ],
       futurekul: [
         { id: "fk1", title: "Futurekul Server 1", sub: "Futurekul Main Portal", url: "https://all.codewithvivek.qzz.io/futurekul" },
@@ -1562,12 +1618,18 @@
         { id: "mk1", title: "SPH Typing Test Portal", sub: "Hindi & English Typing, 30+ Passages, WPM & Accuracy", url: "https://sphtypingtest.pages.dev/", badge: "HOT" },
         { id: "mk2", title: "All-in-One Educational Portal", sub: "Complete Study Hub & Resources", url: "https://ankitspecial.silentpreparationhub.workers.dev/" },
         { id: "mk3", title: "GK Compilation Practice", sub: "GK Practice Sets & Compilation", url: "https://lingering-poetry-7369.gkcompilation.workers.dev/" },
-        { id: "mk4", title: "Black Book English Vocab Practice", sub: "English Vocabulary Practice", url: "https://share.google/w5VyTSVOEn0vwZ1wn" },
+        { id: "mk4", title: "Black Book English Vocab Practice", sub: "English Vocabulary Practice • Vocab", url: "https://share.google/w5VyTSVOEn0vwZ1wn" },
         { id: "mk5", title: "Chapter-Wise Mock Test Platform", sub: "Chapter-Wise Mock Tests", url: "https://ankitprep.silentpreparationhub.workers.dev/" },
         { id: "mk6", title: "Pareeksha Kendra Mock Test Portal", sub: "Full & Sectional Mock Tests", url: "https://pareekshakendra.pareekshakendraankit.workers.dev/" },
         { id: "mk7", title: "SPH SSC & Railway PYQ Website", sub: "SSC & Railway Previous Year Questions", url: "https://sph-math.silentpreparationhub.workers.dev/", badge: "NEW" }
       ]
     };
+
+    const freshlyAddedItems = [
+      { title: "RWA", url: "https://studyastra.xyz/rwa", service: "Platforms", serverLabel: "Direct" },
+      { title: "PW Server 3 (Nexus Learnings)", url: "https://nexuslearnings.ai.studio/pw", service: "PW", serverLabel: "Server 3" },
+      { title: "STATION MASTER DI ADITYA RANJAN", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/Maths/", service: "Mathematics", serverLabel: "Server 11" }
+    ];
 
     const serviceLabels = {
       math: "Mathematics",
@@ -1602,6 +1664,25 @@
       }
     });
 
+    document.addEventListener('keydown', function (e) {
+      const searchInput = document.getElementById('liveSearch');
+      const modalOpen = document.getElementById('infoModal').classList.contains('open');
+      const isTypingInInput = ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName);
+
+      if (e.key === '/' && !isTypingInInput && !modalOpen) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      } else if (e.key === 'Escape') {
+        if (modalOpen) {
+          closeModal();
+        } else if (searchInput.value.trim() || document.activeElement === searchInput) {
+          searchInput.blur();
+          clearSearch();
+        }
+      }
+    });
+
     function trackRecent(title, url, service = "Server", serverLabel = "") {
       recentItems = [{ title, url, service, serverLabel }].slice(0, 1);
       localStorage.setItem("nk_recent_servers", JSON.stringify(recentItems));
@@ -1609,6 +1690,20 @@
     }
 
     function copyServerLink(url, btnEl) {
+      navigator.clipboard?.writeText(url);
+      const old = btnEl.textContent;
+      btnEl.textContent = "✓";
+      setTimeout(() => { btnEl.textContent = old; }, 1200);
+    }
+
+    async function shareServerLink(title, url, btnEl) {
+      const shareText = `${title} — NK LearnVerse: ${url}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text: shareText, url });
+          return;
+        } catch (_) {}
+      }
       navigator.clipboard?.writeText(url);
       const old = btnEl.textContent;
       btnEl.textContent = "✓";
@@ -1661,6 +1756,16 @@
       document.getElementById("infoModal").classList.remove("open");
     }
 
+    function renderFreshBar() {
+      const chips = document.getElementById("freshChips");
+      chips.innerHTML = freshlyAddedItems.map(item => `
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="chip-link" onclick="trackRecent('${item.title.replace(/'/g, "\\'")}', '${item.url}', '${item.service.replace(/'/g, "\\'")}', '${item.serverLabel}')">
+          <span>✨ ${item.title}</span>
+          <span class="chip-meta">• ${item.service} (${item.serverLabel}) ↗</span>
+        </a>
+      `).join("");
+    }
+
     function renderServerLists() {
       const mapping = [
         { key: "math", containerId: "mathList" },
@@ -1676,14 +1781,24 @@
       mapping.forEach(({ key, containerId }) => {
         const container = document.getElementById(containerId);
         const serviceName = serviceLabels[key] || "Server";
-        container.innerHTML = serverData[key].map((item, idx) => {
+        const groupArr = serverData[key];
+        const hasMultiple = groupArr.length > 1;
+
+        container.innerHTML = groupArr.map((item, idx) => {
           const isPinned = pinnedIds.includes(item.id);
           const serverLabel = `Server ${idx + 1}`;
+          const nextItem = hasMultiple ? groupArr[(idx + 1) % groupArr.length] : null;
+          const nextIdx = hasMultiple ? ((idx + 1) % groupArr.length) + 1 : null;
           const badgeHtml = item.badge === "NEW"
             ? `<span class="tag-new">New</span>`
             : item.badge === "HOT"
               ? `<span class="tag-hot">Hot</span>`
               : "";
+
+          const backupHtml = nextItem
+            ? `<a href="${nextItem.url}" target="_blank" rel="noopener noreferrer" class="backup-jump-link" onclick="trackRecent('${nextItem.title.replace(/'/g, "\\'")}', '${nextItem.url}', '${serviceName.replace(/'/g, "\\'")}', 'Server ${nextIdx}')">↪ Backup: Server ${nextIdx}</a>`
+            : "";
+
           return `
             <div class="server-row searchable">
               <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="server-left" onclick="trackRecent('${item.title.replace(/'/g, "\\'")}', '${item.url}', '${serviceName.replace(/'/g, "\\'")}', '${serverLabel}')">
@@ -1696,6 +1811,7 @@
                   <div class="server-meta-line">
                     <span class="server-sub">${item.sub}</span>
                     <span class="status-pill"><span class="status-dot"></span>Active</span>
+                    ${backupHtml}
                   </div>
                 </div>
               </a>
@@ -1704,6 +1820,7 @@
                   ${isPinned ? '⭐' : '☆'}
                 </button>
                 <button class="icon-action-btn" onclick="copyServerLink('${item.url}', this)" title="Copy Link">📋</button>
+                <button class="icon-action-btn" onclick="shareServerLink('${item.title.replace(/'/g, "\\'")}', '${item.url}', this)" title="Share Link">📤</button>
                 <button class="icon-action-btn report-btn" onclick="openReportModal('${item.title.replace(/'/g, "\\'")}', '${item.url}', '${serviceName.replace(/'/g, "\\'")}')" title="Report Broken Link">🚩</button>
                 <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="server-badge" onclick="trackRecent('${item.title.replace(/'/g, "\\'")}', '${item.url}', '${serviceName.replace(/'/g, "\\'")}', '${serverLabel}')">${serverLabel} ↗</a>
               </div>
@@ -1712,6 +1829,7 @@
         }).join("");
       });
 
+      renderFreshBar();
       renderPinnedBar();
       renderRecentBar();
     }
@@ -1767,10 +1885,26 @@
       `;
     }
 
-    function syncFilterPills(activeKey) {
+    function syncFilterPills(activeKey, activeExam = "") {
       document.querySelectorAll('.filter-pill').forEach(pill => {
-        pill.classList.toggle('active', pill.dataset.filter === activeKey);
+        if (activeExam) {
+          pill.classList.toggle('active', pill.dataset.exam === activeExam);
+        } else {
+          pill.classList.toggle('active', pill.dataset.filter === activeKey);
+        }
       });
+    }
+
+    function examQuickSearch(keyword, pillEl) {
+      const input = document.getElementById('liveSearch');
+      const isAlreadySelected = pillEl.classList.contains('active') && input.value.trim().toLowerCase() === keyword;
+      if (isAlreadySelected) {
+        clearSearch();
+        return;
+      }
+      input.value = keyword;
+      filterAll();
+      syncFilterPills('', keyword);
     }
 
     function quickFilter(target, pillEl) {
