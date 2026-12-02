@@ -13,6 +13,7 @@
       --green-mid: #16a34a;
       --gold-accent: #fbbf24;
       --cyan-accent: #38bdf8;
+      --red-accent: #f87171;
       --text-white: #ffffff;
       --text-soft: #b5cbb8;
       --border-green: rgba(77, 255, 26, 0.28);
@@ -86,6 +87,11 @@
     @keyframes floatBob {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-3px); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
     }
 
     .logo-badge {
@@ -213,6 +219,43 @@
 
     .clear-search-btn:hover { color: #fff; }
 
+    /* Quick Subject / Batch Filter Pills Bar */
+    .quick-filter-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding-top: 4px;
+      scrollbar-width: none;
+    }
+
+    .quick-filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      background: rgba(12, 28, 16, 0.9);
+      border: 1px solid var(--border-green);
+      color: var(--text-soft);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+
+    .filter-pill:hover,
+    .filter-pill.active {
+      background: rgba(77, 255, 26, 0.18);
+      border-color: var(--green-neon);
+      color: var(--green-neon);
+      box-shadow: 0 0 10px rgba(77, 255, 26, 0.22);
+    }
+
     main {
       flex: 1;
       position: relative;
@@ -321,6 +364,10 @@
       cursor: pointer;
       box-shadow: 0 0 16px rgba(77, 255, 26, 0.4);
       transition: 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .btn-green:hover { transform: scale(1.03); }
@@ -335,6 +382,10 @@
       font-size: 0.86rem;
       cursor: pointer;
       transition: 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .btn-outline:hover {
@@ -499,6 +550,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
     }
 
     .logo-container {
@@ -577,6 +629,57 @@
       font-size: 0.76rem;
       color: var(--text-soft);
       display: block;
+    }
+
+    /* New / Hot Pill Tags */
+    .tag-new,
+    .tag-hot {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      vertical-align: middle;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .tag-new {
+      background: rgba(77, 255, 26, 0.16);
+      color: var(--green-neon);
+      border: 1px solid rgba(77, 255, 26, 0.48);
+    }
+
+    .tag-hot {
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--gold-accent);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+
+    /* Working Server Status Pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--green-neon);
+      background: rgba(77, 255, 26, 0.1);
+      border: 1px solid rgba(77, 255, 26, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green-neon);
+      box-shadow: 0 0 8px var(--green-neon);
+      animation: pulseDot 1.8s infinite;
     }
 
     /* Pinned & Recently Opened Strips */
@@ -690,6 +793,7 @@
       color: #fff;
       transition: 0.2s;
       -webkit-tap-highlight-color: transparent;
+      flex-wrap: wrap;
     }
 
     .server-row:hover {
@@ -711,7 +815,7 @@
       text-decoration: none;
       color: #fff;
       flex: 1;
-      min-width: 0;
+      min-width: 200px;
     }
 
     .server-num {
@@ -729,17 +833,30 @@
       flex-shrink: 0;
     }
 
+    .server-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .server-title {
       font-weight: 700;
       font-size: 0.98rem;
       color: #ffffff;
     }
 
+    .server-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
     .server-sub {
       font-size: 0.76rem;
       color: var(--text-soft);
-      display: block;
-      margin-top: 2px;
     }
 
     .server-actions {
@@ -773,6 +890,12 @@
       color: var(--gold-accent);
       border-color: var(--gold-accent);
       background: rgba(251, 191, 36, 0.15);
+    }
+
+    .icon-action-btn.report-btn:hover {
+      border-color: var(--red-accent);
+      color: var(--red-accent);
+      background: rgba(248, 113, 113, 0.14);
     }
 
     .server-badge {
@@ -813,40 +936,126 @@
       font-size: 1.25rem;
     }
 
+    /* Report / Disclaimer Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(1, 5, 2, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 250;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(11, 27, 15, 0.96);
+      border: 1.5px solid var(--green-neon);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85), 0 0 28px rgba(77, 255, 26, 0.25);
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h3 {
+      font-size: 1.08rem;
+      color: var(--green-neon);
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .modal-body p {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .report-preview {
+      background: rgba(4, 12, 6, 0.9);
+      border: 1px solid var(--border-green);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: #e2f5e4;
+      margin-bottom: 14px;
+      word-break: break-word;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Enhanced Clean Footer */
     footer {
       text-align: center;
-      padding: 20px 14px;
+      padding: 22px 14px;
       border-top: 1px solid var(--border-green);
       background: rgba(2, 6, 3, 0.96);
       color: var(--text-soft);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       position: relative;
       z-index: 1;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 12px;
     }
 
     footer strong {
       color: var(--green-neon);
     }
 
-    .top-btn {
-      background: rgba(77, 255, 26, 0.14);
-      border: 1px solid var(--border-green);
-      color: var(--green-neon);
-      padding: 6px 12px;
-      border-radius: 18px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .top-btn:hover {
+    .footer-pill-btn {
+      background: rgba(77, 255, 26, 0.08);
+      border: 1px solid var(--border-green);
+      color: #d6e6d8;
+      padding: 6px 13px;
+      border-radius: 18px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .footer-pill-btn:hover {
       background: var(--green-neon);
       color: #030d04;
+      border-color: var(--green-neon);
     }
   </style>
 </head>
@@ -895,6 +1104,19 @@
       <span>🔍</span>
       <input type="text" id="liveSearch" placeholder="Search sir, batch..." onkeyup="filterAll()" />
       <button type="button" class="clear-search-btn" id="clearSearchBtn" onclick="clearSearch()" title="Clear Search">✕</button>
+    </div>
+
+    <!-- Quick Subject / Batch Filter Pills -->
+    <div class="quick-filter-bar" id="quickFilterBar">
+      <button class="filter-pill active" data-filter="home" onclick="quickFilter('home', this)">All</button>
+      <button class="filter-pill" data-filter="math" onclick="quickFilter('math', this)">➗ Maths (12)</button>
+      <button class="filter-pill" data-filter="science" onclick="quickFilter('science', this)">🔬 Science (2)</button>
+      <button class="filter-pill" data-filter="reasoning" onclick="quickFilter('reasoning', this)">⚛️ Reasoning</button>
+      <button class="filter-pill" data-filter="english" onclick="quickFilter('english', this)">📖 English (3)</button>
+      <button class="filter-pill" data-filter="pw" onclick="quickFilter('pw', this)">⚡ PW (3)</button>
+      <button class="filter-pill" data-filter="parmar" onclick="quickFilter('parmar', this)">🏛️ Parmar (3)</button>
+      <button class="filter-pill" data-filter="futurekul" onclick="quickFilter('futurekul', this)">🚀 Futurekul</button>
+      <button class="filter-pill" data-filter="mocks" onclick="quickFilter('mocks', this)">📝 Mocks (7)</button>
     </div>
   </header>
 
@@ -963,7 +1185,7 @@
         <div class="card searchable" onclick="switchPage('math')">
           <div class="card-top">
             <div class="icon-box ic-blue">➗</div>
-            <span style="color:var(--green-neon); font-weight:800;">→</span>
+            <span class="tag-hot">Hot</span>
           </div>
           <div>
             <h3>Mathematics</h3>
@@ -996,7 +1218,7 @@
         <div class="card searchable" onclick="switchPage('english')">
           <div class="card-top">
             <div class="icon-box ic-cyan">📖</div>
-            <span style="color:var(--green-neon); font-weight:800;">→</span>
+            <span class="tag-new">New</span>
           </div>
           <div>
             <h3>English</h3>
@@ -1029,7 +1251,7 @@
         <div class="card searchable" onclick="switchPage('mocks')">
           <div class="card-top">
             <div class="icon-box ic-gold">📝</div>
-            <span style="color:var(--green-neon); font-weight:800;">→</span>
+            <span class="tag-hot">7 Portals</span>
           </div>
           <div>
             <h3>Mocks</h3>
@@ -1064,7 +1286,7 @@
             <div class="logo-container" style="background:#fff;">
               <img src="rwa.png" alt="RWA Logo" />
             </div>
-            <span style="color:var(--green-neon); font-weight:800;">↗</span>
+            <span class="tag-new">New</span>
           </div>
           <div>
             <h3>RWA</h3>
@@ -1077,7 +1299,7 @@
             <div class="logo-container">
               <img src="pw.jpg" alt="PW Logo" />
             </div>
-            <span style="color:var(--green-neon); font-weight:800;">→</span>
+            <span class="tag-hot">3 Servers</span>
           </div>
           <div>
             <h3>PW</h3>
@@ -1170,7 +1392,7 @@
       <div class="page-header-bar">
         <div>
           <h2 class="section-heading" style="margin-bottom: 4px;">➗ <span>Mathematics</span> — Servers & Batches</h2>
-          <p style="color: var(--text-soft); font-size: 0.85rem;">Tap ⭐ to pin, 📋 to copy link, or open server</p>
+          <p style="color: var(--text-soft); font-size: 0.85rem;">Tap ⭐ to pin, 📋 to copy link, or 🚩 to report dead link</p>
         </div>
         <button class="back-btn" onclick="switchPage('courses')">← Back to Courses</button>
       </div>
@@ -1266,15 +1488,32 @@
       <div class="about-card">
         <h3>About NK LearnVerse</h3>
         <p><strong>NK LearnVerse</strong> is an all-in-one free educational hub built to organize top educators, batches, mock tests, typing portals, and practice resources in one fast interface.</p>
-        <p style="margin-top: 10px;">Tap <strong>⭐</strong> to pin favorites, <strong>📋</strong> to copy any server URL, and check <strong>Recently Opened</strong> for quick access to your last visited link.</p>
+        <p style="margin-top: 10px;">Tap <strong>⭐</strong> to pin favorites, <strong>📋</strong> to copy any server URL, <strong>🚩</strong> to report broken links, and check <strong>Recently Opened</strong> for quick access to your last visited link.</p>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Report / Disclaimer Modal -->
+  <div class="modal-backdrop" id="infoModal" onclick="if(event.target === this) closeModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Report Broken Link</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Enhanced Clean Footer -->
   <footer>
     <p>🏆 Let’s Learn, Grow & <strong>Succeed Together...</strong> | NK LearnVerse</p>
-    <button class="top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Top</button>
+    <div class="footer-links">
+      <button class="footer-pill-btn" onclick="switchPage('about')">ⓘ About</button>
+      <a href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener noreferrer" class="footer-pill-btn">✈️ Telegram</a>
+      <button class="footer-pill-btn" onclick="openReportModal('General Batch / Link Request', '', 'NK LearnVerse')">🚩 Report / Request</button>
+      <button class="footer-pill-btn" onclick="openDisclaimerModal()">⚖️ Disclaimer</button>
+      <button class="footer-pill-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Top</button>
+    </div>
   </footer>
 
   <script>
@@ -1288,31 +1527,31 @@
         { id: "m6", title: "Spartan foundation", sub: "Foundation Batch", url: "https://wonderful-gold-9eg5wvn9.edgeone.dev/" },
         { id: "m7", title: "Super 100", sub: "Special Batch", url: "https://unchanged-olive-tsad0som.edgeone.dev/" },
         { id: "m8", title: "Ultra calc", sub: "Calculation Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Ultra-Calci-1.1" },
-        { id: "m9", title: "CHAMPIONS 5.0 — Quadratic Equations", sub: "Mathematics Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Champions-5.0/Quadratic-Equations/index.html" },
-        { id: "m10", title: "CHAMPIONS 5.0 — Profit And Loss", sub: "Mathematics Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Champions-5.0/Proft-And-Loss/index.html" },
-        { id: "m11", title: "STATION MASTER DI ADITYA RANJAN", sub: "DI & Maths Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/Maths/" },
+        { id: "m9", title: "CHAMPIONS 5.0 — Quadratic Equations", sub: "Mathematics Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Champions-5.0/Quadratic-Equations/index.html", badge: "HOT" },
+        { id: "m10", title: "CHAMPIONS 5.0 — Profit And Loss", sub: "Mathematics Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Champions-5.0/Proft-And-Loss/index.html", badge: "HOT" },
+        { id: "m11", title: "STATION MASTER DI ADITYA RANJAN", sub: "DI & Maths Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/Maths/", badge: "NEW" },
         { id: "m12", title: "ABHINAY MAINS PRACTICE — Algebra", sub: "Mains Practice Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Abhinay-Mains-Practice/Algebra" }
       ],
       science: [
         { id: "s1", title: "Science Batch", sub: "Physics, Chemistry & Biology", url: "https://troubled-beige-d2ktwr2j.edgeone.dev/" },
-        { id: "s2", title: "STATION MASTER PHYSICS", sub: "Physics Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/Physics/" }
+        { id: "s2", title: "STATION MASTER PHYSICS", sub: "Physics Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/Physics/", badge: "NEW" }
       ],
       reasoning: [
-        { id: "r1", title: "Piyush sir reasoning", sub: "Reasoning Batch", url: "https://reasspl61gg.edgeone.dev/" }
+        { id: "r1", title: "Piyush sir reasoning", sub: "Reasoning Batch", url: "https://reasspl61gg.edgeone.dev/", badge: "HOT" }
       ],
       english: [
-        { id: "e1", title: "STATION MASTER ENGLISH — Reading Comprehension", sub: "English Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/English/Reading-Comprehension" },
+        { id: "e1", title: "STATION MASTER ENGLISH — Reading Comprehension", sub: "English Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/English/Reading-Comprehension", badge: "NEW" },
         { id: "e2", title: "AMAN SIR VOD 7.0 — Basics Of English", sub: "English Batch", url: "https://dora-dora-rouge.vercel.app/Selection-Way/Aman-Vod/Basics-Of-English" },
         { id: "e3", title: "AMAN SIR VOD 7.0 — Pronoun", sub: "English Batch", url: "https://dora-dora-rouge.vercel.app/Selection-Way/Aman-Vod/Pronoun" }
       ],
       pw: [
         { id: "pw1", title: "PW Server 1", sub: "PW Main Server", url: "http://studyhulkxpw.ai.studio/" },
         { id: "pw2", title: "PW Server 2 (Batches)", sub: "PW Batches Stream", url: "https://stream.aryavidya.cc/#/batches" },
-        { id: "pw3", title: "PW Server 3 (Nexus Learnings)", sub: "PW Nexus Learnings Portal", url: "https://nexuslearnings.ai.studio/pw" }
+        { id: "pw3", title: "PW Server 3 (Nexus Learnings)", sub: "PW Nexus Learnings Portal", url: "https://nexuslearnings.ai.studio/pw", badge: "NEW" }
       ],
       parmar: [
-        { id: "p1", title: "Parmar Academy Main", sub: "GS & Toppers Batch", url: "https://parmartoppers.edgeone.dev/" },
-        { id: "p2", title: "Parmar 5.0 GK", sub: "GK Special Batch", url: "https://dora-dora-rouge.vercel.app/Parmar-Academy/Parmar-5.0-GK/" },
+        { id: "p1", title: "Parmar Academy Main", sub: "GS & Toppers Batch", url: "https://parmartoppers.edgeone.dev/", badge: "HOT" },
+        { id: "p2", title: "Parmar 5.0 GK", sub: "GK Special Batch", url: "https://dora-dora-rouge.vercel.app/Parmar-Academy/Parmar-5.0-GK/", badge: "NEW" },
         { id: "p3", title: "Parmar Academy Combo", sub: "All-in-One Combo Batch", url: "https://parmar-academy-combo.vercel.app/" }
       ],
       futurekul: [
@@ -1320,13 +1559,13 @@
         { id: "fk2", title: "Futurekul Server 2", sub: "Futurekul Backup Portal", url: "https://studybison-fc.space-z.ai/" }
       ],
       mocks: [
-        { id: "mk1", title: "SPH Typing Test Portal", sub: "Hindi & English Typing, 30+ Passages, WPM & Accuracy", url: "https://sphtypingtest.pages.dev/" },
+        { id: "mk1", title: "SPH Typing Test Portal", sub: "Hindi & English Typing, 30+ Passages, WPM & Accuracy", url: "https://sphtypingtest.pages.dev/", badge: "HOT" },
         { id: "mk2", title: "All-in-One Educational Portal", sub: "Complete Study Hub & Resources", url: "https://ankitspecial.silentpreparationhub.workers.dev/" },
         { id: "mk3", title: "GK Compilation Practice", sub: "GK Practice Sets & Compilation", url: "https://lingering-poetry-7369.gkcompilation.workers.dev/" },
         { id: "mk4", title: "Black Book English Vocab Practice", sub: "English Vocabulary Practice", url: "https://share.google/w5VyTSVOEn0vwZ1wn" },
         { id: "mk5", title: "Chapter-Wise Mock Test Platform", sub: "Chapter-Wise Mock Tests", url: "https://ankitprep.silentpreparationhub.workers.dev/" },
         { id: "mk6", title: "Pareeksha Kendra Mock Test Portal", sub: "Full & Sectional Mock Tests", url: "https://pareekshakendra.pareekshakendraankit.workers.dev/" },
-        { id: "mk7", title: "SPH SSC & Railway PYQ Website", sub: "SSC & Railway Previous Year Questions", url: "https://sph-math.silentpreparationhub.workers.dev/" }
+        { id: "mk7", title: "SPH SSC & Railway PYQ Website", sub: "SSC & Railway Previous Year Questions", url: "https://sph-math.silentpreparationhub.workers.dev/", badge: "NEW" }
       ]
     };
 
@@ -1376,6 +1615,52 @@
       setTimeout(() => { btnEl.textContent = old; }, 1200);
     }
 
+    function openReportModal(title, url, serviceName) {
+      const modal = document.getElementById("infoModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalBody = document.getElementById("modalBody");
+      const reportText = url
+        ? `NK LearnVerse Broken Link Report:\nSection: ${serviceName}\nServer: ${title}\nURL: ${url}`
+        : `NK LearnVerse Request / Feedback:\nPlease add / update batch on NK LearnVerse.`;
+
+      modalTitle.textContent = url ? "🚩 Report Broken Link" : "🚩 Report / Request Batch";
+      modalBody.innerHTML = `
+        <p>${url ? "Agar ye server ya link kaam nahi kar raha hai, to report copy karke Telegram group mein bhej dein:" : "Koi naya batch ya link add karwana ho to Telegram par message bhejein:"}</p>
+        <div class="report-preview" id="reportCopyBox">${reportText.replace(/\n/g, "<br>")}</div>
+        <div class="modal-actions">
+          <button class="btn-outline" onclick="copyReportText(this)">📋 Copy Report</button>
+          <a href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener noreferrer" class="btn-green">✈️ Send on Telegram ↗</a>
+        </div>
+      `;
+      modal.dataset.rawText = reportText;
+      modal.classList.add("open");
+    }
+
+    function copyReportText(btnEl) {
+      const raw = document.getElementById("infoModal").dataset.rawText || "";
+      navigator.clipboard?.writeText(raw);
+      const old = btnEl.textContent;
+      btnEl.textContent = "✓ Copied!";
+      setTimeout(() => { btnEl.textContent = old; }, 1400);
+    }
+
+    function openDisclaimerModal() {
+      const modal = document.getElementById("infoModal");
+      document.getElementById("modalTitle").textContent = "⚖️ Disclaimer";
+      document.getElementById("modalBody").innerHTML = `
+        <p><strong>NK LearnVerse</strong> sirf educational links aur study portals ko ek jagah organize karne wala directory hub hai. Hum kisi bhi video, PDF ya third-party server ko khud host nahi karte.</p>
+        <p>Agar kisi third-party server ka link expire ho jaye to aap <strong>🚩</strong> button se report kar sakte hain.</p>
+        <div class="modal-actions">
+          <button class="btn-green" onclick="closeModal()">Samajh Gaya ✓</button>
+        </div>
+      `;
+      modal.classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("infoModal").classList.remove("open");
+    }
+
     function renderServerLists() {
       const mapping = [
         { key: "math", containerId: "mathList" },
@@ -1394,13 +1679,24 @@
         container.innerHTML = serverData[key].map((item, idx) => {
           const isPinned = pinnedIds.includes(item.id);
           const serverLabel = `Server ${idx + 1}`;
+          const badgeHtml = item.badge === "NEW"
+            ? `<span class="tag-new">New</span>`
+            : item.badge === "HOT"
+              ? `<span class="tag-hot">Hot</span>`
+              : "";
           return `
             <div class="server-row searchable">
               <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="server-left" onclick="trackRecent('${item.title.replace(/'/g, "\\'")}', '${item.url}', '${serviceName.replace(/'/g, "\\'")}', '${serverLabel}')">
                 <div class="server-num">${idx + 1}</div>
                 <div>
-                  <div class="server-title">${item.title}</div>
-                  <span class="server-sub">${item.sub}</span>
+                  <div class="server-title-row">
+                    <span class="server-title">${item.title}</span>
+                    ${badgeHtml}
+                  </div>
+                  <div class="server-meta-line">
+                    <span class="server-sub">${item.sub}</span>
+                    <span class="status-pill"><span class="status-dot"></span>Active</span>
+                  </div>
                 </div>
               </a>
               <div class="server-actions">
@@ -1408,6 +1704,7 @@
                   ${isPinned ? '⭐' : '☆'}
                 </button>
                 <button class="icon-action-btn" onclick="copyServerLink('${item.url}', this)" title="Copy Link">📋</button>
+                <button class="icon-action-btn report-btn" onclick="openReportModal('${item.title.replace(/'/g, "\\'")}', '${item.url}', '${serviceName.replace(/'/g, "\\'")}')" title="Report Broken Link">🚩</button>
                 <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="server-badge" onclick="trackRecent('${item.title.replace(/'/g, "\\'")}', '${item.url}', '${serviceName.replace(/'/g, "\\'")}', '${serverLabel}')">${serverLabel} ↗</a>
               </div>
             </div>
@@ -1470,6 +1767,26 @@
       `;
     }
 
+    function syncFilterPills(activeKey) {
+      document.querySelectorAll('.filter-pill').forEach(pill => {
+        pill.classList.toggle('active', pill.dataset.filter === activeKey);
+      });
+    }
+
+    function quickFilter(target, pillEl) {
+      const searchInput = document.getElementById('liveSearch');
+      if (searchInput.value.trim()) {
+        searchInput.value = '';
+        document.getElementById('clearSearchBtn').style.display = 'none';
+        document.getElementById('noResultsBox').style.display = 'none';
+        document.querySelectorAll('.searchable').forEach(item => {
+          item.style.display = 'flex';
+        });
+      }
+      switchPage(target);
+      syncFilterPills(target);
+    }
+
     function switchPage(page) {
       const sections = [
         'bannerSection', 'coursesSection', 'platformsSection',
@@ -1521,6 +1838,7 @@
         document.getElementById('nav-courses').classList.add('active');
       }
 
+      syncFilterPills(page);
       renderPinnedBar();
       renderRecentBar();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1533,6 +1851,7 @@
       clearBtn.style.display = q.length > 0 ? 'inline-block' : 'none';
 
       if (q.length > 0) {
+        syncFilterPills('');
         document.getElementById('coursesSection').style.display = 'block';
         document.getElementById('platformsSection').style.display = 'block';
         document.getElementById('mathPageSection').style.display = 'block';
