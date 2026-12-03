@@ -1155,9 +1155,11 @@
       <button class="filter-pill" data-filter="science" onclick="quickFilter('science', this)">🔬 Science (2)</button>
       <button class="filter-pill" data-filter="reasoning" onclick="quickFilter('reasoning', this)">⚛️ Reasoning</button>
       <button class="filter-pill" data-filter="english" onclick="quickFilter('english', this)">📖 English (3)</button>
+      <button class="filter-pill" data-filter="selectionway" onclick="quickFilter('selectionway', this)">🎯 Selection Way (4)</button>
       <button class="filter-pill" data-filter="pw" onclick="quickFilter('pw', this)">⚡ PW (3)</button>
       <button class="filter-pill" data-filter="parmar" onclick="quickFilter('parmar', this)">🏛️ Parmar (3)</button>
       <button class="filter-pill" data-filter="futurekul" onclick="quickFilter('futurekul', this)">🚀 Futurekul</button>
+      <button class="filter-pill" data-filter="yesofficer" onclick="quickFilter('yesofficer', this)">👮 Yes Officer</button>
       <button class="filter-pill" data-filter="mocks" onclick="quickFilter('mocks', this)">📝 Mocks (7)</button>
       <span class="filter-divider"></span>
       <button class="filter-pill exam-pill" data-exam="ssc" onclick="examQuickSearch('ssc', this)">🎯 SSC</button>
@@ -1176,11 +1178,11 @@
 
       <div class="stats-strip">
         <div class="stat-pill">
-          <strong>9</strong>
+          <strong>10</strong>
           <span>Platforms</span>
         </div>
         <div class="stat-pill">
-          <strong>35+</strong>
+          <strong>39+</strong>
           <span>Active Servers</span>
         </div>
         <div class="stat-pill">
@@ -1320,21 +1322,21 @@
     <section class="section fade-in" id="platformsSection">
       <div class="section-head-row">
         <h2 class="section-heading">Explore <span>Platforms & Batches</span></h2>
-        <span class="count-pill">9 Platforms</span>
+        <span class="count-pill">10 Platforms</span>
       </div>
       <div class="cards-grid">
-        <a href="https://swstudyhulk.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('Selection way', 'https://swstudyhulk.edgeone.dev/', 'Platforms', 'Direct Server')">
+        <div class="card searchable" onclick="switchPage('selectionway')">
           <div class="card-top">
             <div class="logo-container">
               <img src="selectionway.png" alt="Selection Way Logo" />
             </div>
-            <span style="color:var(--green-neon); font-weight:800;">↗</span>
+            <span class="tag-new">4 Servers</span>
           </div>
           <div>
             <h3>Selection way</h3>
-            <span class="sub">Open Selection way • SSC</span>
+            <span class="sub">4 Servers • SSC • Backup Ready</span>
           </div>
-        </a>
+        </div>
 
         <a href="https://studyastra.xyz/rwa" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('RWA', 'https://studyastra.xyz/rwa', 'Platforms', 'Direct Server')">
           <div class="card-top">
@@ -1439,6 +1441,19 @@
             <span class="sub">2 Servers • Backup Ready</span>
           </div>
         </div>
+
+        <div class="card searchable" onclick="switchPage('yesofficer')">
+          <div class="card-top">
+            <div class="logo-container" style="background:#000;">
+              <img src="yes.png" alt="Yes Officer Logo" />
+            </div>
+            <span class="tag-new">New</span>
+          </div>
+          <div>
+            <h3>Yes Officer</h3>
+            <span class="sub">1 Server • Open Page</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1490,7 +1505,19 @@
       <div class="server-column-list" id="englishList"></div>
     </section>
 
-    <!-- 8. Dedicated PW Page -->
+    <!-- 8. Dedicated Selection Way Page -->
+    <section class="section fade-in" id="selectionwayPageSection" style="display: none;">
+      <div class="page-header-bar">
+        <div>
+          <h2 class="section-heading" style="margin-bottom: 4px;">🎯 <span>Selection Way</span> — All Servers</h2>
+          <p style="color: var(--text-soft); font-size: 0.85rem;">4 servers available with instant backup switching</p>
+        </div>
+        <button class="back-btn" onclick="switchPage('resources')">← Back to Resources</button>
+      </div>
+      <div class="server-column-list" id="selectionwayList"></div>
+    </section>
+
+    <!-- 9. Dedicated PW Page -->
     <section class="section fade-in" id="pwPageSection" style="display: none;">
       <div class="page-header-bar">
         <div>
@@ -1502,7 +1529,7 @@
       <div class="server-column-list" id="pwList"></div>
     </section>
 
-    <!-- 9. Dedicated Parmar Academy Page -->
+    <!-- 10. Dedicated Parmar Academy Page -->
     <section class="section fade-in" id="parmarPageSection" style="display: none;">
       <div class="page-header-bar">
         <div>
@@ -1514,7 +1541,7 @@
       <div class="server-column-list" id="parmarList"></div>
     </section>
 
-    <!-- 10. Dedicated Futurekul Page -->
+    <!-- 11. Dedicated Futurekul Page -->
     <section class="section fade-in" id="futurekulPageSection" style="display: none;">
       <div class="page-header-bar">
         <div>
@@ -1526,7 +1553,19 @@
       <div class="server-column-list" id="futurekulList"></div>
     </section>
 
-    <!-- 11. Dedicated Mocks & Typing Hub Page -->
+    <!-- 11B. Dedicated Yes Officer Page -->
+    <section class="section fade-in" id="yesofficerPageSection" style="display: none;">
+      <div class="page-header-bar">
+        <div>
+          <h2 class="section-heading" style="margin-bottom: 4px;">👮 <span>Yes Officer</span> — Servers & Batches</h2>
+          <p style="color: var(--text-soft); font-size: 0.85rem;">Select a server below to open Yes Officer portal</p>
+        </div>
+        <button class="back-btn" onclick="switchPage('resources')">← Back to Resources</button>
+      </div>
+      <div class="server-column-list" id="yesofficerList"></div>
+    </section>
+
+    <!-- 12. Dedicated Mocks & Typing Hub Page -->
     <section class="section fade-in" id="mocksPageSection" style="display: none;">
       <div class="page-header-bar">
         <div>
@@ -1538,7 +1577,7 @@
       <div class="server-column-list" id="mocksList"></div>
     </section>
 
-    <!-- 12. About Page Section -->
+    <!-- 13. About Page Section -->
     <section class="section fade-in" id="aboutPageSection" style="display: none;">
       <div class="about-card">
         <h3>About NK LearnVerse</h3>
@@ -1600,6 +1639,12 @@
         { id: "e2", title: "AMAN SIR VOD 7.0 — Basics Of English", sub: "English Batch • SSC", url: "https://dora-dora-rouge.vercel.app/Selection-Way/Aman-Vod/Basics-Of-English" },
         { id: "e3", title: "AMAN SIR VOD 7.0 — Pronoun", sub: "English Batch • SSC", url: "https://dora-dora-rouge.vercel.app/Selection-Way/Aman-Vod/Pronoun" }
       ],
+      selectionway: [
+        { id: "sw1", title: "Selection Way Server 1", sub: "Selection Way Main Server • SSC", url: "https://swstudyhulk.edgeone.dev/" },
+        { id: "sw2", title: "Selection Way Server 2 (StudyBison)", sub: "Selection Way Batches Portal • SSC", url: "https://sw-studybison.space-z.ai/", badge: "NEW" },
+        { id: "sw3", title: "Selection Way Server 3 (Vivek)", sub: "Selection Way Batches Portal • SSC", url: "https://sw.codewithvivek.xyz/", badge: "NEW" },
+        { id: "sw4", title: "Selection Way Server 4 (PWNexus)", sub: "Selection Way Batches Portal • SSC", url: "https://pwnexus.eu.cc/selection-way", badge: "NEW" }
+      ],
       pw: [
         { id: "pw1", title: "PW Server 1", sub: "PW Main Server", url: "http://studyhulkxpw.ai.studio/" },
         { id: "pw2", title: "PW Server 2 (Batches)", sub: "PW Batches Stream", url: "https://stream.aryavidya.cc/#/batches" },
@@ -1614,6 +1659,9 @@
         { id: "fk1", title: "Futurekul Server 1", sub: "Futurekul Main Portal", url: "https://all.codewithvivek.qzz.io/futurekul" },
         { id: "fk2", title: "Futurekul Server 2", sub: "Futurekul Backup Portal", url: "https://studybison-fc.space-z.ai/" }
       ],
+      yesofficer: [
+        { id: "yo1", title: "Yes Officer Server 1", sub: "Yes Officer Portal • PWNexus", url: "https://pwnexus.eu.cc/yes-officer", badge: "NEW" }
+      ],
       mocks: [
         { id: "mk1", title: "SPH Typing Test Portal", sub: "Hindi & English Typing, 30+ Passages, WPM & Accuracy", url: "https://sphtypingtest.pages.dev/", badge: "HOT" },
         { id: "mk2", title: "All-in-One Educational Portal", sub: "Complete Study Hub & Resources", url: "https://ankitspecial.silentpreparationhub.workers.dev/" },
@@ -1626,9 +1674,9 @@
     };
 
     const freshlyAddedItems = [
-      { title: "RWA", url: "https://studyastra.xyz/rwa", service: "Platforms", serverLabel: "Direct" },
-      { title: "PW Server 3 (Nexus Learnings)", url: "https://nexuslearnings.ai.studio/pw", service: "PW", serverLabel: "Server 3" },
-      { title: "STATION MASTER DI ADITYA RANJAN", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/Maths/", service: "Mathematics", serverLabel: "Server 11" }
+      { title: "Yes Officer", url: "https://pwnexus.eu.cc/yes-officer", service: "Yes Officer", serverLabel: "Server 1" },
+      { title: "Selection Way Server 2 (StudyBison)", url: "https://sw-studybison.space-z.ai/", service: "Selection Way", serverLabel: "Server 2" },
+      { title: "Selection Way Server 3 (Vivek)", url: "https://sw.codewithvivek.xyz/", service: "Selection Way", serverLabel: "Server 3" }
     ];
 
     const serviceLabels = {
@@ -1636,9 +1684,11 @@
       science: "Science",
       reasoning: "Reasoning",
       english: "English",
+      selectionway: "Selection Way",
       pw: "PW",
       parmar: "Parmar Academy",
       futurekul: "Futurekul",
+      yesofficer: "Yes Officer",
       mocks: "Mocks"
     };
 
@@ -1772,9 +1822,11 @@
         { key: "science", containerId: "scienceList" },
         { key: "reasoning", containerId: "reasoningList" },
         { key: "english", containerId: "englishList" },
+        { key: "selectionway", containerId: "selectionwayList" },
         { key: "pw", containerId: "pwList" },
         { key: "parmar", containerId: "parmarList" },
         { key: "futurekul", containerId: "futurekulList" },
+        { key: "yesofficer", containerId: "yesofficerList" },
         { key: "mocks", containerId: "mocksList" }
       ];
 
@@ -1925,8 +1977,9 @@
       const sections = [
         'bannerSection', 'coursesSection', 'platformsSection',
         'mathPageSection', 'sciencePageSection', 'reasoningPageSection',
-        'englishPageSection', 'pwPageSection', 'parmarPageSection',
-        'futurekulPageSection', 'mocksPageSection', 'aboutPageSection'
+        'englishPageSection', 'selectionwayPageSection', 'pwPageSection',
+        'parmarPageSection', 'futurekulPageSection', 'yesofficerPageSection',
+        'mocksPageSection', 'aboutPageSection'
       ];
       sections.forEach(id => document.getElementById(id).style.display = 'none');
       document.querySelectorAll('.nav-links button').forEach(btn => btn.classList.remove('active'));
@@ -1958,6 +2011,9 @@
       } else if (page === 'english') {
         document.getElementById('englishPageSection').style.display = 'block';
         document.getElementById('nav-courses').classList.add('active');
+      } else if (page === 'selectionway') {
+        document.getElementById('selectionwayPageSection').style.display = 'block';
+        document.getElementById('nav-resources').classList.add('active');
       } else if (page === 'pw') {
         document.getElementById('pwPageSection').style.display = 'block';
         document.getElementById('nav-resources').classList.add('active');
@@ -1966,6 +2022,9 @@
         document.getElementById('nav-resources').classList.add('active');
       } else if (page === 'futurekul') {
         document.getElementById('futurekulPageSection').style.display = 'block';
+        document.getElementById('nav-resources').classList.add('active');
+      } else if (page === 'yesofficer') {
+        document.getElementById('yesofficerPageSection').style.display = 'block';
         document.getElementById('nav-resources').classList.add('active');
       } else if (page === 'mocks') {
         document.getElementById('mocksPageSection').style.display = 'block';
@@ -1992,9 +2051,11 @@
         document.getElementById('sciencePageSection').style.display = 'block';
         document.getElementById('reasoningPageSection').style.display = 'block';
         document.getElementById('englishPageSection').style.display = 'block';
+        document.getElementById('selectionwayPageSection').style.display = 'block';
         document.getElementById('pwPageSection').style.display = 'block';
         document.getElementById('parmarPageSection').style.display = 'block';
         document.getElementById('futurekulPageSection').style.display = 'block';
+        document.getElementById('yesofficerPageSection').style.display = 'block';
         document.getElementById('mocksPageSection').style.display = 'block';
       } else {
         switchPage('home');
