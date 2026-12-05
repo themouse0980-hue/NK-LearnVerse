@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NK Study Bee 🐝 — Premium Learning Hub</title>
+  <title>NK LearnVerse — Premium Learning Hub</title>
   <style>
     :root {
-      --bg-black: #050402;
-      --bg-panel: rgba(24, 18, 5, 0.86);
-      --bg-card: rgba(30, 22, 6, 0.9);
-      --gold-neon: #fbbf24;
-      --gold-mid: #d97706;
-      --amber-bright: #fde047;
+      --bg-black: #020604;
+      --bg-panel: rgba(10, 24, 14, 0.82);
+      --bg-card: rgba(13, 31, 18, 0.88);
+      --green-neon: #4dff1a;
+      --green-mid: #16a34a;
+      --gold-accent: #fbbf24;
       --cyan-accent: #38bdf8;
       --red-accent: #f87171;
       --text-white: #ffffff;
-      --text-soft: #e5d8b0;
-      --border-gold: rgba(251, 191, 36, 0.32);
+      --text-soft: #b5cbb8;
+      --border-green: rgba(77, 255, 26, 0.28);
     }
 
     * {
@@ -30,9 +30,9 @@
     body {
       background-color: var(--bg-black);
       background-image:
-        radial-gradient(circle at 18% 16%, rgba(217, 119, 6, 0.24) 0%, transparent 45%),
-        radial-gradient(circle at 82% 28%, rgba(251, 191, 36, 0.14) 0%, transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.14) 0%, transparent 52%);
+        radial-gradient(circle at 15% 15%, rgba(22, 163, 74, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(77, 255, 26, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.14) 0%, transparent 50%);
       color: var(--text-white);
       min-height: 100vh;
       display: flex;
@@ -44,7 +44,7 @@
       content: "";
       position: fixed;
       inset: 0;
-      background-image: radial-gradient(rgba(251, 191, 36, 0.3) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(77, 255, 26, 0.28) 1px, transparent 1px);
       background-size: 36px 36px;
       opacity: 0.2;
       pointer-events: none;
@@ -58,8 +58,8 @@
       justify-content: space-between;
       gap: 10px;
       padding: 12px 4%;
-      background: rgba(8, 6, 2, 0.88);
-      border-bottom: 1px solid var(--border-gold);
+      background: rgba(3, 9, 5, 0.86);
+      border-bottom: 1px solid var(--border-green);
       position: sticky;
       top: 0;
       z-index: 100;
@@ -98,56 +98,56 @@
       width: 50px;
       height: 50px;
       border-radius: 50%;
-      border: 2px solid var(--gold-neon);
-      background: radial-gradient(circle at 35% 30%, #452704 0%, #070502 78%);
+      border: 2px solid var(--green-neon);
+      background: radial-gradient(circle at 35% 30%, #163d1c 0%, #030704 75%);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.45), inset 0 0 10px rgba(251, 191, 36, 0.25);
+      box-shadow: 0 0 18px rgba(77, 255, 26, 0.45), inset 0 0 10px rgba(77, 255, 26, 0.25);
       animation: floatBob 3.2s ease-in-out infinite;
       flex-shrink: 0;
     }
 
     .brand-text {
       font-weight: 900;
-      font-size: 1.06rem;
-      line-height: 1.1;
+      font-size: 1.08rem;
+      line-height: 1.08;
     }
 
     .brand-text .white-part { color: #ffffff; }
-    .brand-text .gold-part {
-      color: var(--gold-neon);
-      text-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+    .brand-text .green-part {
+      color: var(--green-neon);
+      text-shadow: 0 0 10px rgba(77, 255, 26, 0.45);
     }
 
-    /* Gold Telegram Pill Button */
+    /* Slim Green Telegram Pill Button */
     .telegram-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: linear-gradient(135deg, var(--amber-bright), var(--gold-neon), var(--gold-mid));
-      color: #140d01;
+      background: linear-gradient(135deg, var(--green-neon), var(--green-mid));
+      color: #031105;
       text-decoration: none;
       font-weight: 800;
       font-size: 0.8rem;
       line-height: 1;
       padding: 5px 11px 5px 5px;
       border-radius: 999px;
-      box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+      box-shadow: 0 0 12px rgba(77, 255, 26, 0.32);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
       flex-shrink: 0;
     }
 
     .telegram-btn:hover {
       transform: translateY(-1px) scale(1.02);
-      box-shadow: 0 0 16px rgba(251, 191, 36, 0.52);
+      box-shadow: 0 0 16px rgba(77, 255, 26, 0.48);
     }
 
     .tg-icon-circle {
       width: 21px;
       height: 21px;
       border-radius: 50%;
-      background: #140d01;
+      background: #031105;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -163,9 +163,9 @@
 
     .nav-links button {
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 20px;
-      color: #f3ead0;
+      color: #d6e6d8;
       font-weight: 600;
       font-size: 0.86rem;
       padding: 6px 13px;
@@ -175,27 +175,27 @@
 
     .nav-links button:hover,
     .nav-links button.active {
-      color: #140d01;
-      background: var(--gold-neon);
-      border-color: var(--gold-neon);
+      color: #031005;
+      background: var(--green-neon);
+      border-color: var(--green-neon);
       font-weight: 800;
-      box-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+      box-shadow: 0 0 14px rgba(77, 255, 26, 0.45);
     }
 
     .nav-search {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(22, 16, 4, 0.92);
-      border: 1px solid var(--border-gold);
+      background: rgba(9, 22, 12, 0.92);
+      border: 1px solid var(--border-green);
       border-radius: 25px;
       padding: 6px 12px;
       transition: 0.2s;
     }
 
     .nav-search:focus-within {
-      border-color: var(--gold-neon);
-      box-shadow: 0 0 14px rgba(251, 191, 36, 0.3);
+      border-color: var(--green-neon);
+      box-shadow: 0 0 14px rgba(77, 255, 26, 0.28);
     }
 
     .nav-search input {
@@ -235,8 +235,8 @@
     }
 
     .filter-pill {
-      background: rgba(26, 19, 5, 0.92);
-      border: 1px solid var(--border-gold);
+      background: rgba(12, 28, 16, 0.9);
+      border: 1px solid var(--border-green);
       color: var(--text-soft);
       font-size: 0.76rem;
       font-weight: 700;
@@ -249,17 +249,17 @@
     }
 
     .filter-pill.exam-pill {
-      border-color: rgba(56, 189, 248, 0.38);
+      border-color: rgba(56, 189, 248, 0.36);
       color: #bae6fd;
-      background: rgba(14, 116, 144, 0.15);
+      background: rgba(14, 116, 144, 0.14);
     }
 
     .filter-pill:hover,
     .filter-pill.active {
-      background: rgba(251, 191, 36, 0.2);
-      border-color: var(--gold-neon);
-      color: var(--gold-neon);
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.24);
+      background: rgba(77, 255, 26, 0.18);
+      border-color: var(--green-neon);
+      color: var(--green-neon);
+      box-shadow: 0 0 10px rgba(77, 255, 26, 0.22);
     }
 
     .filter-divider {
@@ -300,8 +300,8 @@
     .artwork-frame {
       border-radius: 22px;
       overflow: hidden;
-      border: 1.5px solid var(--border-gold);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85), 0 0 30px rgba(251, 191, 36, 0.2);
+      border: 1.5px solid var(--border-green);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.8), 0 0 30px rgba(77, 255, 26, 0.18);
       background: var(--bg-panel);
     }
 
@@ -321,7 +321,7 @@
 
     .stat-pill {
       background: var(--bg-panel);
-      border: 1px solid var(--border-gold);
+      border: 1px solid var(--border-green);
       border-radius: 14px;
       padding: 12px 10px;
       text-align: center;
@@ -331,8 +331,8 @@
     .stat-pill strong {
       display: block;
       font-size: 1.25rem;
-      color: var(--gold-neon);
-      text-shadow: 0 0 10px rgba(251, 191, 36, 0.35);
+      color: var(--green-neon);
+      text-shadow: 0 0 10px rgba(77, 255, 26, 0.35);
     }
 
     .stat-pill span {
@@ -350,8 +350,8 @@
       gap: 12px;
       margin-top: 12px;
       padding: 14px 18px;
-      background: linear-gradient(135deg, rgba(28, 20, 5, 0.94), rgba(12, 9, 2, 0.94));
-      border: 1px solid var(--border-gold);
+      background: linear-gradient(135deg, rgba(12, 30, 16, 0.92), rgba(6, 16, 9, 0.92));
+      border: 1px solid var(--border-green);
       border-radius: 16px;
     }
 
@@ -366,16 +366,16 @@
       flex-wrap: wrap;
     }
 
-    .btn-gold {
-      background: linear-gradient(135deg, var(--amber-bright), var(--gold-neon), var(--gold-mid));
-      color: #140d01;
+    .btn-green {
+      background: linear-gradient(135deg, var(--green-neon), var(--green-mid));
+      color: #031105;
       font-weight: 800;
       border: none;
       padding: 9px 18px;
       border-radius: 25px;
       font-size: 0.86rem;
       cursor: pointer;
-      box-shadow: 0 0 16px rgba(251, 191, 36, 0.4);
+      box-shadow: 0 0 16px rgba(77, 255, 26, 0.4);
       transition: 0.2s;
       text-decoration: none;
       display: inline-flex;
@@ -383,12 +383,12 @@
       gap: 6px;
     }
 
-    .btn-gold:hover { transform: scale(1.03); }
+    .btn-green:hover { transform: scale(1.03); }
 
     .btn-outline {
-      border: 1px solid var(--border-gold);
+      border: 1px solid var(--border-green);
       color: #fff;
-      background: rgba(251, 191, 36, 0.09);
+      background: rgba(77, 255, 26, 0.08);
       font-weight: 700;
       padding: 9px 16px;
       border-radius: 25px;
@@ -402,8 +402,8 @@
     }
 
     .btn-outline:hover {
-      border-color: var(--gold-neon);
-      background: rgba(251, 191, 36, 0.18);
+      border-color: var(--green-neon);
+      background: rgba(77, 255, 26, 0.16);
     }
 
     /* Sections */
@@ -429,14 +429,14 @@
     }
 
     .section-heading span {
-      color: var(--gold-neon);
+      color: var(--green-neon);
     }
 
     .count-pill {
       font-size: 0.76rem;
-      color: var(--gold-neon);
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid var(--border-gold);
+      color: var(--green-neon);
+      background: rgba(77, 255, 26, 0.1);
+      border: 1px solid var(--border-green);
       padding: 4px 10px;
       border-radius: 20px;
       font-weight: 700;
@@ -457,7 +457,7 @@
 
     .card {
       background: var(--bg-card);
-      border: 1px solid var(--border-gold);
+      border: 1px solid var(--border-green);
       border-radius: 18px;
       padding: 16px 14px;
       color: #fff;
@@ -485,7 +485,7 @@
         90deg,
         transparent 0%,
         rgba(255, 255, 255, 0.08) 35%,
-        rgba(251, 191, 36, 0.35) 55%,
+        rgba(77, 255, 26, 0.34) 55%,
         rgba(255, 255, 255, 0.18) 70%,
         transparent 100%
       );
@@ -499,7 +499,7 @@
       position: absolute;
       inset: 0;
       border-radius: 18px;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(251, 191, 36, 0.05) 45%, transparent 75%);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(77, 255, 26, 0.04) 45%, transparent 75%);
       pointer-events: none;
       opacity: 0.45;
       transition: opacity 0.25s ease;
@@ -512,26 +512,26 @@
 
     .card:hover {
       transform: translateY(-4px);
-      border-color: var(--gold-neon);
-      box-shadow: 0 10px 26px rgba(251, 191, 36, 0.24);
+      border-color: var(--green-neon);
+      box-shadow: 0 10px 26px rgba(77, 255, 26, 0.24);
     }
 
     .card.clicked-highlight,
     .card:active {
-      border-color: var(--gold-neon) !important;
+      border-color: var(--green-neon) !important;
       background: linear-gradient(
         145deg,
-        rgba(251, 191, 36, 0.24),
-        rgba(217, 119, 6, 0.22) 48%,
-        rgba(26, 18, 4, 0.94) 100%
+        rgba(77, 255, 26, 0.24),
+        rgba(22, 163, 74, 0.22) 48%,
+        rgba(9, 32, 16, 0.92) 100%
       ) !important;
       backdrop-filter: blur(18px) saturate(145%) !important;
       -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
       box-shadow:
-        0 0 26px rgba(251, 191, 36, 0.55),
+        0 0 26px rgba(77, 255, 26, 0.58),
         0 12px 28px rgba(0, 0, 0, 0.65),
         inset 0 1px 1px rgba(255, 255, 255, 0.45),
-        inset 0 0 18px rgba(251, 191, 36, 0.26) !important;
+        inset 0 0 18px rgba(77, 255, 26, 0.26) !important;
       transform: scale(0.985);
     }
 
@@ -547,7 +547,7 @@
       background: linear-gradient(
         160deg,
         rgba(255, 255, 255, 0.24) 0%,
-        rgba(251, 191, 36, 0.14) 38%,
+        rgba(77, 255, 26, 0.14) 38%,
         rgba(255, 255, 255, 0.04) 70%,
         transparent 100%
       );
@@ -575,7 +575,7 @@
       justify-content: center;
       background: rgba(0, 0, 0, 0.85);
       overflow: hidden;
-      border: 1.5px solid rgba(251, 191, 36, 0.35);
+      border: 1.5px solid rgba(77, 255, 26, 0.32);
       padding: 2px;
       position: relative;
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
@@ -590,19 +590,19 @@
 
     .card.clicked-highlight .logo-container,
     .card:active .logo-container {
-      border-color: var(--gold-neon);
-      background: radial-gradient(circle at 30% 25%, rgba(251, 191, 36, 0.32), rgba(24, 17, 4, 0.94));
+      border-color: var(--green-neon);
+      background: radial-gradient(circle at 30% 25%, rgba(77, 255, 26, 0.32), rgba(5, 24, 11, 0.92));
       box-shadow:
-        0 0 18px rgba(251, 191, 36, 0.7),
+        0 0 18px rgba(77, 255, 26, 0.72),
         inset 0 1px 1px rgba(255, 255, 255, 0.65),
-        inset 0 0 10px rgba(251, 191, 36, 0.35);
+        inset 0 0 10px rgba(77, 255, 26, 0.35);
       transform: scale(1.07);
     }
 
     .card.clicked-highlight .logo-container img,
     .card:active .logo-container img {
       transform: scale(1.05);
-      filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.65)) brightness(1.12);
+      filter: drop-shadow(0 0 8px rgba(77, 255, 26, 0.65)) brightness(1.12);
     }
 
     .icon-box {
@@ -621,7 +621,7 @@
     .card.clicked-highlight .icon-box,
     .card:active .icon-box {
       transform: scale(1.07);
-      box-shadow: 0 0 16px rgba(251, 191, 36, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      box-shadow: 0 0 16px rgba(77, 255, 26, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.6);
     }
 
     .ic-blue { background: linear-gradient(135deg, #0ea5e9, #1d4ed8); }
@@ -634,7 +634,7 @@
 
     .card h3 {
       font-size: 0.98rem;
-      color: #fffdf7;
+      color: #f4fff4;
       margin-bottom: 3px;
     }
 
@@ -661,15 +661,15 @@
     }
 
     .tag-new {
-      background: rgba(251, 191, 36, 0.18);
-      color: var(--gold-neon);
-      border: 1px solid rgba(251, 191, 36, 0.5);
+      background: rgba(77, 255, 26, 0.16);
+      color: var(--green-neon);
+      border: 1px solid rgba(77, 255, 26, 0.48);
     }
 
     .tag-hot {
-      background: rgba(245, 158, 11, 0.2);
-      color: var(--amber-bright);
-      border: 1px solid rgba(253, 224, 71, 0.45);
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--gold-accent);
+      border: 1px solid rgba(251, 191, 36, 0.45);
     }
 
     .tag-soon {
@@ -685,9 +685,9 @@
       gap: 5px;
       font-size: 0.68rem;
       font-weight: 700;
-      color: var(--gold-neon);
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.38);
+      color: var(--green-neon);
+      background: rgba(77, 255, 26, 0.1);
+      border: 1px solid rgba(77, 255, 26, 0.35);
       padding: 2px 8px;
       border-radius: 999px;
       white-space: nowrap;
@@ -697,8 +697,8 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--gold-neon);
-      box-shadow: 0 0 8px var(--gold-neon);
+      background: var(--green-neon);
+      box-shadow: 0 0 8px var(--green-neon);
       animation: pulseDot 1.8s infinite;
     }
 
@@ -721,31 +721,31 @@
 
     /* Pinned, Freshly Added & Recently Opened Strips */
     .utility-box {
-      background: rgba(24, 18, 5, 0.88);
-      border: 1px solid var(--border-gold);
+      background: rgba(12, 28, 16, 0.85);
+      border: 1px solid var(--border-green);
       border-radius: 16px;
       padding: 14px 16px;
       margin-bottom: 14px;
     }
 
     .utility-box.pinned-style {
-      background: rgba(251, 191, 36, 0.08);
-      border-color: rgba(251, 191, 36, 0.42);
+      background: rgba(251, 191, 36, 0.07);
+      border-color: rgba(251, 191, 36, 0.35);
     }
 
     .utility-box.fresh-style {
-      background: rgba(217, 119, 6, 0.1);
-      border-color: rgba(251, 191, 36, 0.36);
+      background: rgba(22, 163, 74, 0.08);
+      border-color: rgba(77, 255, 26, 0.32);
     }
 
     .utility-box h3 {
       font-size: 0.94rem;
       margin-bottom: 10px;
-      color: var(--gold-neon);
+      color: var(--green-neon);
     }
 
     .utility-box.pinned-style h3 {
-      color: var(--amber-bright);
+      color: var(--gold-accent);
     }
 
     .chips-wrap {
@@ -755,8 +755,8 @@
     }
 
     .chip-link {
-      background: rgba(14, 10, 3, 0.95);
-      border: 1px solid var(--border-gold);
+      background: rgba(8, 20, 11, 0.95);
+      border: 1px solid var(--border-green);
       color: #fff;
       text-decoration: none;
       padding: 7px 13px;
@@ -771,12 +771,12 @@
     }
 
     .chip-link:hover {
-      border-color: var(--gold-neon);
-      color: var(--gold-neon);
+      border-color: var(--green-neon);
+      color: var(--green-neon);
     }
 
     .chip-meta {
-      color: var(--gold-neon);
+      color: var(--green-neon);
       font-size: 0.75rem;
       font-weight: 800;
     }
@@ -793,17 +793,17 @@
       justify-content: space-between;
       gap: 12px;
       background: var(--bg-panel);
-      border: 1px solid var(--gold-neon);
+      border: 1px solid var(--green-neon);
       border-radius: 16px;
       padding: 16px 18px;
       margin-bottom: 18px;
-      box-shadow: 0 8px 25px rgba(251, 191, 36, 0.16);
+      box-shadow: 0 8px 25px rgba(77, 255, 26, 0.16);
     }
 
     .back-btn {
-      background: rgba(251, 191, 36, 0.15);
-      border: 1px solid var(--gold-neon);
-      color: var(--gold-neon);
+      background: rgba(77, 255, 26, 0.14);
+      border: 1px solid var(--green-neon);
+      color: var(--green-neon);
       font-weight: 700;
       padding: 8px 16px;
       border-radius: 22px;
@@ -813,8 +813,8 @@
     }
 
     .back-btn:hover {
-      background: var(--gold-neon);
-      color: #140d01;
+      background: var(--green-neon);
+      color: #030a04;
     }
 
     .server-column-list {
@@ -829,7 +829,7 @@
       justify-content: space-between;
       gap: 10px;
       background: var(--bg-card);
-      border: 1px solid var(--border-gold);
+      border: 1px solid var(--border-green);
       border-radius: 15px;
       padding: 14px 16px;
       color: #fff;
@@ -839,15 +839,15 @@
     }
 
     .server-row:hover {
-      border-color: var(--gold-neon);
-      background: rgba(42, 30, 7, 0.95);
+      border-color: var(--green-neon);
+      background: rgba(18, 44, 24, 0.95);
     }
 
     .server-row.clicked-highlight,
     .server-row:active {
-      border-color: var(--gold-neon) !important;
-      background: linear-gradient(145deg, rgba(251, 191, 36, 0.22), rgba(26, 18, 4, 0.96)) !important;
-      box-shadow: 0 0 20px rgba(251, 191, 36, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 0 12px rgba(251, 191, 36, 0.2) !important;
+      border-color: var(--green-neon) !important;
+      background: linear-gradient(145deg, rgba(77, 255, 26, 0.22), rgba(11, 34, 17, 0.96)) !important;
+      box-shadow: 0 0 20px rgba(77, 255, 26, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 0 12px rgba(77, 255, 26, 0.2) !important;
     }
 
     .server-left {
@@ -864,9 +864,9 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: rgba(251, 191, 36, 0.16);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-neon);
+      background: rgba(77, 255, 26, 0.15);
+      border: 1px solid var(--border-green);
+      color: var(--green-neon);
       font-weight: 800;
       font-size: 0.9rem;
       display: flex;
@@ -911,7 +911,7 @@
     .icon-action-btn {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #e5d8b0;
+      color: #cbd5e1;
       width: 34px;
       height: 34px;
       border-radius: 50%;
@@ -924,14 +924,14 @@
     }
 
     .icon-action-btn:hover {
-      border-color: var(--gold-neon);
+      border-color: var(--green-neon);
       color: #fff;
     }
 
     .icon-action-btn.pinned {
-      color: var(--amber-bright);
-      border-color: var(--gold-neon);
-      background: rgba(251, 191, 36, 0.18);
+      color: var(--gold-accent);
+      border-color: var(--gold-accent);
+      background: rgba(251, 191, 36, 0.15);
     }
 
     .icon-action-btn.report-btn:hover {
@@ -941,22 +941,22 @@
     }
 
     .server-badge {
-      background: linear-gradient(135deg, var(--amber-bright), var(--gold-neon), var(--gold-mid));
-      color: #140d01;
+      background: linear-gradient(135deg, var(--green-neon), var(--green-mid));
+      color: #031105;
       font-weight: 800;
       font-size: 0.8rem;
       padding: 7px 13px;
       border-radius: 20px;
       text-decoration: none;
       white-space: nowrap;
-      box-shadow: 0 0 12px rgba(251, 191, 36, 0.32);
+      box-shadow: 0 0 12px rgba(77, 255, 26, 0.3);
     }
 
     .no-results-box {
       text-align: center;
       padding: 28px 16px;
       background: var(--bg-panel);
-      border: 1px dashed var(--border-gold);
+      border: 1px dashed var(--border-green);
       border-radius: 16px;
       color: var(--text-soft);
       display: none;
@@ -965,7 +965,7 @@
 
     .about-card {
       background: var(--bg-panel);
-      border: 1px solid var(--border-gold);
+      border: 1px solid var(--border-green);
       border-radius: 18px;
       padding: 24px;
       line-height: 1.7;
@@ -973,7 +973,7 @@
     }
 
     .about-card h3 {
-      color: var(--gold-neon);
+      color: var(--green-neon);
       margin-bottom: 10px;
       font-size: 1.25rem;
     }
@@ -985,11 +985,11 @@
       opacity: 0.88;
     }
 
-    /* Report / Disclaimer / Coming Soon Modal */
+    /* Report / Disclaimer Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 2, 1, 0.84);
+      background: rgba(1, 5, 2, 0.82);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -1005,11 +1005,11 @@
     .modal-card {
       width: 100%;
       max-width: 440px;
-      background: rgba(24, 17, 4, 0.97);
-      border: 1.5px solid var(--gold-neon);
+      background: rgba(11, 27, 15, 0.96);
+      border: 1.5px solid var(--green-neon);
       border-radius: 20px;
       padding: 20px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85), 0 0 28px rgba(251, 191, 36, 0.25);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85), 0 0 28px rgba(77, 255, 26, 0.25);
       animation: fadeSlide 0.25s ease;
     }
 
@@ -1022,7 +1022,7 @@
 
     .modal-head h3 {
       font-size: 1.08rem;
-      color: var(--gold-neon);
+      color: var(--green-neon);
     }
 
     .modal-close {
@@ -1043,12 +1043,12 @@
     }
 
     .report-preview {
-      background: rgba(12, 8, 2, 0.92);
-      border: 1px solid var(--border-gold);
+      background: rgba(4, 12, 6, 0.9);
+      border: 1px solid var(--border-green);
       border-radius: 12px;
       padding: 10px 12px;
       font-size: 0.8rem;
-      color: #fff5d6;
+      color: #e2f5e4;
       margin-bottom: 14px;
       word-break: break-word;
     }
@@ -1063,8 +1063,8 @@
     footer {
       text-align: center;
       padding: 22px 14px;
-      border-top: 1px solid var(--border-gold);
-      background: rgba(6, 4, 1, 0.97);
+      border-top: 1px solid var(--border-green);
+      background: rgba(2, 6, 3, 0.96);
       color: var(--text-soft);
       font-size: 0.86rem;
       position: relative;
@@ -1077,7 +1077,7 @@
     }
 
     footer strong {
-      color: var(--gold-neon);
+      color: var(--green-neon);
     }
 
     .footer-links {
@@ -1089,9 +1089,9 @@
     }
 
     .footer-pill-btn {
-      background: rgba(251, 191, 36, 0.09);
-      border: 1px solid var(--border-gold);
-      color: #f3ead0;
+      background: rgba(77, 255, 26, 0.08);
+      border: 1px solid var(--border-green);
+      color: #d6e6d8;
       padding: 6px 13px;
       border-radius: 18px;
       font-size: 0.78rem;
@@ -1102,9 +1102,9 @@
     }
 
     .footer-pill-btn:hover {
-      background: var(--gold-neon);
-      color: #140d01;
-      border-color: var(--gold-neon);
+      background: var(--green-neon);
+      color: #030d04;
+      border-color: var(--green-neon);
     }
   </style>
 </head>
@@ -1114,28 +1114,28 @@
   <header class="topbar">
     <div class="topbar-left">
       <div class="logo-wrap" onclick="switchPage('home')">
-        <div class="logo-badge" aria-label="NK Study Bee Logo">
+        <div class="logo-badge" aria-label="NK Banner Logo">
           <svg width="42" height="42" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g transform="translate(39, 21) rotate(-14)">
-              <polygon points="0,-12 24,-2 0,8 -24,-2" fill="#ffffff" stroke="#fbbf24" stroke-width="1.2"/>
-              <path d="M-12,2V9C-12,12 -6,14 0,14C6,14 12,12 12,9V2" fill="#452704" stroke="#ffffff" stroke-width="1.8"/>
-              <path d="M21,-1V11" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="21" cy="12.5" r="2.2" fill="#fbbf24"/>
+              <polygon points="0,-12 24,-2 0,8 -24,-2" fill="#ffffff" stroke="#4dff1a" stroke-width="1.2"/>
+              <path d="M-12,2V9C-12,12 -6,14 0,14C6,14 12,12 12,9V2" fill="#1b4d22" stroke="#ffffff" stroke-width="1.8"/>
+              <path d="M21,-1V11" stroke="#4dff1a" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="21" cy="12.5" r="2.2" fill="#4dff1a"/>
             </g>
             <text x="11" y="64" fill="#ffffff" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="33" letter-spacing="-2">N</text>
-            <text x="38" y="64" fill="#fbbf24" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="33" letter-spacing="-1">K</text>
+            <text x="38" y="64" fill="#4dff1a" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="33" letter-spacing="-1">K</text>
           </svg>
         </div>
         <div class="brand-text">
-          <span class="white-part">NK</span> <span class="gold-part">Study</span><br />
-          <span class="gold-part">Bee</span> <span class="white-part">🐝</span>
+          <span class="white-part">NK</span><br />
+          <span class="white-part">Learn</span><span class="green-part">Verse</span>
         </div>
       </div>
 
       <a href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener noreferrer" class="telegram-btn" onclick="trackRecent('Telegram', 'https://t.me/+ci3EnMDrgswxMjc1', 'Community', 'Official Channel')">
         <span class="tg-icon-circle" aria-hidden="true">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M21.4 4.2L2.8 11.4C1.5 11.9 1.5 12.6 2.5 12.9L7.3 14.4L18.4 7.4C18.9 7.1 19.4 7.2 19 7.6L10 15.7H10L9.7 20.1C10.1 20.1 10.3 19.9 10.5 19.7L12.8 17.5L17.6 21C18.5 21.5 19.1 21.2 19.3 20.2L22.5 5.4C22.8 4.2 22.1 3.9 21.4 4.2Z" fill="#fbbf24"/>
+            <path d="M21.4 4.2L2.8 11.4C1.5 11.9 1.5 12.6 2.5 12.9L7.3 14.4L18.4 7.4C18.9 7.1 19.4 7.2 19 7.6L10 15.7H10L9.7 20.1C10.1 20.1 10.3 19.9 10.5 19.7L12.8 17.5L17.6 21C18.5 21.5 19.1 21.2 19.3 20.2L22.5 5.4C22.8 4.2 22.1 3.9 21.4 4.2Z" fill="#4dff1a"/>
           </svg>
         </span>
         <span>Telegram</span>
@@ -1181,7 +1181,7 @@
     <!-- 1. Banner & Live Stats (Home Only) -->
     <section class="showcase-wrap fade-in" id="bannerSection">
       <div class="artwork-frame">
-        <img src="studybee.png" alt="NK Study Bee 🐝 — Learn, Prepare & Achieve" />
+        <img src="NKLearnVerse.png" alt="NK LearnVerse — One Place, Unlimited Learning" />
       </div>
 
       <div class="stats-strip">
@@ -1200,9 +1200,9 @@
       </div>
 
       <div class="quick-bar">
-        <p><strong>NK Study <span style="color:#fbbf24;">Bee 🐝</span></strong> — One Place, Unlimited Learning 🚀</p>
+        <p><strong>NK Learn<span style="color:#4dff1a;">Verse</span></strong> — One Place, Unlimited Learning 🚀</p>
         <div class="quick-btns">
-          <button class="btn-gold" onclick="switchPage('courses')">Start Learning →</button>
+          <button class="btn-green" onclick="switchPage('courses')">Start Learning →</button>
           <button class="btn-outline" onclick="switchPage('mocks')">Mocks Hub (7)</button>
         </div>
       </div>
@@ -1261,7 +1261,7 @@
         <div class="card searchable" onclick="switchPage('science')">
           <div class="card-top">
             <div class="icon-box ic-purple">🔬</div>
-            <span style="color:var(--gold-neon); font-weight:800;">→</span>
+            <span style="color:var(--green-neon); font-weight:800;">→</span>
           </div>
           <div>
             <h3>Science</h3>
@@ -1272,7 +1272,7 @@
         <div class="card searchable" onclick="switchPage('reasoning')">
           <div class="card-top">
             <div class="icon-box ic-orange">⚛️</div>
-            <span style="color:var(--gold-neon); font-weight:800;">→</span>
+            <span style="color:var(--green-neon); font-weight:800;">→</span>
           </div>
           <div>
             <h3>Reasoning</h3>
@@ -1294,7 +1294,7 @@
         <a href="https://parmartoppers.edgeone.dev/" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('General Studies', 'https://parmartoppers.edgeone.dev/', 'General Studies', 'Direct Server')">
           <div class="card-top">
             <div class="icon-box ic-green">🌍</div>
-            <span style="color:var(--gold-neon); font-weight:800;">↗</span>
+            <span style="color:var(--green-neon); font-weight:800;">↗</span>
           </div>
           <div>
             <h3>General Studies</h3>
@@ -1305,7 +1305,7 @@
         <div class="card searchable" onclick="switchPage('resources')">
           <div class="card-top">
             <div class="icon-box ic-pink">🎯</div>
-            <span style="color:var(--gold-neon); font-weight:800;">→</span>
+            <span style="color:var(--green-neon); font-weight:800;">→</span>
           </div>
           <div>
             <h3>And More...</h3>
@@ -1377,7 +1377,7 @@
             <div class="logo-container" style="background:#fff;">
               <img src="Parmar.png" alt="Parmar Academy Logo" />
             </div>
-            <span style="color:var(--gold-neon); font-weight:800;">→</span>
+            <span style="color:var(--green-neon); font-weight:800;">→</span>
           </div>
           <div>
             <h3>Parmar Academy</h3>
@@ -1387,7 +1387,7 @@
 
         <div class="card searchable" onclick="openComingSoonModal('Vidyagram')">
           <div class="card-top">
-            <div class="logo-container" style="background:#1a1204;">
+            <div class="logo-container" style="background:#091d0e;">
               <img src="vidya.png" alt="Vidyagram Logo" />
             </div>
             <span class="tag-soon">Coming Soon</span>
@@ -1416,7 +1416,7 @@
             <div class="logo-container" style="background:#000;">
               <img src="mission.png" alt="Mission Jeet Logo" />
             </div>
-            <span style="color:var(--gold-neon); font-weight:800;">↗</span>
+            <span style="color:var(--green-neon); font-weight:800;">↗</span>
           </div>
           <div>
             <h3>Mission jeet</h3>
@@ -1429,7 +1429,7 @@
             <div class="logo-container" style="background:#fff;">
               <img src="eduteria.png" alt="Edu Teria Logo" />
             </div>
-            <span style="color:var(--gold-neon); font-weight:800;">↗</span>
+            <span style="color:var(--green-neon); font-weight:800;">↗</span>
           </div>
           <div>
             <h3>Edu Teria</h3>
@@ -1442,7 +1442,7 @@
             <div class="logo-container" style="background:#fff;">
               <img src="futurekul.png" alt="Futurekul Logo" />
             </div>
-            <span style="color:var(--gold-neon); font-weight:800;">→</span>
+            <span style="color:var(--green-neon); font-weight:800;">→</span>
           </div>
           <div>
             <h3>Futurekul</h3>
@@ -1600,8 +1600,8 @@
     <!-- 13. About Page Section -->
     <section class="section fade-in" id="aboutPageSection" style="display: none;">
       <div class="about-card">
-        <h3>About NK Study Bee 🐝</h3>
-        <p><strong>NK Study Bee 🐝</strong> is an all-in-one free educational hub built to organize top educators, batches, mock tests, typing portals, and practice resources in one fast interface.</p>
+        <h3>About NK LearnVerse</h3>
+        <p><strong>NK LearnVerse</strong> is an all-in-one free educational hub built to organize top educators, batches, mock tests, typing portals, and practice resources in one fast interface.</p>
         <p style="margin-top: 10px;">Tap <strong>⭐</strong> to pin favorites, <strong>📋</strong> to copy any server URL, <strong>📤</strong> to share a batch/server link, <strong>🚩</strong> to report broken links, and check <strong>Freshly Added</strong> or <strong>Recently Opened</strong> for quick access.</p>
         <p class="shortcut-hint">⌨️ Keyboard Shortcut: Press <strong>/</strong> to search quickly, and <strong>Esc</strong> to clear search or close modals.</p>
       </div>
@@ -1621,11 +1621,11 @@
 
   <!-- Enhanced Clean Footer -->
   <footer>
-    <p>🏆 Let’s Learn, Grow & <strong>Succeed Together...</strong> | NK Study Bee 🐝</p>
+    <p>🏆 Let’s Learn, Grow & <strong>Succeed Together...</strong> | NK LearnVerse</p>
     <div class="footer-links">
       <button class="footer-pill-btn" onclick="switchPage('about')">ⓘ About</button>
       <a href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener noreferrer" class="footer-pill-btn">✈️ Telegram</a>
-      <button class="footer-pill-btn" onclick="openReportModal('General Batch / Link Request', '', 'NK Study Bee')">🚩 Report / Request</button>
+      <button class="footer-pill-btn" onclick="openReportModal('General Batch / Link Request', '', 'NK LearnVerse')">🚩 Report / Request</button>
       <button class="footer-pill-btn" onclick="openDisclaimerModal()">⚖️ Disclaimer</button>
       <button class="footer-pill-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Top</button>
     </div>
@@ -1721,7 +1721,7 @@
     let pinnedIds = JSON.parse(localStorage.getItem("nk_pinned_servers") || "[]");
     let recentItems = JSON.parse(localStorage.getItem("nk_recent_servers") || "[]").slice(0, 1);
 
-    function highlightElementGold(el) {
+    function highlightElementGreen(el) {
       if (!el) return;
       document.querySelectorAll('.card.clicked-highlight, .server-row.clicked-highlight').forEach(node => {
         node.classList.remove('clicked-highlight');
@@ -1736,7 +1736,7 @@
     document.addEventListener('pointerdown', function (e) {
       const targetCard = e.target.closest('.card, .server-row');
       if (targetCard) {
-        highlightElementGold(targetCard);
+        highlightElementGreen(targetCard);
       }
     });
 
@@ -1773,7 +1773,7 @@
     }
 
     async function shareServerLink(title, url, btnEl) {
-      const shareText = `${title} — NK Study Bee 🐝: ${url}`;
+      const shareText = `${title} — NK LearnVerse: ${url}`;
       if (navigator.share) {
         try {
           await navigator.share({ title, text: shareText, url });
@@ -1793,7 +1793,7 @@
         <p><strong>${platformName}</strong> ka purana server hata diya gaya hai aur naya server jald hi live kiya jayega.</p>
         <p>Jaise hi naya link ready hoga, yahin update kar diya jayega. Latest updates ke liye Telegram check karein:</p>
         <div class="modal-actions">
-          <a href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener noreferrer" class="btn-gold">✈️ Open Telegram ↗</a>
+          <a href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener noreferrer" class="btn-green">✈️ Open Telegram ↗</a>
           <button class="btn-outline" onclick="closeModal()">Close</button>
         </div>
       `;
@@ -1805,8 +1805,8 @@
       const modalTitle = document.getElementById("modalTitle");
       const modalBody = document.getElementById("modalBody");
       const reportText = url
-        ? `NK Study Bee Broken Link Report:\nSection: ${serviceName}\nServer: ${title}\nURL: ${url}`
-        : `NK Study Bee Request / Feedback:\nPlease add / update batch on NK Study Bee.`;
+        ? `NK LearnVerse Broken Link Report:\nSection: ${serviceName}\nServer: ${title}\nURL: ${url}`
+        : `NK LearnVerse Request / Feedback:\nPlease add / update batch on NK LearnVerse.`;
 
       modalTitle.textContent = url ? "🚩 Report Broken Link" : "🚩 Report / Request Batch";
       modalBody.innerHTML = `
@@ -1814,7 +1814,7 @@
         <div class="report-preview" id="reportCopyBox">${reportText.replace(/\n/g, "<br>")}</div>
         <div class="modal-actions">
           <button class="btn-outline" onclick="copyReportText(this)">📋 Copy Report</button>
-          <a href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener noreferrer" class="btn-gold">✈️ Send on Telegram ↗</a>
+          <a href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener noreferrer" class="btn-green">✈️ Send on Telegram ↗</a>
         </div>
       `;
       modal.dataset.rawText = reportText;
@@ -1833,10 +1833,10 @@
       const modal = document.getElementById("infoModal");
       document.getElementById("modalTitle").textContent = "⚖️ Disclaimer";
       document.getElementById("modalBody").innerHTML = `
-        <p><strong>NK Study Bee 🐝</strong> sirf educational links aur study portals ko ek jagah organize karne wala directory hub hai. Hum kisi bhi video, PDF ya third-party server ko khud host nahi karte.</p>
+        <p><strong>NK LearnVerse</strong> sirf educational links aur study portals ko ek jagah organize karne wala directory hub hai. Hum kisi bhi video, PDF ya third-party server ko khud host nahi karte.</p>
         <p>Agar kisi third-party server ka link expire ho jaye to aap <strong>🚩</strong> button se report kar sakte hain.</p>
         <div class="modal-actions">
-          <button class="btn-gold" onclick="closeModal()">Samajh Gaya ✓</button>
+          <button class="btn-green" onclick="closeModal()">Samajh Gaya ✓</button>
         </div>
       `;
       modal.classList.add("open");
