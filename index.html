@@ -1167,7 +1167,7 @@
       <button class="filter-pill" data-filter="parmar" onclick="quickFilter('parmar', this)">🏛️ Parmar (3)</button>
       <button class="filter-pill" data-filter="nexttoppers" onclick="quickFilter('nexttoppers', this)">🎓 Next Toppers (2)</button>
       <button class="filter-pill" data-filter="futurekul" onclick="quickFilter('futurekul', this)">🚀 Futurekul</button>
-      <button class="filter-pill" data-filter="yesofficer" onclick="quickFilter('yesofficer', this)">👮 Yes Officer</button>
+      <button class="filter-pill" data-filter="careerwill" onclick="quickFilter('careerwill', this)">📚 Career Will (3)</button>
       <button class="filter-pill" data-filter="mocks" onclick="quickFilter('mocks', this)">📝 Mocks (7)</button>
       <span class="filter-divider"></span>
       <button class="filter-pill exam-pill" data-exam="ssc" onclick="examQuickSearch('ssc', this)">🎯 SSC</button>
@@ -1450,16 +1450,16 @@
           </div>
         </div>
 
-        <div class="card searchable" onclick="switchPage('yesofficer')">
+        <div class="card searchable" onclick="switchPage('careerwill')">
           <div class="card-top">
             <div class="logo-container" style="background:#000;">
-              <img src="yes.png" alt="Yes Officer Logo" />
+              <img src="cw.png" alt="Career Will Logo" />
             </div>
             <span class="tag-new">New</span>
           </div>
           <div>
-            <h3>Yes Officer</h3>
-            <span class="sub">1 Server • Open Page</span>
+            <h3>Career Will</h3>
+            <span class="sub">3 Servers • Backup Ready</span>
           </div>
         </div>
       </div>
@@ -1573,16 +1573,16 @@
       <div class="server-column-list" id="futurekulList"></div>
     </section>
 
-    <!-- 11B. Dedicated Yes Officer Page -->
-    <section class="section fade-in" id="yesofficerPageSection" style="display: none;">
+    <!-- 11B. Dedicated Career Will Page -->
+    <section class="section fade-in" id="careerwillPageSection" style="display: none;">
       <div class="page-header-bar">
         <div>
-          <h2 class="section-heading" style="margin-bottom: 4px;">👮 <span>Yes Officer</span> — Servers & Batches</h2>
-          <p style="color: var(--text-soft); font-size: 0.85rem;">Select a server below to open Yes Officer portal</p>
+          <h2 class="section-heading" style="margin-bottom: 4px;">📚 <span>Career Will</span> — All Servers</h2>
+          <p style="color: var(--text-soft); font-size: 0.85rem;">3 servers available with instant backup switching</p>
         </div>
         <button class="back-btn" onclick="switchPage('resources')">← Back to Resources</button>
       </div>
-      <div class="server-column-list" id="yesofficerList"></div>
+      <div class="server-column-list" id="careerwillList"></div>
     </section>
 
     <!-- 12. Dedicated Mocks & Typing Hub Page -->
@@ -1684,8 +1684,10 @@
         { id: "fk1", title: "Futurekul Server 1", sub: "Futurekul Main Portal", url: "https://all.codewithvivek.qzz.io/futurekul" },
         { id: "fk2", title: "Futurekul Server 2", sub: "Futurekul Backup Portal", url: "https://studybison-fc.space-z.ai/" }
       ],
-      yesofficer: [
-        { id: "yo1", title: "Yes Officer Server 1", sub: "Yes Officer Portal • PWNexus", url: "https://pwnexus.eu.cc/yes-officer", badge: "NEW" }
+      careerwill: [
+        { id: "cw1", title: "Career Will Server 1", sub: "Career Will Main Server", url: "https://runtkyp.xo.je/?i=1" },
+        { id: "cw2", title: "Career Will Server 2 (PWNexus)", sub: "Career Will Batches Portal", url: "https://pwnexus.eu.cc/career-will" },
+        { id: "cw3", title: "Career Will Server 3 (StudyMonkeyCW)", sub: "Career Will Backup Portal", url: "https://studymonkeycw.netlify.app/", badge: "NEW" }
       ],
       mocks: [
         { id: "mk1", title: "SPH Typing Test Portal", sub: "Hindi & English Typing, 30+ Passages, WPM & Accuracy", url: "https://sphtypingtest.pages.dev/", badge: "HOT" },
@@ -1699,9 +1701,9 @@
     };
 
     const freshlyAddedItems = [
+      { title: "Career Will Server 3 (StudyMonkeyCW)", url: "https://studymonkeycw.netlify.app/", service: "Career Will", serverLabel: "Server 3" },
       { title: "Next Toppers Server 2 (EduLearnX)", url: "https://edulearnx-nxt.edgeone.dev/", service: "Next Toppers", serverLabel: "Server 2" },
-      { title: "Selection Way Server 5", url: "https://ais-pre-44p3s4dkjz7od7x7g3qwu6-49225910278.asia-east1.run.app/", service: "Selection Way", serverLabel: "Server 5" },
-      { title: "Yes Officer", url: "https://pwnexus.eu.cc/yes-officer", service: "Yes Officer", serverLabel: "Server 1" }
+      { title: "Selection Way Server 5", url: "https://ais-pre-44p3s4dkjz7od7x7g3qwu6-49225910278.asia-east1.run.app/", service: "Selection Way", serverLabel: "Server 5" }
     ];
 
     const serviceLabels = {
@@ -1714,7 +1716,7 @@
       parmar: "Parmar Academy",
       nexttoppers: "Next Toppers",
       futurekul: "Futurekul",
-      yesofficer: "Yes Officer",
+      careerwill: "Career Will",
       mocks: "Mocks"
     };
 
@@ -1867,7 +1869,7 @@
         { key: "parmar", containerId: "parmarList" },
         { key: "nexttoppers", containerId: "nexttoppersList" },
         { key: "futurekul", containerId: "futurekulList" },
-        { key: "yesofficer", containerId: "yesofficerList" },
+        { key: "careerwill", containerId: "careerwillList" },
         { key: "mocks", containerId: "mocksList" }
       ];
 
@@ -2020,7 +2022,7 @@
         'mathPageSection', 'sciencePageSection', 'reasoningPageSection',
         'englishPageSection', 'selectionwayPageSection', 'pwPageSection',
         'parmarPageSection', 'nexttoppersPageSection', 'futurekulPageSection',
-        'yesofficerPageSection', 'mocksPageSection', 'aboutPageSection'
+        'careerwillPageSection', 'mocksPageSection', 'aboutPageSection'
       ];
       sections.forEach(id => document.getElementById(id).style.display = 'none');
       document.querySelectorAll('.nav-links button').forEach(btn => btn.classList.remove('active'));
@@ -2067,8 +2069,8 @@
       } else if (page === 'futurekul') {
         document.getElementById('futurekulPageSection').style.display = 'block';
         document.getElementById('nav-resources').classList.add('active');
-      } else if (page === 'yesofficer') {
-        document.getElementById('yesofficerPageSection').style.display = 'block';
+      } else if (page === 'careerwill') {
+        document.getElementById('careerwillPageSection').style.display = 'block';
         document.getElementById('nav-resources').classList.add('active');
       } else if (page === 'mocks') {
         document.getElementById('mocksPageSection').style.display = 'block';
@@ -2100,7 +2102,7 @@
         document.getElementById('parmarPageSection').style.display = 'block';
         document.getElementById('nexttoppersPageSection').style.display = 'block';
         document.getElementById('futurekulPageSection').style.display = 'block';
-        document.getElementById('yesofficerPageSection').style.display = 'block';
+        document.getElementById('careerwillPageSection').style.display = 'block';
         document.getElementById('mocksPageSection').style.display = 'block';
       } else {
         switchPage('home');
