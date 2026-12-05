@@ -644,9 +644,10 @@
       display: block;
     }
 
-    /* New / Hot Pill Tags */
+    /* New / Hot / Soon Pill Tags */
     .tag-new,
-    .tag-hot {
+    .tag-hot,
+    .tag-soon {
       font-size: 0.64rem;
       font-weight: 800;
       letter-spacing: 0.4px;
@@ -669,6 +670,12 @@
       background: rgba(251, 191, 36, 0.16);
       color: var(--gold-accent);
       border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .tag-soon {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--cyan-accent);
+      border: 1px solid rgba(56, 189, 248, 0.45);
     }
 
     /* Working Server Status Pill */
@@ -1155,9 +1162,10 @@
       <button class="filter-pill" data-filter="science" onclick="quickFilter('science', this)">🔬 Science (2)</button>
       <button class="filter-pill" data-filter="reasoning" onclick="quickFilter('reasoning', this)">⚛️ Reasoning</button>
       <button class="filter-pill" data-filter="english" onclick="quickFilter('english', this)">📖 English (3)</button>
-      <button class="filter-pill" data-filter="selectionway" onclick="quickFilter('selectionway', this)">🎯 Selection Way (4)</button>
+      <button class="filter-pill" data-filter="selectionway" onclick="quickFilter('selectionway', this)">🎯 Selection Way (5)</button>
       <button class="filter-pill" data-filter="pw" onclick="quickFilter('pw', this)">⚡ PW (3)</button>
       <button class="filter-pill" data-filter="parmar" onclick="quickFilter('parmar', this)">🏛️ Parmar (3)</button>
+      <button class="filter-pill" data-filter="nexttoppers" onclick="quickFilter('nexttoppers', this)">🎓 Next Toppers (2)</button>
       <button class="filter-pill" data-filter="futurekul" onclick="quickFilter('futurekul', this)">🚀 Futurekul</button>
       <button class="filter-pill" data-filter="yesofficer" onclick="quickFilter('yesofficer', this)">👮 Yes Officer</button>
       <button class="filter-pill" data-filter="mocks" onclick="quickFilter('mocks', this)">📝 Mocks (7)</button>
@@ -1182,7 +1190,7 @@
           <span>Platforms</span>
         </div>
         <div class="stat-pill">
-          <strong>39+</strong>
+          <strong>40+</strong>
           <span>Active Servers</span>
         </div>
         <div class="stat-pill">
@@ -1330,11 +1338,11 @@
             <div class="logo-container">
               <img src="selectionway.png" alt="Selection Way Logo" />
             </div>
-            <span class="tag-new">4 Servers</span>
+            <span class="tag-new">5 Servers</span>
           </div>
           <div>
             <h3>Selection way</h3>
-            <span class="sub">4 Servers • SSC • Backup Ready</span>
+            <span class="sub">5 Servers • SSC • Backup Ready</span>
           </div>
         </div>
 
@@ -1377,31 +1385,31 @@
           </div>
         </div>
 
-        <a href="http://vgstudyhulk.vercel.app/" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('Vidyagram', 'http://vgstudyhulk.vercel.app/', 'Platforms', 'Direct Server')">
+        <div class="card searchable" onclick="openComingSoonModal('Vidyagram')">
           <div class="card-top">
             <div class="logo-container" style="background:#091d0e;">
               <img src="vidya.png" alt="Vidyagram Logo" />
             </div>
-            <span style="color:var(--green-neon); font-weight:800;">↗</span>
+            <span class="tag-soon">Coming Soon</span>
           </div>
           <div>
             <h3>Vidyagram</h3>
-            <span class="sub">Open Vidyagram</span>
+            <span class="sub">Coming Soon • Server Updating</span>
           </div>
-        </a>
+        </div>
 
-        <a href="http://mjstudyhulk.vercel.app" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('Next toppers', 'http://mjstudyhulk.vercel.app', 'Platforms', 'Direct Server')">
+        <div class="card searchable" onclick="switchPage('nexttoppers')">
           <div class="card-top">
             <div class="logo-container">
               <img src="topper.png" alt="Next Toppers Logo" />
             </div>
-            <span style="color:var(--green-neon); font-weight:800;">↗</span>
+            <span class="tag-new">2 Servers</span>
           </div>
           <div>
             <h3>Next toppers</h3>
-            <span class="sub">Open Next toppers</span>
+            <span class="sub">2 Servers • Backup Ready</span>
           </div>
-        </a>
+        </div>
 
         <a href="http://mjstudyhulk.vercel.app/" target="_blank" rel="noopener noreferrer" class="card searchable" onclick="trackRecent('Mission jeet', 'http://mjstudyhulk.vercel.app/', 'Platforms', 'Direct Server')">
           <div class="card-top">
@@ -1510,7 +1518,7 @@
       <div class="page-header-bar">
         <div>
           <h2 class="section-heading" style="margin-bottom: 4px;">🎯 <span>Selection Way</span> — All Servers</h2>
-          <p style="color: var(--text-soft); font-size: 0.85rem;">4 servers available with instant backup switching</p>
+          <p style="color: var(--text-soft); font-size: 0.85rem;">5 servers available with instant backup switching</p>
         </div>
         <button class="back-btn" onclick="switchPage('resources')">← Back to Resources</button>
       </div>
@@ -1539,6 +1547,18 @@
         <button class="back-btn" onclick="switchPage('resources')">← Back to Resources</button>
       </div>
       <div class="server-column-list" id="parmarList"></div>
+    </section>
+
+    <!-- 10B. Dedicated Next Toppers Page -->
+    <section class="section fade-in" id="nexttoppersPageSection" style="display: none;">
+      <div class="page-header-bar">
+        <div>
+          <h2 class="section-heading" style="margin-bottom: 4px;">🎓 <span>Next Toppers</span> — All Servers</h2>
+          <p style="color: var(--text-soft); font-size: 0.85rem;">Main & backup server links for Next Toppers</p>
+        </div>
+        <button class="back-btn" onclick="switchPage('resources')">← Back to Resources</button>
+      </div>
+      <div class="server-column-list" id="nexttoppersList"></div>
     </section>
 
     <!-- 11. Dedicated Futurekul Page -->
@@ -1588,7 +1608,7 @@
     </section>
   </main>
 
-  <!-- Report / Disclaimer Modal -->
+  <!-- Report / Disclaimer / Coming Soon Modal -->
   <div class="modal-backdrop" id="infoModal" onclick="if(event.target === this) closeModal()">
     <div class="modal-card">
       <div class="modal-head">
@@ -1641,9 +1661,10 @@
       ],
       selectionway: [
         { id: "sw1", title: "Selection Way Server 1", sub: "Selection Way Main Server • SSC", url: "https://swstudyhulk.edgeone.dev/" },
-        { id: "sw2", title: "Selection Way Server 2 (StudyBison)", sub: "Selection Way Batches Portal • SSC", url: "https://sw-studybison.space-z.ai/", badge: "NEW" },
-        { id: "sw3", title: "Selection Way Server 3 (Vivek)", sub: "Selection Way Batches Portal • SSC", url: "https://sw.codewithvivek.xyz/", badge: "NEW" },
-        { id: "sw4", title: "Selection Way Server 4 (PWNexus)", sub: "Selection Way Batches Portal • SSC", url: "https://pwnexus.eu.cc/selection-way", badge: "NEW" }
+        { id: "sw2", title: "Selection Way Server 2 (StudyBison)", sub: "Selection Way Batches Portal • SSC", url: "https://sw-studybison.space-z.ai/" },
+        { id: "sw3", title: "Selection Way Server 3 (Vivek)", sub: "Selection Way Batches Portal • SSC", url: "https://sw.codewithvivek.xyz/" },
+        { id: "sw4", title: "Selection Way Server 4 (PWNexus)", sub: "Selection Way Batches Portal • SSC", url: "https://pwnexus.eu.cc/selection-way" },
+        { id: "sw5", title: "Selection Way Server 5 (Cloud Run)", sub: "Selection Way Batches Portal • SSC", url: "https://ais-pre-44p3s4dkjz7od7x7g3qwu6-49225910278.asia-east1.run.app/", badge: "NEW" }
       ],
       pw: [
         { id: "pw1", title: "PW Server 1", sub: "PW Main Server", url: "http://studyhulkxpw.ai.studio/" },
@@ -1654,6 +1675,10 @@
         { id: "p1", title: "Parmar Academy Main", sub: "GS & Toppers Batch • GK", url: "https://parmartoppers.edgeone.dev/", badge: "HOT" },
         { id: "p2", title: "Parmar 5.0 GK", sub: "GK Special Batch • SSC & Railway", url: "https://dora-dora-rouge.vercel.app/Parmar-Academy/Parmar-5.0-GK/", badge: "NEW" },
         { id: "p3", title: "Parmar Academy Combo", sub: "All-in-One Combo Batch • GK", url: "https://parmar-academy-combo.vercel.app/" }
+      ],
+      nexttoppers: [
+        { id: "nt1", title: "Next Toppers Server 1", sub: "Next Toppers Main Server", url: "http://mjstudyhulk.vercel.app" },
+        { id: "nt2", title: "Next Toppers Server 2 (EduLearnX)", sub: "Next Toppers Backup Server", url: "https://edulearnx-nxt.edgeone.dev/", badge: "NEW" }
       ],
       futurekul: [
         { id: "fk1", title: "Futurekul Server 1", sub: "Futurekul Main Portal", url: "https://all.codewithvivek.qzz.io/futurekul" },
@@ -1674,9 +1699,9 @@
     };
 
     const freshlyAddedItems = [
-      { title: "Yes Officer", url: "https://pwnexus.eu.cc/yes-officer", service: "Yes Officer", serverLabel: "Server 1" },
-      { title: "Selection Way Server 2 (StudyBison)", url: "https://sw-studybison.space-z.ai/", service: "Selection Way", serverLabel: "Server 2" },
-      { title: "Selection Way Server 3 (Vivek)", url: "https://sw.codewithvivek.xyz/", service: "Selection Way", serverLabel: "Server 3" }
+      { title: "Next Toppers Server 2 (EduLearnX)", url: "https://edulearnx-nxt.edgeone.dev/", service: "Next Toppers", serverLabel: "Server 2" },
+      { title: "Selection Way Server 5", url: "https://ais-pre-44p3s4dkjz7od7x7g3qwu6-49225910278.asia-east1.run.app/", service: "Selection Way", serverLabel: "Server 5" },
+      { title: "Yes Officer", url: "https://pwnexus.eu.cc/yes-officer", service: "Yes Officer", serverLabel: "Server 1" }
     ];
 
     const serviceLabels = {
@@ -1687,6 +1712,7 @@
       selectionway: "Selection Way",
       pw: "PW",
       parmar: "Parmar Academy",
+      nexttoppers: "Next Toppers",
       futurekul: "Futurekul",
       yesofficer: "Yes Officer",
       mocks: "Mocks"
@@ -1760,6 +1786,20 @@
       setTimeout(() => { btnEl.textContent = old; }, 1200);
     }
 
+    function openComingSoonModal(platformName) {
+      const modal = document.getElementById("infoModal");
+      document.getElementById("modalTitle").textContent = `⏳ ${platformName} — Coming Soon`;
+      document.getElementById("modalBody").innerHTML = `
+        <p><strong>${platformName}</strong> ka purana server hata diya gaya hai aur naya server jald hi live kiya jayega.</p>
+        <p>Jaise hi naya link ready hoga, yahin update kar diya jayega. Latest updates ke liye Telegram check karein:</p>
+        <div class="modal-actions">
+          <a href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener noreferrer" class="btn-green">✈️ Open Telegram ↗</a>
+          <button class="btn-outline" onclick="closeModal()">Close</button>
+        </div>
+      `;
+      modal.classList.add("open");
+    }
+
     function openReportModal(title, url, serviceName) {
       const modal = document.getElementById("infoModal");
       const modalTitle = document.getElementById("modalTitle");
@@ -1825,6 +1865,7 @@
         { key: "selectionway", containerId: "selectionwayList" },
         { key: "pw", containerId: "pwList" },
         { key: "parmar", containerId: "parmarList" },
+        { key: "nexttoppers", containerId: "nexttoppersList" },
         { key: "futurekul", containerId: "futurekulList" },
         { key: "yesofficer", containerId: "yesofficerList" },
         { key: "mocks", containerId: "mocksList" }
@@ -1978,8 +2019,8 @@
         'bannerSection', 'coursesSection', 'platformsSection',
         'mathPageSection', 'sciencePageSection', 'reasoningPageSection',
         'englishPageSection', 'selectionwayPageSection', 'pwPageSection',
-        'parmarPageSection', 'futurekulPageSection', 'yesofficerPageSection',
-        'mocksPageSection', 'aboutPageSection'
+        'parmarPageSection', 'nexttoppersPageSection', 'futurekulPageSection',
+        'yesofficerPageSection', 'mocksPageSection', 'aboutPageSection'
       ];
       sections.forEach(id => document.getElementById(id).style.display = 'none');
       document.querySelectorAll('.nav-links button').forEach(btn => btn.classList.remove('active'));
@@ -2020,6 +2061,9 @@
       } else if (page === 'parmar') {
         document.getElementById('parmarPageSection').style.display = 'block';
         document.getElementById('nav-resources').classList.add('active');
+      } else if (page === 'nexttoppers') {
+        document.getElementById('nexttoppersPageSection').style.display = 'block';
+        document.getElementById('nav-resources').classList.add('active');
       } else if (page === 'futurekul') {
         document.getElementById('futurekulPageSection').style.display = 'block';
         document.getElementById('nav-resources').classList.add('active');
@@ -2054,6 +2098,7 @@
         document.getElementById('selectionwayPageSection').style.display = 'block';
         document.getElementById('pwPageSection').style.display = 'block';
         document.getElementById('parmarPageSection').style.display = 'block';
+        document.getElementById('nexttoppersPageSection').style.display = 'block';
         document.getElementById('futurekulPageSection').style.display = 'block';
         document.getElementById('yesofficerPageSection').style.display = 'block';
         document.getElementById('mocksPageSection').style.display = 'block';
