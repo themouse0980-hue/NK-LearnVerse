@@ -15,7 +15,7 @@
       --gold-dark: #d97706;
       --text-white: #ffffff;
       --text-soft: #cbd5e1;
-      --border-gold: rgba(251, 191, 36, 0.42);
+      --border-gold: rgba(251, 191, 36, 0.45);
       --border-blue: rgba(96, 165, 250, 0.25);
     }
 
@@ -49,7 +49,7 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 4%;
-      background: linear-gradient(90deg, rgba(5, 14, 42, 0.95), rgba(11, 30, 82, 0.95));
+      background: linear-gradient(90deg, rgba(5, 14, 42, 0.94), rgba(11, 30, 82, 0.94));
       border-bottom: 1px solid var(--border-gold);
       backdrop-filter: blur(12px);
       flex-wrap: wrap;
@@ -62,7 +62,6 @@
       cursor: pointer;
     }
 
-    /* Top-Left Golden V + Graduation Cap Crest Logo */
     .v-crest-badge {
       width: 44px;
       height: 44px;
@@ -72,7 +71,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.55), inset 0 0 8px rgba(251, 191, 36, 0.28);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.5), inset 0 0 8px rgba(251, 191, 36, 0.25);
       flex-shrink: 0;
     }
 
@@ -143,100 +142,41 @@
       flex: 1;
     }
 
-    /* Bade Circle Area: Transparent + Chamakta (Glowing & Shimmering) 2nd Photo Banner */
+    /* Transparent Hero Banner with 2nd Photo (1000141808_3.png) */
     .hero-card {
       position: relative;
       overflow: hidden;
-      border-radius: 24px;
-      border: 1.5px solid rgba(253, 224, 71, 0.65);
+      border-radius: 22px;
+      border: 1.5px solid var(--border-gold);
       padding: 24px 18px;
-      background: linear-gradient(135deg, rgba(7, 22, 64, 0.62) 0%, rgba(4, 13, 38, 0.56) 100%);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.55),
-        0 0 28px rgba(251, 191, 36, 0.28),
-        inset 0 0 22px rgba(253, 224, 71, 0.14);
+      background: rgba(6, 18, 52, 0.42);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 26px rgba(251, 191, 36, 0.2);
       text-align: center;
-      animation: bannerPulseGlow 3.6s ease-in-out infinite alternate;
     }
 
-    @keyframes bannerPulseGlow {
-      0% {
-        box-shadow:
-          0 18px 42px rgba(0, 0, 0, 0.55),
-          0 0 22px rgba(251, 191, 36, 0.22),
-          inset 0 0 16px rgba(253, 224, 71, 0.1);
-      }
-      100% {
-        box-shadow:
-          0 18px 46px rgba(0, 0, 0, 0.6),
-          0 0 36px rgba(253, 224, 71, 0.45),
-          inset 0 0 28px rgba(253, 224, 71, 0.24);
-      }
-    }
-
-    .hero-bg-photo {
+    .hero-photo-layer {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center;
-      opacity: 0.48;
-      filter: brightness(1.22) contrast(1.12) saturate(1.28);
+      opacity: 0.52;
+      filter: brightness(1.15) contrast(1.08) saturate(1.22);
       pointer-events: none;
       z-index: 0;
-      animation: photoShineFloat 6s ease-in-out infinite alternate;
     }
 
-    @keyframes photoShineFloat {
-      0% {
-        transform: scale(1.01);
-        filter: brightness(1.15) contrast(1.1) saturate(1.22);
-      }
-      100% {
-        transform: scale(1.05);
-        filter: brightness(1.32) contrast(1.15) saturate(1.36);
-      }
-    }
-
-    /* Chamakti Light Sweep Overlay */
-    .hero-shine-sweep {
+    .hero-glass-overlay {
       position: absolute;
       inset: 0;
       background: linear-gradient(
-        115deg,
-        transparent 22%,
-        rgba(255, 255, 255, 0.08) 38%,
-        rgba(253, 224, 71, 0.28) 50%,
-        rgba(255, 255, 255, 0.08) 62%,
-        transparent 78%
-      );
-      background-size: 240% 100%;
-      opacity: 0.72;
-      pointer-events: none;
-      z-index: 1;
-      animation: lightSweep 4.8s linear infinite;
-    }
-
-    @keyframes lightSweep {
-      0% {
-        background-position: 180% 0;
-      }
-      100% {
-        background-position: -80% 0;
-      }
-    }
-
-    .hero-transparent-tint {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        circle at 50% 42%,
-        rgba(251, 191, 36, 0.14) 0%,
-        rgba(5, 16, 46, 0.44) 65%,
-        rgba(4, 11, 33, 0.62) 100%
+        180deg,
+        rgba(5, 15, 44, 0.34) 0%,
+        rgba(5, 15, 44, 0.52) 55%,
+        rgba(4, 11, 33, 0.66) 100%
       );
       pointer-events: none;
       z-index: 1;
@@ -252,12 +192,12 @@
       font-size: 0.74rem;
       font-weight: 700;
       color: #fef08a;
-      background: rgba(251, 191, 36, 0.16);
+      background: rgba(6, 17, 48, 0.65);
       border: 1px solid rgba(253, 224, 71, 0.5);
       padding: 3px 12px;
       border-radius: 999px;
       margin-bottom: 8px;
-      box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
+      backdrop-filter: blur(6px);
     }
 
     .hero-title {
@@ -268,7 +208,7 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       line-height: 1.12;
-      filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.45));
+      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.75));
     }
 
     .hero-tagline {
@@ -277,21 +217,20 @@
       font-weight: 800;
       font-style: italic;
       color: var(--gold-bright);
-      text-shadow: 0 0 14px rgba(253, 224, 71, 0.55), 0 2px 8px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
 
     .hero-sub-pill {
       margin: 10px auto 14px;
       display: inline-block;
-      background: rgba(7, 20, 56, 0.62);
-      border: 1px solid rgba(253, 224, 71, 0.48);
-      color: #f8fafc;
+      background: rgba(6, 17, 48, 0.62);
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      color: #ffffff;
       font-size: 0.78rem;
       font-weight: 700;
       padding: 5px 14px;
       border-radius: 999px;
-      backdrop-filter: blur(6px);
-      box-shadow: 0 0 14px rgba(251, 191, 36, 0.2);
+      backdrop-filter: blur(8px);
     }
 
     /* Search Box */
@@ -300,11 +239,12 @@
       margin: 0 auto 14px;
       display: flex;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.92);
       padding: 5px 6px 5px 14px;
       border-radius: 14px;
-      border: 2px solid var(--gold-bright);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 18px rgba(253, 224, 71, 0.35);
+      border: 2px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
     }
 
     .search-row input {
@@ -327,7 +267,6 @@
       border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 0 12px rgba(253, 224, 71, 0.45);
     }
 
     /* Feature Strip */
@@ -346,8 +285,8 @@
     }
 
     .perk-item {
-      background: rgba(8, 22, 62, 0.56);
-      border: 1px solid rgba(253, 224, 71, 0.38);
+      background: rgba(6, 17, 48, 0.56);
+      border: 1px solid rgba(253, 224, 71, 0.36);
       border-radius: 12px;
       padding: 8px 10px;
       font-size: 0.76rem;
@@ -357,8 +296,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      backdrop-filter: blur(6px);
-      box-shadow: 0 0 12px rgba(251, 191, 36, 0.16);
+      backdrop-filter: blur(8px);
     }
 
     /* Section Headings */
@@ -704,7 +642,7 @@
 </head>
 <body>
 
-  <!-- Header with Top-Left V + Graduation Cap Logo -->
+  <!-- Header -->
   <header class="topbar">
     <div class="brand-box" onclick="showHome()">
       <div class="v-crest-badge" aria-label="V Crest Logo">
@@ -739,11 +677,10 @@
   </header>
 
   <main class="container">
-    <!-- Bade Circle Area: Transparent + Chamakta Banner -->
+    <!-- Hero Banner with Transparent 2nd Photo (1000141808_3.png) -->
     <section class="hero-card" id="heroCard">
-      <img src="1000141808_2.png" alt="NK LearnVerse Glowing Banner" class="hero-bg-photo" onerror="this.style.display='none'" />
-      <div class="hero-transparent-tint"></div>
-      <div class="hero-shine-sweep"></div>
+      <img src="1000141808_3.png" alt="NK LearnVerse Banner" class="hero-photo-layer" onerror="this.style.display='none'" />
+      <div class="hero-glass-overlay"></div>
 
       <div class="hero-inner">
         <div class="hero-kicker">Welcome to</div>
