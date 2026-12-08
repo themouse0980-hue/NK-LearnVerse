@@ -3,591 +3,1081 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NK LearnVerse — Batch Streaming Server</title>
+  <title>NK LearnVerse — Learn Beyond Limits</title>
   <style>
     :root {
-      --bg: #050b1e;
-      --panel: #0b1942;
-      --card: #0e2054;
+      --bg-navy-dark: #040b1d;
+      --bg-royal: #091b47;
+      --bg-royal-mid: #0e2a6e;
+      --bg-card: rgba(10, 26, 68, 0.88);
       --gold: #fbbf24;
       --gold-bright: #fde047;
-      --text: #ffffff;
-      --muted: #cbd5e1;
-      --border: rgba(251, 191, 36, 0.35);
-      --blue-border: rgba(96, 165, 250, 0.25);
+      --gold-dark: #d97706;
+      --text-white: #ffffff;
+      --text-soft: #cbd5e1;
+      --border-gold: rgba(251, 191, 36, 0.45);
+      --border-blue: rgba(96, 165, 250, 0.25);
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
     }
 
     body {
-      background: linear-gradient(180deg, #050b1e 0%, #081740 55%, #040918 100%);
-      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(251, 191, 36, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at 85% 18%, rgba(37, 99, 235, 0.28) 0%, transparent 45%),
+        linear-gradient(180deg, #050d24 0%, #071538 45%, #030817 100%);
+      color: var(--text-white);
       min-height: 100vh;
-      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
+    /* Sticky Top Navbar */
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
+      padding: 10px 4%;
+      background: linear-gradient(90deg, rgba(5, 14, 42, 0.94), rgba(11, 30, 82, 0.94));
+      border-bottom: 1px solid var(--border-gold);
+      backdrop-filter: blur(12px);
       flex-wrap: wrap;
     }
 
-    .brand {
-      font-weight: 900;
-      font-size: 1.05rem;
-      color: var(--gold-bright);
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       cursor: pointer;
     }
 
-    .btn {
-      background: rgba(255, 255, 255, 0.08);
+    .v-crest-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #1d4ed8 0%, #061233 78%);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.5), inset 0 0 8px rgba(251, 191, 36, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 900;
+      font-size: 1.06rem;
+      line-height: 1.1;
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 0.82rem;
+    }
+
+    .brand-title span {
+      color: var(--gold-bright);
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      color: #fde68a;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      font-size: 0.78rem;
       font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 10px;
       cursor: pointer;
+      transition: 0.2s;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #07112b;
-      border: none;
-      font-weight: 800;
-    }
-
-    .btn.active {
+    .nav-btn:hover,
+    .nav-btn.active {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
       color: #07112b;
       border-color: var(--gold);
     }
 
-    .search-box {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: rgba(255, 255, 255, 0.07);
-      color: #fff;
-      font-size: 0.92rem;
-      outline: none;
-      margin-bottom: 16px;
-    }
-
-    .search-box::placeholder {
-      color: #94a3b8;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--blue-border);
-      border-radius: 16px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.7rem;
+    .login-pill {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      color: #07112b;
+      border: none;
+      font-size: 0.78rem;
       font-weight: 800;
-      color: var(--gold-bright);
-      background: rgba(251, 191, 36, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.4);
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.3);
     }
 
-    .title {
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px;
+      flex: 1;
+    }
+
+    /* Transparent Hero Banner */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1.5px solid var(--border-gold);
+      padding: 24px 18px;
+      background: rgba(6, 18, 52, 0.42);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 26px rgba(251, 191, 36, 0.2);
+      text-align: center;
+    }
+
+    .hero-photo-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.52;
+      filter: brightness(1.15) contrast(1.08) saturate(1.22);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-glass-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(5, 15, 44, 0.34) 0%,
+        rgba(5, 15, 44, 0.52) 55%,
+        rgba(4, 11, 33, 0.66) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #fef08a;
+      background: rgba(6, 17, 48, 0.65);
+      border: 1px solid rgba(253, 224, 71, 0.5);
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-title {
+      font-size: clamp(1.75rem, 5vw, 2.75rem);
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      background: linear-gradient(180deg, #ffffff 10%, #fde047 65%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.12;
+      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.75));
+    }
+
+    .hero-tagline {
+      margin-top: 6px;
       font-size: 1rem;
       font-weight: 800;
+      font-style: italic;
+      color: var(--gold-bright);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
 
-    .sub {
+    .hero-sub-pill {
+      margin: 10px auto 14px;
+      display: inline-block;
+      background: rgba(6, 17, 48, 0.62);
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      color: #ffffff;
       font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 3px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
     }
 
-    .view-panel {
-      display: none;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-    }
-
-    .tabs {
+    .search-row {
+      max-width: 640px;
+      margin: 0 auto 14px;
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
-      margin: 12px 0 16px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 5px 6px 5px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
     }
 
-    .list-col {
+    .search-row input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 0.9rem;
+      color: #0f172a;
+      background: transparent;
+      min-width: 0;
+    }
+
+    .search-btn {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      color: #07112b;
+      border: none;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 8px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .perks-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 640px) {
+      .perks-strip {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .perk-item {
+      background: rgba(6, 17, 48, 0.56);
+      border: 1px solid rgba(253, 224, 71, 0.36);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      backdrop-filter: blur(8px);
+    }
+
+    .section {
+      margin-top: 22px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-link {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .categories-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .cat-tile {
+      border-radius: 16px;
+      padding: 15px 14px;
+      color: #fff;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-align: left;
+    }
+
+    .cat-tile:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .cat-math { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .cat-reasoning { background: linear-gradient(135deg, #7e22ce, #581c87); }
+    .cat-science { background: linear-gradient(135deg, #16a34a, #14532d); }
+    .cat-gs { background: linear-gradient(135deg, #ea580c, #9a3412); }
+    .cat-english { background: linear-gradient(135deg, #db2777, #831843); }
+    .cat-ca { background: linear-gradient(135deg, #0284c7, #1e3a8a); }
+
+    .cat-icon {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .cat-name {
+      font-size: 1rem;
+      font-weight: 800;
+      display: block;
+    }
+
+    .cat-cta {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 3px;
+      display: block;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .quick-card {
+      border-radius: 15px;
+      padding: 14px;
+      color: #fff;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.2s ease;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .qa-batches { background: linear-gradient(135deg, #b91c1c, #7f1d1d); }
+    .qa-pdfs { background: linear-gradient(135deg, #1d4ed8, #1e3a8a); }
+    .qa-practice { background: linear-gradient(135deg, #15803d, #14532d); }
+    .qa-saved { background: linear-gradient(135deg, #6d28d9, #4c1d95); }
+
+    .qa-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: block;
+    }
+
+    .qa-sub {
+      font-size: 0.72rem;
+      color: #e2e8f0;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    @media (min-width: 768px) {
+      .platforms-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .platform-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-blue);
+      border-radius: 16px;
+      padding: 13px 12px;
+      cursor: pointer;
+      text-decoration: none;
+      color: #fff;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      transition: 0.2s;
     }
 
-    .row-card {
-      background: rgba(5, 13, 36, 0.85);
-      border: 1px solid var(--blue-border);
-      border-radius: 13px;
-      padding: 12px 14px;
+    .platform-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .platform-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    .player-panel {
+    .platform-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #061029;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .platform-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .badge-gold {
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--gold-bright);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      text-transform: uppercase;
+    }
+
+    .platform-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .platform-meta {
+      font-size: 0.72rem;
+      color: var(--text-soft);
+    }
+
+    .detail-panel {
       display: none;
-      background: var(--panel);
-      border: 1.5px solid var(--gold);
+      margin-top: 18px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-gold);
       border-radius: 18px;
       padding: 16px;
-      margin-bottom: 16px;
     }
 
-    video {
-      width: 100%;
-      max-height: 430px;
-      border-radius: 12px;
-      background: #000;
-      margin-top: 8px;
-    }
-
-    .player-bar {
+    .detail-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 10px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
+    }
+
+    .back-btn {
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .server-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .server-item {
+      background: rgba(6, 17, 46, 0.92);
+      border: 1px solid var(--border-blue);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .server-link-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .server-link-title:hover {
+      color: var(--gold-bright);
+    }
+
+    .server-sub {
+      font-size: 0.73rem;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .mini-btn.open-btn {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      color: #07112b;
+      border: none;
+    }
+
+    .search-results-box {
+      display: none;
+      margin-top: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .trust-strip {
+      margin-top: 24px;
+      background: linear-gradient(90deg, #07163d, #0d2666, #07163d);
+      border-top: 1px solid var(--border-gold);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .trust-row {
+      max-width: 1120px;
+      margin: 0 auto 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .join-banner {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      color: #07112b;
+      font-weight: 900;
+      font-size: 0.84rem;
+      padding: 7px 18px;
+      border-radius: 999px;
+      text-decoration: none;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="topbar">
-      <div class="brand" onclick="goBatches()">NK LearnVerse — Batch Server</div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn" onclick="goBatches()">All Batches</button>
-        <button class="btn" id="myEnrolledBtn" onclick="toggleEnrolledFilter()">Enrolled (0)</button>
+
+  <header class="topbar">
+    <div class="brand-box" onclick="showHome()">
+      <div class="v-crest-badge" aria-label="V Crest Logo">
+        <svg width="34" height="34" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldV" x1="15" y1="15" x2="65" y2="70" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF7AD"/>
+              <stop offset="50%" stop-color="#FBBF24"/>
+              <stop offset="100%" stop-color="#D97706"/>
+            </linearGradient>
+          </defs>
+          <polygon points="40,10 62,19 40,28 18,19" fill="url(#goldV)" stroke="#ffffff" stroke-width="1.2"/>
+          <path d="M27,23V30C27,33 33,35 40,35C47,35 53,33 53,30V23" fill="#1e3a8a" stroke="url(#goldV)" stroke-width="1.8"/>
+          <path d="M59,20V31" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="59" cy="32.5" r="2" fill="#fde047"/>
+          <path d="M21 38L40 70L59 38H48L40 53L32 38H21Z" fill="url(#goldV)" stroke="#ffffff" stroke-width="1"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">NK <span>LearnVerse</span></div>
+        <div class="brand-sub">Learn Beyond Limits</div>
       </div>
     </div>
 
-    <!-- Stream Player -->
-    <div class="player-panel" id="playerPanel">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <div>
-          <div class="title" id="playerTitle">Lecture Title</div>
-          <div class="sub" id="playerStatus">Fetching stream...</div>
-        </div>
-        <button class="btn" onclick="closePlayer()">✕ Close</button>
-      </div>
+    <div class="nav-actions">
+      <button class="nav-btn active" id="btnHome" onclick="showHome()">🏠 Home</button>
+      <button class="nav-btn" onclick="openSection('batches')">⊞ Batches</button>
+      <button class="nav-btn" onclick="openSection('mocks')">📄 PDFs &amp; Mocks</button>
+      <a class="nav-btn" href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener noreferrer">✈️ Telegram</a>
+      <button class="login-pill" onclick="openSection('saved')">⭐ Saved</button>
+    </div>
+  </header>
 
-      <video id="streamVideo" controls preload="metadata"></video>
+  <main class="container">
+    <section class="hero-card" id="heroCard">
+      <img src="1000141808_3.png" alt="NK LearnVerse Banner" class="hero-photo-layer" onerror="this.style.display='none'" />
+      <div class="hero-glass-overlay"></div>
 
-      <div class="player-bar">
-        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-          <span class="sub" style="margin:0;">Speed:</span>
-          <button class="btn" onclick="changeSpeed(1)">1x</button>
-          <button class="btn" onclick="changeSpeed(1.25)">1.25x</button>
-          <button class="btn" onclick="changeSpeed(1.5)">1.5x</button>
-          <button class="btn" onclick="changeSpeed(2)">2x</button>
+      <div class="hero-inner">
+        <div class="hero-kicker">Welcome to</div>
+        <h1 class="hero-title">NK LearnVerse</h1>
+        <div class="hero-tagline">Learn Beyond Limits</div>
+        <div class="hero-sub-pill">Your One Stop Destination for Study, Practice &amp; Success</div>
+
+        <div class="search-row">
+          <input type="text" id="searchInput" placeholder="Search Batches, Notes, PDF..." oninput="runSearch()" />
+          <button class="search-btn" onclick="runSearch()">Search &gt;</button>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a class="btn btn-gold" id="directStreamLink" href="#" target="_blank" rel="noopener noreferrer">Open Direct Stream ↗</a>
+
+        <div class="perks-strip">
+          <div class="perk-item">⚡ Free Study Material</div>
+          <div class="perk-item">🎓 Expert Classes</div>
+          <div class="perk-item">📄 Latest PDFs</div>
+          <div class="perk-item">🏆 Quiz &amp; Mocks</div>
         </div>
       </div>
+    </section>
+
+    <section class="search-results-box" id="searchResultsBox">
+      <div class="detail-head">
+        <h2 class="section-title" id="searchHeading">Search Results</h2>
+        <button class="back-btn" onclick="clearSearchBox()">Clear ✕</button>
+      </div>
+      <div class="server-list" id="searchResultsList"></div>
+    </section>
+
+    <div id="homeContent">
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">📖 Explore Categories</h2>
+          <button class="section-link" onclick="openSection('batches')">View All Categories →</button>
+        </div>
+
+        <div class="categories-grid">
+          <div class="cat-tile cat-math" onclick="openSection('math')">
+            <span class="cat-icon">🧮</span>
+            <span class="cat-name">Mathematics</span>
+            <span class="cat-cta">Explore Now &gt;</span>
+          </div>
+          <div class="cat-tile cat-reasoning" onclick="openSection('reasoning')">
+            <span class="cat-icon">🧠</span>
+            <span class="cat-name">Reasoning</span>
+            <span class="cat-cta">Explore Now &gt;</span>
+          </div>
+          <div class="cat-tile cat-science" onclick="openSection('science')">
+            <span class="cat-icon">🧪</span>
+            <span class="cat-name">Science</span>
+            <span class="cat-cta">Explore Now &gt;</span>
+          </div>
+          <div class="cat-tile cat-gs" onclick="openSection('parmar')">
+            <span class="cat-icon">🌐</span>
+            <span class="cat-name">General Studies</span>
+            <span class="cat-cta">Explore Now &gt;</span>
+          </div>
+          <div class="cat-tile cat-english" onclick="openSection('english')">
+            <span class="cat-icon">📘</span>
+            <span class="cat-name">English</span>
+            <span class="cat-cta">Explore Now &gt;</span>
+          </div>
+          <div class="cat-tile cat-ca" onclick="openSection('mocks')">
+            <span class="cat-icon">📰</span>
+            <span class="cat-name">Current Affairs &amp; Mocks</span>
+            <span class="cat-cta">Explore Now &gt;</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">🚀 Quick Access</h2>
+          <button class="section-link" onclick="scrollToPlatforms()">More Resources →</button>
+        </div>
+
+        <div class="quick-grid">
+          <div class="quick-card qa-batches" onclick="openSection('batches')">
+            <div>
+              <span class="qa-title">▶ All Batches</span>
+              <span class="qa-sub">Live + Recorded</span>
+            </div>
+            <span>→</span>
+          </div>
+          <div class="quick-card qa-pdfs" onclick="openSection('mocks')">
+            <div>
+              <span class="qa-title">📄 PDF Notes &amp; PYQs</span>
+              <span class="qa-sub">Open Study Hub</span>
+            </div>
+            <span>→</span>
+          </div>
+          <div class="quick-card qa-practice" onclick="openSection('mocks')">
+            <div>
+              <span class="qa-title">✅ Practice Sets</span>
+              <span class="qa-sub">Test Your Preparation</span>
+            </div>
+            <span>→</span>
+          </div>
+          <div class="quick-card qa-saved" onclick="openSection('saved')">
+            <div>
+              <span class="qa-title">⭐ Saved Items</span>
+              <span class="qa-sub">Your Pinned Servers</span>
+            </div>
+            <span>→</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="platformsSection">
+        <div class="section-header">
+          <h2 class="section-title">🏫 Platforms &amp; Batches</h2>
+          <span class="badge-gold">10 Platforms</span>
+        </div>
+
+        <div class="platforms-grid">
+          <div class="platform-card" onclick="openSection('selectionway')">
+            <div class="platform-top">
+              <div class="platform-logo"><img src="selectionway.png" alt="Selection Way" /></div>
+              <span class="badge-gold">5 Servers</span>
+            </div>
+            <div class="platform-name">Selection Way</div>
+            <div class="platform-meta">SSC • Backup Ready</div>
+          </div>
+
+          <a class="platform-card" href="https://studyastra.xyz/rwa" target="_blank" rel="noopener noreferrer">
+            <div class="platform-top">
+              <div class="platform-logo"><img src="rwa.png" alt="RWA" /></div>
+              <span class="badge-gold">New</span>
+            </div>
+            <div class="platform-name">RWA</div>
+            <div class="platform-meta">SSC • Railway</div>
+          </a>
+
+          <a class="platform-card" href="https://studyhulkxpw.ai.studio/" target="_blank" rel="noopener noreferrer">
+            <div class="platform-top">
+              <div class="platform-logo"><img src="pw.jpg" alt="PW" /></div>
+              <span class="badge-gold">Live</span>
+            </div>
+            <div class="platform-name">PW</div>
+            <div class="platform-meta">StudyHulk Batch Server</div>
+          </a>
+
+          <div class="platform-card" onclick="openSection('parmar')">
+            <div class="platform-top">
+              <div class="platform-logo"><img src="Parmar.png" alt="Parmar Academy" /></div>
+              <span class="badge-gold">3 Servers</span>
+            </div>
+            <div class="platform-name">Parmar Academy</div>
+            <div class="platform-meta">GS • GK</div>
+          </div>
+
+          <div class="platform-card" onclick="openSection('vidyagram')">
+            <div class="platform-top">
+              <div class="platform-logo"><img src="vidya.png" alt="Vidyagram" /></div>
+              <span class="badge-gold">Soon</span>
+            </div>
+            <div class="platform-name">Vidyagram</div>
+            <div class="platform-meta">Updating</div>
+          </div>
+
+          <div class="platform-card" onclick="openSection('nexttoppers')">
+            <div class="platform-top">
+              <div class="platform-logo"><img src="topper.png" alt="Next Toppers" /></div>
+              <span class="badge-gold">2 Servers</span>
+            </div>
+            <div class="platform-name">Next Toppers</div>
+            <div class="platform-meta">Backup Ready</div>
+          </div>
+
+          <a class="platform-card" href="http://mjstudyhulk.vercel.app/" target="_blank" rel="noopener noreferrer">
+            <div class="platform-top">
+              <div class="platform-logo"><img src="mission.png" alt="Mission Jeet" /></div>
+              <span class="badge-gold">Live</span>
+            </div>
+            <div class="platform-name">Mission Jeet</div>
+            <div class="platform-meta">Open Server</div>
+          </a>
+
+          <a class="platform-card" href="https://all.codewithvivek.qzz.io/eduteria" target="_blank" rel="noopener noreferrer">
+            <div class="platform-top">
+              <div class="platform-logo"><img src="eduteria.png" alt="Edu Teria" /></div>
+              <span class="badge-gold">GK</span>
+            </div>
+            <div class="platform-name">Edu Teria</div>
+            <div class="platform-meta">Open Server</div>
+          </a>
+
+          <div class="platform-card" onclick="openSection('futurekul')">
+            <div class="platform-top">
+              <div class="platform-logo"><img src="futurekul.png" alt="Futurekul" /></div>
+              <span class="badge-gold">2 Servers</span>
+            </div>
+            <div class="platform-name">Futurekul</div>
+            <div class="platform-meta">Backup Ready</div>
+          </div>
+
+          <div class="platform-card" onclick="openSection('careerwill')">
+            <div class="platform-top">
+              <div class="platform-logo"><img src="cw.png" alt="Career Will" /></div>
+              <span class="badge-gold">3 Servers</span>
+            </div>
+            <div class="platform-name">Career Will</div>
+            <div class="platform-meta">Backup Ready</div>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <!-- Screen 1: All Batches -->
-    <div id="batchesScreen">
-      <input type="text" class="search-box" id="batchSearch" placeholder="Search batches (e.g. Foundation, Maths, Science)..." oninput="renderBatches()" />
-      <div class="grid" id="batchesGrid"></div>
+    <section class="detail-panel" id="detailPanel">
+      <div class="detail-head">
+        <h2 class="section-title" id="detailTitle">Servers</h2>
+        <button class="back-btn" onclick="showHome()">← Back to Home</button>
+      </div>
+      <div class="server-list" id="detailList"></div>
+    </section>
+  </main>
+
+  <footer class="trust-strip">
+    <div class="trust-row">
+      <div>👥 Trusted by Students</div>
+      <div>🎯 Quality Content</div>
+      <div>📈 Your Success Our Priority</div>
     </div>
-
-    <!-- Screen 2: Batch Details (Subjects / Live / Tests / Notices) -->
-    <div class="view-panel" id="batchDetailScreen">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-        <div>
-          <h2 id="detailBatchTitle" style="font-size:1.2rem;">Batch Name</h2>
-          <div class="sub" id="detailBatchMeta">Batch Info</div>
-        </div>
-        <button class="btn" onclick="goBatches()">← Back to Batches</button>
-      </div>
-
-      <div class="tabs">
-        <button class="btn active" id="tab-subjects" onclick="switchBatchTab('subjects')">Subjects</button>
-        <button class="btn" id="tab-live" onclick="switchBatchTab('live')">Live</button>
-        <button class="btn" id="tab-tests" onclick="switchBatchTab('tests')">Tests</button>
-        <button class="btn" id="tab-notices" onclick="switchBatchTab('notices')">Notices</button>
-      </div>
-
-      <div id="batchTabContent"></div>
-    </div>
-
-    <!-- Screen 3: Subject -> Topics -> Lectures / Notes / DPP -->
-    <div class="view-panel" id="subjectScreen">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-        <div>
-          <h2 id="subjectTitle" style="font-size:1.15rem;">Subject</h2>
-          <div class="sub" id="subjectSub">Select a topic</div>
-        </div>
-        <button class="btn" onclick="backToBatchDetail()">← Back to Batch</button>
-      </div>
-
-      <div class="tabs" id="topicTabs"></div>
-      <div class="tabs">
-        <button class="btn active" id="contentTab-lectures" onclick="switchContentTab('lectures')">Lectures</button>
-        <button class="btn" id="contentTab-notes" onclick="switchContentTab('notes')">Notes</button>
-        <button class="btn" id="contentTab-dpp" onclick="switchContentTab('dpp')">DPP</button>
-      </div>
-
-      <div class="list-col" id="topicContentList"></div>
-    </div>
-  </div>
+    <a class="join-banner" href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener noreferrer">
+      Join NK LearnVerse Today →
+    </a>
+  </footer>
 
   <script>
-    // Yahan apne real batches, subjects, topics, lectures, notes, dpp aur stream links dalein
-    const portalBatches = [
-      {
-        id: "b1",
-        tag: "BATCH",
-        title: "Foundation Batch 2026",
-        meta: "Complete Course • Subjects & Practice",
-        subjects: [
-          {
-            name: "Mathematics",
-            topics: [
-              {
-                name: "Percentage & Profit Loss",
-                lectures: [
-                  {
-                    title: "Lecture 01 — Percentage Concepts",
-                    info: "Class 1 • Recorded",
-                    streamUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
-                  }
-                ],
-                notes: [
-                  { title: "Percentage Class Notes PDF", info: "PDF • Revision", url: "https://example.com/percentage-notes.pdf" }
-                ],
-                dpp: [
-                  { title: "DPP 01 — Percentage Practice Sheet", info: "30 Questions", url: "https://example.com/percentage-dpp.pdf" }
-                ]
-              },
-              {
-                name: "Algebra & Geometry",
-                lectures: [
-                  {
-                    title: "Lecture 01 — Algebraic Identities",
-                    info: "Class 1 • Recorded",
-                    streamUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
-                  }
-                ],
-                notes: [],
-                dpp: []
-              }
-            ]
-          },
-          {
-            name: "General Studies",
-            topics: [
-              {
-                name: "Polity & Constitution",
-                lectures: [
-                  {
-                    title: "Lecture 01 — Preamble & Fundamental Rights",
-                    info: "Class 1 • Recorded",
-                    streamUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
-                  }
-                ],
-                notes: [],
-                dpp: []
-              }
-            ]
-          }
-        ],
-        live: [
-          { title: "Daily Doubt & Practice Session", info: "Live Schedule", url: "https://t.me/+ci3EnMDrgswxMjc1" }
-        ],
-        tests: [
-          { title: "Weekly Sectional Test 01", info: "Practice Portal", url: "https://pareekshakendra.pareekshakendraankit.workers.dev/" }
-        ],
-        notices: [
-          { title: "New Chapters & Notes Updated Regularly", info: "Portal Notice" }
-        ]
-      }
-    ];
+    const serverData = {
+      math: [
+        { id: "m1", title: "Bhuteshwar Sir", sub: "Mathematics • SSC", url: "https://shivering-beige-nufdeci7.edgeone.dev/" },
+        { id: "m2", title: "Aditya Ranjan Sir", sub: "Mathematics • SSC & Railway", url: "https://stiff-turquoise-szlc17jn.edgeone.dev/" },
+        { id: "m3", title: "Rakesh Sir", sub: "Mathematics • SSC", url: "https://compatible-peach-nxcc4lra.edgeone.dev/" },
+        { id: "m4", title: "Abhinay Sir", sub: "Mathematics • SSC", url: "https://straight-olive-0gfzpouc.edgeone.dev/" },
+        { id: "m5", title: "Maths Mania", sub: "Mathematics • SSC & Railway", url: "https://electric-black-ssbibzw7.edgeone.dev/" },
+        { id: "m6", title: "Spartan Foundation", sub: "Foundation Batch", url: "https://wonderful-gold-9eg5wvn9.edgeone.dev/" },
+        { id: "m7", title: "Super 100", sub: "Special Batch", url: "https://unchanged-olive-tsad0som.edgeone.dev/" },
+        { id: "m8", title: "Ultra Calc", sub: "Calculation Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Ultra-Calci-1.1" },
+        { id: "m9", title: "Champions 5.0 — Quadratic Equations", sub: "Mathematics", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Champions-5.0/Quadratic-Equations/index.html" },
+        { id: "m10", title: "Champions 5.0 — Profit And Loss", sub: "Mathematics", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Champions-5.0/Proft-And-Loss/index.html" },
+        { id: "m11", title: "Station Master DI Aditya Ranjan", sub: "DI & Maths • Railway", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/Maths/" },
+        { id: "m12", title: "Abhinay Mains Practice — Algebra", sub: "Mains Practice • SSC", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Abhinay-Mains-Practice/Algebra" }
+      ],
+      science: [
+        { id: "s1", title: "Science Batch", sub: "Physics, Chemistry & Biology", url: "https://troubled-beige-d2ktwr2j.edgeone.dev/" },
+        { id: "s2", title: "Station Master Physics", sub: "Physics • Railway", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/Physics/" }
+      ],
+      reasoning: [
+        { id: "r1", title: "Piyush Sir Reasoning", sub: "Reasoning • SSC & Railway", url: "https://reasspl61gg.edgeone.dev/" }
+      ],
+      english: [
+        { id: "e1", title: "Station Master English — RC", sub: "English Batch", url: "https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/English/Reading-Comprehension" },
+        { id: "e2", title: "Aman Sir VOD 7.0 — Basics Of English", sub: "English • SSC", url: "https://dora-dora-rouge.vercel.app/Selection-Way/Aman-Vod/Basics-Of-English" },
+        { id: "e3", title: "Aman Sir VOD 7.0 — Pronoun", sub: "English • SSC", url: "https://dora-dora-rouge.vercel.app/Selection-Way/Aman-Vod/Pronoun" }
+      ],
+      selectionway: [
+        { id: "sw1", title: "Selection Way Server 1", sub: "Main Server • SSC", url: "https://swstudyhulk.edgeone.dev/" },
+        { id: "sw2", title: "Selection Way Server 2", sub: "StudyBison Portal", url: "https://sw-studybison.space-z.ai/" },
+        { id: "sw3", title: "Selection Way Server 3", sub: "Vivek Portal", url: "https://sw.codewithvivek.xyz/" },
+        { id: "sw4", title: "Selection Way Server 4", sub: "PWNexus Portal", url: "https://pwnexus.eu.cc/selection-way" },
+        { id: "sw5", title: "Selection Way Server 5", sub: "Cloud Run Portal", url: "https://ais-pre-44p3s4dkjz7od7x7g3qwu6-49225910278.asia-east1.run.app/" }
+      ],
+      pw: [
+        { id: "pw1", title: "PW StudyHulk Server", sub: "Batches, Subjects, Lectures & PDFs", url: "https://studyhulkxpw.ai.studio/" }
+      ],
+      parmar: [
+        { id: "p1", title: "Parmar Academy Main", sub: "GS & Toppers Batch", url: "https://parmartoppers.edgeone.dev/" },
+        { id: "p2", title: "Parmar 5.0 GK", sub: "GK Special • SSC & Railway", url: "https://dora-dora-rouge.vercel.app/Parmar-Academy/Parmar-5.0-GK/" },
+        { id: "p3", title: "Parmar Academy Combo", sub: "Combo Batch", url: "https://parmar-academy-combo.vercel.app/" }
+      ],
+      vidyagram: [
+        { id: "v1", title: "Vidyagram Server Updating", sub: "Coming Soon • Check Telegram for updates", url: "https://t.me/+ci3EnMDrgswxMjc1" }
+      ],
+      nexttoppers: [
+        { id: "nt1", title: "Next Toppers Server 1", sub: "Main Server", url: "http://mjstudyhulk.vercel.app" },
+        { id: "nt2", title: "Next Toppers Server 2", sub: "EduLearnX Backup", url: "https://edulearnx-nxt.edgeone.dev/" }
+      ],
+      futurekul: [
+        { id: "fk1", title: "Futurekul Server 1", sub: "Main Portal", url: "https://all.codewithvivek.qzz.io/futurekul" },
+        { id: "fk2", title: "Futurekul Server 2", sub: "Backup Portal", url: "https://studybison-fc.space-z.ai/" }
+      ],
+      careerwill: [
+        { id: "cw1", title: "Career Will Server 1", sub: "Main Server", url: "https://runtkyp.xo.je/?i=1" },
+        { id: "cw2", title: "Career Will Server 2", sub: "PWNexus Portal", url: "https://pwnexus.eu.cc/career-will" },
+        { id: "cw3", title: "Career Will Server 3", sub: "StudyMonkeyCW Portal", url: "https://studymonkeycw.netlify.app/" }
+      ],
+      mocks: [
+        { id: "mk1", title: "SPH Typing Test Portal", sub: "Hindi & English Typing", url: "https://sphtypingtest.pages.dev/" },
+        { id: "mk2", title: "All-in-One Educational Portal", sub: "Study Hub & Notes", url: "https://ankitspecial.silentpreparationhub.workers.dev/" },
+        { id: "mk3", title: "GK Compilation Practice", sub: "GK Practice Sets", url: "https://lingering-poetry-7369.gkcompilation.workers.dev/" },
+        { id: "mk4", title: "Black Book Vocab Practice", sub: "English Vocabulary", url: "https://share.google/w5VyTSVOEn0vwZ1wn" },
+        { id: "mk5", title: "Chapter-Wise Mock Test Platform", sub: "Chapter-Wise Mocks", url: "https://ankitprep.silentpreparationhub.workers.dev/" },
+        { id: "mk6", title: "Pareeksha Kendra Mock Portal", sub: "Full & Sectional Mocks", url: "https://pareekshakendra.pareekshakendraankit.workers.dev/" },
+        { id: "mk7", title: "SPH SSC & Railway PYQ", sub: "Previous Year Questions", url: "https://sph-math.silentpreparationhub.workers.dev/" }
+      ]
+    };
 
-    let enrolledIds = JSON.parse(localStorage.getItem("nk_enrolled_batches") || "[]");
-    let onlyEnrolled = false;
-    let currentBatch = null;
-    let currentSubject = null;
-    let currentTopicIndex = 0;
-    let currentContentType = "lectures";
+    const titles = {
+      batches: "All Batches & Platforms",
+      math: "Mathematics Servers",
+      reasoning: "Reasoning Servers",
+      science: "Science Servers",
+      english: "English Servers",
+      selectionway: "Selection Way Servers",
+      pw: "PW Server",
+      parmar: "Parmar Academy Servers",
+      vidyagram: "Vidyagram",
+      nexttoppers: "Next Toppers Servers",
+      futurekul: "Futurekul Servers",
+      careerwill: "Career Will Servers",
+      mocks: "Mocks, Typing & PDFs Hub",
+      saved: "Saved / Pinned Items"
+    };
 
-    function updateEnrolledBtn() {
-      document.getElementById("myEnrolledBtn").textContent = `Enrolled (${enrolledIds.length})`;
+    let savedIds = JSON.parse(localStorage.getItem("nk_royal_saved") || "[]");
+
+    function allServersFlat() {
+      return Object.values(serverData).flat();
     }
 
-    function toggleEnroll(id) {
-      if (enrolledIds.includes(id)) {
-        enrolledIds = enrolledIds.filter(x => x !== id);
+    function toggleSave(id) {
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(x => x !== id);
       } else {
-        enrolledIds.push(id);
+        savedIds.push(id);
       }
-      localStorage.setItem("nk_enrolled_batches", JSON.stringify(enrolledIds));
-      updateEnrolledBtn();
-      renderBatches();
+      localStorage.setItem("nk_royal_saved", JSON.stringify(savedIds));
+      if (document.getElementById("detailTitle").textContent === titles.saved) {
+        openSection("saved");
+      }
     }
 
-    function toggleEnrolledFilter() {
-      onlyEnrolled = !onlyEnrolled;
-      document.getElementById("myEnrolledBtn").classList.toggle("active", onlyEnrolled);
-      renderBatches();
-    }
-
-    function renderBatches() {
-      const q = document.getElementById("batchSearch").value.trim().toLowerCase();
-      const grid = document.getElementById("batchesGrid");
-
-      const list = portalBatches.filter(b => {
-        const matchQuery = !q || b.title.toLowerCase().includes(q) || b.meta.toLowerCase().includes(q);
-        const matchEnrolled = !onlyEnrolled || enrolledIds.includes(b.id);
-        return matchQuery && matchEnrolled;
-      });
-
-      if (!list.length) {
-        grid.innerHTML = `<div class="card"><div class="sub">Koi batch nahi mila.</div></div>`;
+    function renderItemsList(items, containerId) {
+      const box = document.getElementById(containerId);
+      if (!items.length) {
+        box.innerHTML = `<div class="server-item"><span class="server-sub">Koi item nahi mila.</span></div>`;
         return;
       }
-
-      grid.innerHTML = list.map(b => {
-        const isEnrolled = enrolledIds.includes(b.id);
+      box.innerHTML = items.map(item => {
+        const isSaved = savedIds.includes(item.id);
         return `
-          <div class="card">
+          <div class="server-item">
             <div>
-              <span class="badge">${b.tag}</span>
-              <div class="title">${b.title}</div>
-              <div class="sub">${b.meta} • ${b.subjects.length} Subjects</div>
+              <a class="server-link-title" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.title}</a>
+              <div class="server-sub">${item.sub}</div>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn" onclick="toggleEnroll('${b.id}')">${isEnrolled ? "✓ Enrolled" : "+ Enroll"}</button>
-              <button class="btn btn-gold" onclick="openBatchDetail('${b.id}')">Open Batch →</button>
+            <div class="item-actions">
+              <button class="mini-btn" onclick="toggleSave('${item.id}'); this.textContent = this.textContent === '⭐' ? '☆' : '⭐';">${isSaved ? "⭐" : "☆"}</button>
+              <a class="mini-btn open-btn" href="${item.url}" target="_blank" rel="noopener noreferrer">Open ↗</a>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    function openBatchDetail(batchId) {
-      const batch = portalBatches.find(b => b.id === batchId);
-      if (!batch) return;
-      currentBatch = batch;
-
-      document.getElementById("batchesScreen").style.display = "none";
-      document.getElementById("subjectScreen").style.display = "none";
-      document.getElementById("batchDetailScreen").style.display = "block";
-
-      document.getElementById("detailBatchTitle").textContent = batch.title;
-      document.getElementById("detailBatchMeta").textContent = batch.meta;
-      switchBatchTab("subjects");
-    }
-
-    function switchBatchTab(tabName) {
-      ["subjects", "live", "tests", "notices"].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle("active", t === tabName);
-      });
-
-      const box = document.getElementById("batchTabContent");
-      if (tabName === "subjects") {
-        box.innerHTML = `<div class="grid">` + currentBatch.subjects.map((sub, idx) => `
-          <div class="card">
-            <div>
-              <div class="title">${sub.name}</div>
-              <div class="sub">${sub.topics.length} Topics</div>
-            </div>
-            <button class="btn btn-gold" onclick="openSubject(${idx})">Open Subject →</button>
-          </div>
-        `).join("") + `</div>`;
-        return;
-      }
-
-      const items = currentBatch[tabName] || [];
-      if (!items.length) {
-        box.innerHTML = `<div class="row-card"><span class="sub">Abhi koi item available nahi hai.</span></div>`;
-        return;
-      }
-
-      box.innerHTML = `<div class="list-col">` + items.map(item => `
-        <div class="row-card">
-          <div>
-            <div class="title">${item.title}</div>
-            <div class="sub">${item.info || ""}</div>
-          </div>
-          ${item.url ? `<a class="btn btn-gold" href="${item.url}" target="_blank" rel="noopener noreferrer">Open ↗</a>` : ""}
-        </div>
-      `).join("") + `</div>`;
-    }
-
-    function openSubject(subjectIdx) {
-      currentSubject = currentBatch.subjects[subjectIdx];
-      currentTopicIndex = 0;
-      currentContentType = "lectures";
-
-      document.getElementById("batchDetailScreen").style.display = "none";
-      document.getElementById("subjectScreen").style.display = "block";
-      document.getElementById("subjectTitle").textContent = `${currentBatch.title} — ${currentSubject.name}`;
-      document.getElementById("subjectSub").textContent = `${currentSubject.topics.length} Topics`;
-
-      renderTopicTabs();
-      renderTopicContent();
-    }
-
-    function renderTopicTabs() {
-      const tabs = document.getElementById("topicTabs");
-      tabs.innerHTML = currentSubject.topics.map((tp, idx) => `
-        <button class="btn ${idx === currentTopicIndex ? "active" : ""}" onclick="selectTopic(${idx})">${tp.name}</button>
-      `).join("");
-    }
-
-    function selectTopic(idx) {
-      currentTopicIndex = idx;
-      renderTopicTabs();
-      renderTopicContent();
-    }
-
-    function switchContentTab(type) {
-      currentContentType = type;
-      ["lectures", "notes", "dpp"].forEach(t => {
-        document.getElementById(`contentTab-${t}`).classList.toggle("active", t === type);
-      });
-      renderTopicContent();
-    }
-
-    function renderTopicContent() {
-      const topic = currentSubject.topics[currentTopicIndex];
-      const listBox = document.getElementById("topicContentList");
-      const items = (topic && topic[currentContentType]) || [];
-
-      if (!items.length) {
-        listBox.innerHTML = `<div class="row-card"><span class="sub">Is topic ke ${currentContentType.toUpperCase()} mein abhi koi item nahi hai.</span></div>`;
-        return;
-      }
-
-      if (currentContentType === "lectures") {
-        listBox.innerHTML = items.map((lec, i) => `
-          <div class="row-card">
-            <div>
-              <div class="title">${lec.title}</div>
-              <div class="sub">${lec.info || "Lecture"}</div>
-            </div>
-            <button class="btn btn-gold" onclick="fetchAndPlayStream(${i})">WATCH NOW ▶</button>
-          </div>
-        `).join("");
-      } else {
-        listBox.innerHTML = items.map(doc => `
-          <div class="row-card">
-            <div>
-              <div class="title">${doc.title}</div>
-              <div class="sub">${doc.info || "Resource"}</div>
-            </div>
-            <a class="btn btn-gold" href="${doc.url}" target="_blank" rel="noopener noreferrer">Open ↗</a>
-          </div>
-        `).join("");
-      }
-    }
-
-    function fetchAndPlayStream(lecIndex) {
-      const topic = currentSubject.topics[currentTopicIndex];
-      const lec = topic.lectures[lecIndex];
-      if (!lec || !lec.streamUrl) return;
-
-      const panel = document.getElementById("playerPanel");
-      const video = document.getElementById("streamVideo");
-      const statusEl = document.getElementById("playerStatus");
-      const directEl = document.getElementById("directStreamLink");
-
+    function openSection(key) {
+      document.getElementById("homeContent").style.display = "none";
+      document.getElementById("searchResultsBox").style.display = "none";
+      const panel = document.getElementById("detailPanel");
       panel.style.display = "block";
-      document.getElementById("playerTitle").textContent = lec.title;
-      statusEl.textContent = "Fetching stream...";
-      directEl.href = lec.streamUrl;
+      document.getElementById("detailTitle").textContent = titles[key] || "Servers";
 
-      setTimeout(() => {
-        video.src = lec.streamUrl;
-        video.play().then(() => {
-          statusEl.textContent = "Stream active • Playing";
-        }).catch(() => {
-          statusEl.textContent = "Player ready — click Play or Open Direct Stream if blocked";
-        });
-      }, 250);
+      let items = [];
+      if (key === "batches") {
+        items = ["selectionway", "pw", "parmar", "nexttoppers", "futurekul", "careerwill", "vidyagram"].flatMap(k => serverData[k]);
+      } else if (key === "saved") {
+        items = allServersFlat().filter(x => savedIds.includes(x.id));
+      } else {
+        items = serverData[key] || [];
+      }
 
+      renderItemsList(items, "detailList");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function changeSpeed(rate) {
-      document.getElementById("streamVideo").playbackRate = rate;
+    function showHome() {
+      document.getElementById("detailPanel").style.display = "none";
+      document.getElementById("searchResultsBox").style.display = "none";
+      document.getElementById("homeContent").style.display = "block";
+      document.getElementById("btnHome").classList.add("active");
     }
 
-    function closePlayer() {
-      const video = document.getElementById("streamVideo");
-      video.pause();
-      video.removeAttribute("src");
-      video.load();
-      document.getElementById("playerPanel").style.display = "none";
+    function scrollToPlatforms() {
+      showHome();
+      document.getElementById("platformsSection").scrollIntoView({ behavior: "smooth" });
     }
 
-    function backToBatchDetail() {
-      document.getElementById("subjectScreen").style.display = "none";
-      document.getElementById("batchDetailScreen").style.display = "block";
+    function runSearch() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const box = document.getElementById("searchResultsBox");
+      if (!q) {
+        box.style.display = "none";
+        return;
+      }
+      const matches = allServersFlat().filter(x =>
+        x.title.toLowerCase().includes(q) || x.sub.toLowerCase().includes(q)
+      );
+      document.getElementById("searchHeading").textContent = `Search Results (${matches.length})`;
+      renderItemsList(matches, "searchResultsList");
+      box.style.display = "block";
     }
 
-    function goBatches() {
-      closePlayer();
-      document.getElementById("batchDetailScreen").style.display = "none";
-      document.getElementById("subjectScreen").style.display = "none";
-      document.getElementById("batchesScreen").style.display = "block";
-      renderBatches();
+    function clearSearchBox() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("searchResultsBox").style.display = "none";
     }
-
-    updateEnrolledBtn();
-    renderBatches();
   </script>
 </body>
 </html>
