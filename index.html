@@ -142,7 +142,7 @@
       flex: 1;
     }
 
-    /* Transparent Hero Banner */
+    /* Transparent Hero Banner with 2nd Photo (1000141808_3.png) */
     .hero-card {
       position: relative;
       overflow: hidden;
@@ -233,6 +233,7 @@
       backdrop-filter: blur(8px);
     }
 
+    /* Search Box */
     .search-row {
       max-width: 640px;
       margin: 0 auto 14px;
@@ -268,6 +269,7 @@
       white-space: nowrap;
     }
 
+    /* Feature Strip */
     .perks-strip {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -297,6 +299,7 @@
       backdrop-filter: blur(8px);
     }
 
+    /* Section Headings */
     .section {
       margin-top: 22px;
     }
@@ -330,6 +333,7 @@
       cursor: pointer;
     }
 
+    /* Explore Categories 6 Colorful Tiles */
     .categories-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -384,6 +388,7 @@
       display: block;
     }
 
+    /* Quick Access 4 Cards */
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -425,6 +430,7 @@
       margin-top: 2px;
     }
 
+    /* Platforms Grid (Includes Career Will with cw.png) */
     .platforms-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -504,6 +510,7 @@
       color: var(--text-soft);
     }
 
+    /* Server Detail View */
     .detail-panel {
       display: none;
       margin-top: 18px;
@@ -601,6 +608,7 @@
       padding: 14px;
     }
 
+    /* Footer Trust Strip */
     .trust-strip {
       margin-top: 24px;
       background: linear-gradient(90deg, #07163d, #0d2666, #07163d);
@@ -634,6 +642,7 @@
 </head>
 <body>
 
+  <!-- Header -->
   <header class="topbar">
     <div class="brand-box" onclick="showHome()">
       <div class="v-crest-badge" aria-label="V Crest Logo">
@@ -668,6 +677,7 @@
   </header>
 
   <main class="container">
+    <!-- Hero Banner with Transparent 2nd Photo (1000141808_3.png) -->
     <section class="hero-card" id="heroCard">
       <img src="1000141808_3.png" alt="NK LearnVerse Banner" class="hero-photo-layer" onerror="this.style.display='none'" />
       <div class="hero-glass-overlay"></div>
@@ -692,6 +702,7 @@
       </div>
     </section>
 
+    <!-- Search Results -->
     <section class="search-results-box" id="searchResultsBox">
       <div class="detail-head">
         <h2 class="section-title" id="searchHeading">Search Results</h2>
@@ -700,7 +711,9 @@
       <div class="server-list" id="searchResultsList"></div>
     </section>
 
+    <!-- Home Sections -->
     <div id="homeContent">
+      <!-- Explore Categories -->
       <section class="section">
         <div class="section-header">
           <h2 class="section-title">📖 Explore Categories</h2>
@@ -741,6 +754,7 @@
         </div>
       </section>
 
+      <!-- Quick Access -->
       <section class="section">
         <div class="section-header">
           <h2 class="section-title">🚀 Quick Access</h2>
@@ -779,6 +793,7 @@
         </div>
       </section>
 
+      <!-- Platforms & Batches (Includes Career Will with cw.png) -->
       <section class="section" id="platformsSection">
         <div class="section-header">
           <h2 class="section-title">🏫 Platforms &amp; Batches</h2>
@@ -804,14 +819,14 @@
             <div class="platform-meta">SSC • Railway</div>
           </a>
 
-          <a class="platform-card" href="https://studyhulkxpw.ai.studio/" target="_blank" rel="noopener noreferrer">
+          <div class="platform-card" onclick="openSection('pw')">
             <div class="platform-top">
               <div class="platform-logo"><img src="pw.jpg" alt="PW" /></div>
-              <span class="badge-gold">Live</span>
+              <span class="badge-gold">3 Servers</span>
             </div>
             <div class="platform-name">PW</div>
-            <div class="platform-meta">StudyHulk Batch Server</div>
-          </a>
+            <div class="platform-meta">Backup Ready</div>
+          </div>
 
           <div class="platform-card" onclick="openSection('parmar')">
             <div class="platform-top">
@@ -879,6 +894,7 @@
       </section>
     </div>
 
+    <!-- Server / Section Detail Panel -->
     <section class="detail-panel" id="detailPanel">
       <div class="detail-head">
         <h2 class="section-title" id="detailTitle">Servers</h2>
@@ -888,6 +904,7 @@
     </section>
   </main>
 
+  <!-- Footer Trust Strip -->
   <footer class="trust-strip">
     <div class="trust-row">
       <div>👥 Trusted by Students</div>
@@ -935,7 +952,9 @@
         { id: "sw5", title: "Selection Way Server 5", sub: "Cloud Run Portal", url: "https://ais-pre-44p3s4dkjz7od7x7g3qwu6-49225910278.asia-east1.run.app/" }
       ],
       pw: [
-        { id: "pw1", title: "PW StudyHulk Server", sub: "Batches, Subjects, Lectures & PDFs", url: "https://studyhulkxpw.ai.studio/" }
+        { id: "pw1", title: "PW Server 1", sub: "Main Server", url: "http://studyhulkxpw.ai.studio/" },
+        { id: "pw2", title: "PW Server 2", sub: "Batches Stream", url: "https://stream.aryavidya.cc/#/batches" },
+        { id: "pw3", title: "PW Server 3", sub: "Nexus Learnings", url: "https://nexuslearnings.ai.studio/pw" }
       ],
       parmar: [
         { id: "p1", title: "Parmar Academy Main", sub: "GS & Toppers Batch", url: "https://parmartoppers.edgeone.dev/" },
@@ -976,7 +995,7 @@
       science: "Science Servers",
       english: "English Servers",
       selectionway: "Selection Way Servers",
-      pw: "PW Server",
+      pw: "PW Servers",
       parmar: "Parmar Academy Servers",
       vidyagram: "Vidyagram",
       nexttoppers: "Next Toppers Servers",
