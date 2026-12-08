@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NK LearnVerse — Batch Class & Lecture Player</title>
+  <title>NK LearnVerse — Batch Streaming Server</title>
   <style>
     :root {
-      --bg: #050d24;
-      --card: #0c1d4a;
-      --card-2: #081436;
+      --bg: #050b1e;
+      --panel: #0b1942;
+      --card: #0e2054;
       --gold: #fbbf24;
       --gold-bright: #fde047;
       --text: #ffffff;
       --muted: #cbd5e1;
-      --green: #22c55e;
       --border: rgba(251, 191, 36, 0.35);
+      --blue-border: rgba(96, 165, 250, 0.25);
     }
 
     * {
@@ -25,14 +25,14 @@
     }
 
     body {
-      background: linear-gradient(180deg, #050d24 0%, #081842 55%, #04091a 100%);
+      background: linear-gradient(180deg, #050b1e 0%, #081740 55%, #040918 100%);
       color: var(--text);
       min-height: 100vh;
       padding: 16px;
     }
 
-    .wrap {
-      max-width: 1050px;
+    .container {
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -41,10 +41,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(12, 29, 74, 0.9);
+      background: var(--panel);
       border: 1px solid var(--border);
-      padding: 12px 16px;
       border-radius: 16px;
+      padding: 12px 16px;
       margin-bottom: 16px;
       flex-wrap: wrap;
     }
@@ -53,6 +53,7 @@
       font-weight: 900;
       font-size: 1.05rem;
       color: var(--gold-bright);
+      cursor: pointer;
     }
 
     .btn {
@@ -77,64 +78,46 @@
       font-weight: 800;
     }
 
-    .btn-green {
-      background: rgba(34, 197, 94, 0.18);
-      border-color: rgba(34, 197, 94, 0.55);
-      color: #86efac;
+    .btn.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #07112b;
+      border-color: var(--gold);
     }
 
-    /* Player Box */
-    .player-box {
-      display: none;
-      background: var(--card);
-      border: 1.5px solid var(--gold);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 18px;
-    }
-
-    video {
+    .search-box {
       width: 100%;
-      max-height: 430px;
+      padding: 11px 14px;
       border-radius: 12px;
-      background: #000;
+      border: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      font-size: 0.92rem;
+      outline: none;
+      margin-bottom: 16px;
     }
 
-    .player-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 10px;
-      flex-wrap: wrap;
+    .search-box::placeholder {
+      color: #94a3b8;
     }
 
-    .speed-group {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    /* Batches Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
     }
 
     .card {
       background: var(--card);
-      border: 1px solid rgba(96, 165, 250, 0.25);
+      border: 1px solid var(--blue-border);
       border-radius: 16px;
-      padding: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .card:hover {
-      border-color: var(--gold);
-    }
-
-    .tag {
+    .badge {
       display: inline-block;
       font-size: 0.7rem;
       font-weight: 800;
@@ -149,37 +132,39 @@
     .title {
       font-size: 1rem;
       font-weight: 800;
-      margin-bottom: 4px;
     }
 
     .sub {
       font-size: 0.78rem;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-top: 3px;
     }
 
-    /* Inside Batch View */
-    .inside-view {
+    .view-panel {
       display: none;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
     }
 
-    .chapter-tabs {
+    .tabs {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin: 12px 0 16px;
     }
 
-    .lecture-list {
+    .list-col {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .lecture-item {
-      background: var(--card-2);
-      border: 1px solid rgba(96, 165, 250, 0.25);
-      border-radius: 14px;
+    .row-card {
+      background: rgba(5, 13, 36, 0.85);
+      border: 1px solid var(--blue-border);
+      border-radius: 13px;
       padding: 12px 14px;
       display: flex;
       align-items: center;
@@ -188,350 +173,420 @@
       flex-wrap: wrap;
     }
 
-    .lecture-actions {
+    .player-panel {
+      display: none;
+      background: var(--panel);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    video {
+      width: 100%;
+      max-height: 430px;
+      border-radius: 12px;
+      background: #000;
+      margin-top: 8px;
+    }
+
+    .player-bar {
       display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="container">
     <div class="topbar">
-      <div class="brand" onclick="backToBatches()" style="cursor:pointer;">NK LearnVerse — Class &amp; Lecture Hub</div>
+      <div class="brand" onclick="goBatches()">NK LearnVerse — Batch Server</div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn" onclick="backToBatches()">🏠 Batches</button>
-        <button class="btn" onclick="showStarred()">⭐ Starred</button>
+        <button class="btn" onclick="goBatches()">All Batches</button>
+        <button class="btn" id="myEnrolledBtn" onclick="toggleEnrolledFilter()">Enrolled (0)</button>
       </div>
     </div>
 
-    <!-- Video Player -->
-    <div class="player-box" id="playerBox">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px;">
+    <!-- Stream Player -->
+    <div class="player-panel" id="playerPanel">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <div>
-          <div id="nowPlayingTitle" style="font-weight:800; font-size:0.98rem;">Lecture Title</div>
-          <div id="nowPlayingServer" style="font-size:0.76rem; color:#fde68a;">Server 1</div>
+          <div class="title" id="playerTitle">Lecture Title</div>
+          <div class="sub" id="playerStatus">Fetching stream...</div>
         </div>
         <button class="btn" onclick="closePlayer()">✕ Close</button>
       </div>
 
-      <video id="videoPlayer" controls preload="metadata"></video>
+      <video id="streamVideo" controls preload="metadata"></video>
 
-      <div class="player-controls">
-        <div class="speed-group">
-          <span style="font-size:0.78rem; color:#cbd5e1;">Speed:</span>
-          <button class="btn" onclick="setSpeed(1)">1x</button>
-          <button class="btn" onclick="setSpeed(1.25)">1.25x</button>
-          <button class="btn" onclick="setSpeed(1.5)">1.5x</button>
-          <button class="btn" onclick="setSpeed(2)">2x</button>
+      <div class="player-bar">
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <span class="sub" style="margin:0;">Speed:</span>
+          <button class="btn" onclick="changeSpeed(1)">1x</button>
+          <button class="btn" onclick="changeSpeed(1.25)">1.25x</button>
+          <button class="btn" onclick="changeSpeed(1.5)">1.5x</button>
+          <button class="btn" onclick="changeSpeed(2)">2x</button>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn" onclick="playPrev()">⏮ Prev</button>
-          <button class="btn" onclick="playNext()">Next ⏭</button>
-          <button class="btn btn-green" id="markDoneBtn" onclick="toggleCompleteCurrent()">✓ Mark Complete</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn btn-gold" id="directStreamLink" href="#" target="_blank" rel="noopener noreferrer">Open Direct Stream ↗</a>
         </div>
       </div>
     </div>
 
-    <!-- Batches List -->
-    <div id="batchesView">
+    <!-- Screen 1: All Batches -->
+    <div id="batchesScreen">
+      <input type="text" class="search-box" id="batchSearch" placeholder="Search batches (e.g. Foundation, Maths, Science)..." oninput="renderBatches()" />
       <div class="grid" id="batchesGrid"></div>
     </div>
 
-    <!-- Inside Batch: Chapters & Lectures -->
-    <div class="inside-view" id="insideView">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; flex-wrap:wrap;">
+    <!-- Screen 2: Batch Details (Subjects / Live / Tests / Notices) -->
+    <div class="view-panel" id="batchDetailScreen">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
         <div>
-          <h2 id="batchHeading" style="font-size:1.2rem;">Batch Name</h2>
-          <div id="batchProgressText" style="font-size:0.8rem; color:#fde68a;">0 of 0 completed</div>
+          <h2 id="detailBatchTitle" style="font-size:1.2rem;">Batch Name</h2>
+          <div class="sub" id="detailBatchMeta">Batch Info</div>
         </div>
-        <button class="btn" onclick="backToBatches()">← All Batches</button>
+        <button class="btn" onclick="goBatches()">← Back to Batches</button>
       </div>
 
-      <div class="chapter-tabs" id="chapterTabs"></div>
-      <div class="lecture-list" id="lectureList"></div>
+      <div class="tabs">
+        <button class="btn active" id="tab-subjects" onclick="switchBatchTab('subjects')">Subjects</button>
+        <button class="btn" id="tab-live" onclick="switchBatchTab('live')">Live</button>
+        <button class="btn" id="tab-tests" onclick="switchBatchTab('tests')">Tests</button>
+        <button class="btn" id="tab-notices" onclick="switchBatchTab('notices')">Notices</button>
+      </div>
+
+      <div id="batchTabContent"></div>
+    </div>
+
+    <!-- Screen 3: Subject -> Topics -> Lectures / Notes / DPP -->
+    <div class="view-panel" id="subjectScreen">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div>
+          <h2 id="subjectTitle" style="font-size:1.15rem;">Subject</h2>
+          <div class="sub" id="subjectSub">Select a topic</div>
+        </div>
+        <button class="btn" onclick="backToBatchDetail()">← Back to Batch</button>
+      </div>
+
+      <div class="tabs" id="topicTabs"></div>
+      <div class="tabs">
+        <button class="btn active" id="contentTab-lectures" onclick="switchContentTab('lectures')">Lectures</button>
+        <button class="btn" id="contentTab-notes" onclick="switchContentTab('notes')">Notes</button>
+        <button class="btn" id="contentTab-dpp" onclick="switchContentTab('dpp')">DPP</button>
+      </div>
+
+      <div class="list-col" id="topicContentList"></div>
     </div>
   </div>
 
   <script>
-    // Yahan apne batches, chapters aur lectures ke links daalein
-    const batchesData = [
+    // Yahan apne real batches, subjects, topics, lectures, notes, dpp aur stream links dalein
+    const portalBatches = [
       {
-        id: "batch-1",
-        tag: "BANKING & SSC",
-        title: "English & Grammar Foundation",
-        teacher: "Complete Batch",
-        chapters: [
+        id: "b1",
+        tag: "BATCH",
+        title: "Foundation Batch 2026",
+        meta: "Complete Course • Subjects & Practice",
+        subjects: [
           {
-            name: "Basics & Parts of Speech",
-            lectures: [
+            name: "Mathematics",
+            topics: [
               {
-                id: "l-101",
-                title: "Lecture 01 — Noun & Rules",
-                duration: "1h 15m",
-                pdf: "https://example.com/noun-notes.pdf",
-                servers: {
-                  "Server 1": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-                  "Server 2": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
-                }
+                name: "Percentage & Profit Loss",
+                lectures: [
+                  {
+                    title: "Lecture 01 — Percentage Concepts",
+                    info: "Class 1 • Recorded",
+                    streamUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+                  }
+                ],
+                notes: [
+                  { title: "Percentage Class Notes PDF", info: "PDF • Revision", url: "https://example.com/percentage-notes.pdf" }
+                ],
+                dpp: [
+                  { title: "DPP 01 — Percentage Practice Sheet", info: "30 Questions", url: "https://example.com/percentage-dpp.pdf" }
+                ]
               },
               {
-                id: "l-102",
-                title: "Lecture 02 — Pronoun Practice",
-                duration: "58m",
-                pdf: "https://example.com/pronoun-sheet.pdf",
-                servers: {
-                  "Server 1": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-                  "Server 2": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
-                }
+                name: "Algebra & Geometry",
+                lectures: [
+                  {
+                    title: "Lecture 01 — Algebraic Identities",
+                    info: "Class 1 • Recorded",
+                    streamUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+                  }
+                ],
+                notes: [],
+                dpp: []
               }
             ]
           },
           {
-            name: "Tense & Verb",
-            lectures: [
+            name: "General Studies",
+            topics: [
               {
-                id: "l-103",
-                title: "Lecture 03 — Present Tense Concept",
-                duration: "1h 25m",
-                pdf: "",
-                servers: {
-                  "Server 1": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
-                  "Server 2": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4"
-                }
+                name: "Polity & Constitution",
+                lectures: [
+                  {
+                    title: "Lecture 01 — Preamble & Fundamental Rights",
+                    info: "Class 1 • Recorded",
+                    streamUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+                  }
+                ],
+                notes: [],
+                dpp: []
               }
             ]
           }
-        ]
-      },
-      {
-        id: "batch-2",
-        tag: "ALL COMPETITIVE",
-        title: "Quant & Arithmetic Master Batch",
-        teacher: "Maths Special",
-        chapters: [
-          {
-            name: "Percentage & Ratio",
-            lectures: [
-              {
-                id: "l-201",
-                title: "Lecture 01 — Percentage Basic to High",
-                duration: "1h 40m",
-                pdf: "",
-                servers: {
-                  "Server 1": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
-                  "Server 2": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"
-                }
-              }
-            ]
-          }
+        ],
+        live: [
+          { title: "Daily Doubt & Practice Session", info: "Live Schedule", url: "https://t.me/+ci3EnMDrgswxMjc1" }
+        ],
+        tests: [
+          { title: "Weekly Sectional Test 01", info: "Practice Portal", url: "https://pareekshakendra.pareekshakendraankit.workers.dev/" }
+        ],
+        notices: [
+          { title: "New Chapters & Notes Updated Regularly", info: "Portal Notice" }
         ]
       }
     ];
 
-    let completedIds = JSON.parse(localStorage.getItem("nk_completed_lectures") || "[]");
-    let starredIds = JSON.parse(localStorage.getItem("nk_starred_lectures") || "[]");
+    let enrolledIds = JSON.parse(localStorage.getItem("nk_enrolled_batches") || "[]");
+    let onlyEnrolled = false;
+    let currentBatch = null;
+    let currentSubject = null;
+    let currentTopicIndex = 0;
+    let currentContentType = "lectures";
 
-    let activeBatch = null;
-    let activeChapterIndex = 0;
-    let currentPlaylist = [];
-    let currentIndex = -1;
-    let currentLectureObj = null;
-
-    function saveState() {
-      localStorage.setItem("nk_completed_lectures", JSON.stringify(completedIds));
-      localStorage.setItem("nk_starred_lectures", JSON.stringify(starredIds));
+    function updateEnrolledBtn() {
+      document.getElementById("myEnrolledBtn").textContent = `Enrolled (${enrolledIds.length})`;
     }
 
-    function getBatchLectures(batch) {
-      return batch.chapters.flatMap(ch => ch.lectures);
-    }
-
-    function renderBatches() {
-      document.getElementById("insideView").style.display = "none";
-      document.getElementById("batchesView").style.display = "block";
-      const grid = document.getElementById("batchesGrid");
-
-      grid.innerHTML = batchesData.map(batch => {
-        const allLec = getBatchLectures(batch);
-        const doneCount = allLec.filter(l => completedIds.includes(l.id)).length;
-        return `
-          <div class="card">
-            <span class="tag">${batch.tag}</span>
-            <div class="title">${batch.title}</div>
-            <div class="sub">${batch.teacher} • ${batch.chapters.length} Chapters • ${doneCount}/${allLec.length} Completed</div>
-            <button class="btn btn-gold" onclick="openBatch('${batch.id}')">Open Class →</button>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openBatch(batchId) {
-      const batch = batchesData.find(b => b.id === batchId);
-      if (!batch) return;
-      activeBatch = batch;
-      activeChapterIndex = 0;
-
-      document.getElementById("batchesView").style.display = "none";
-      document.getElementById("insideView").style.display = "block";
-      document.getElementById("batchHeading").textContent = batch.title;
-
-      updateBatchProgress();
-      renderChapterTabs();
-      renderLectures(batch.chapters[0]?.lectures || []);
-    }
-
-    function updateBatchProgress() {
-      if (!activeBatch) return;
-      const allLec = getBatchLectures(activeBatch);
-      const doneCount = allLec.filter(l => completedIds.includes(l.id)).length;
-      document.getElementById("batchProgressText").textContent = `${doneCount} of ${allLec.length} lectures completed`;
-    }
-
-    function renderChapterTabs() {
-      const tabs = document.getElementById("chapterTabs");
-      tabs.innerHTML = activeBatch.chapters.map((ch, idx) => `
-        <button class="btn ${idx === activeChapterIndex ? "btn-gold" : ""}" onclick="selectChapter(${idx})">
-          ${ch.name} (${ch.lectures.length})
-        </button>
-      `).join("");
-    }
-
-    function selectChapter(idx) {
-      activeChapterIndex = idx;
-      renderChapterTabs();
-      renderLectures(activeBatch.chapters[idx].lectures);
-    }
-
-    function renderLectures(lectures, listOverride = null) {
-      currentPlaylist = listOverride || lectures;
-      const container = document.getElementById("lectureList");
-
-      if (!currentPlaylist.length) {
-        container.innerHTML = `<div class="lecture-item"><span class="sub">Is section mein koi lecture nahi hai.</span></div>`;
-        return;
-      }
-
-      container.innerHTML = currentPlaylist.map((lec, idx) => {
-        const isDone = completedIds.includes(lec.id);
-        const isStar = starredIds.includes(lec.id);
-        const serverKeys = Object.keys(lec.servers || {});
-
-        return `
-          <div class="lecture-item">
-            <div>
-              <div class="title">${lec.title} ${isDone ? '<span style="color:#86efac; font-size:0.78rem;">(Completed)</span>' : ""}</div>
-              <div class="sub" style="margin-bottom:0;">Duration: ${lec.duration || "Class"}</div>
-            </div>
-            <div class="lecture-actions">
-              ${serverKeys.map((sName, sIdx) => `
-                <button class="btn ${sIdx === 0 ? "btn-gold" : ""}" onclick="playLectureByIndex(${idx}, '${sName}')">
-                  ▶ ${sName}
-                </button>
-              `).join("")}
-              ${lec.pdf ? `<a class="btn" href="${lec.pdf}" target="_blank" rel="noopener noreferrer">📄 PDF</a>` : ""}
-              <button class="btn" onclick="toggleStar('${lec.id}')">${isStar ? "⭐" : "☆"}</button>
-              <button class="btn ${isDone ? "btn-green" : ""}" onclick="toggleComplete('${lec.id}')">${isDone ? "✓ Done" : "Complete"}</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function playLectureByIndex(idx, serverName = "Server 1") {
-      const lec = currentPlaylist[idx];
-      if (!lec) return;
-      currentIndex = idx;
-      currentLectureObj = lec;
-
-      const url = (lec.servers && (lec.servers[serverName] || Object.values(lec.servers)[0])) || "";
-      if (!url) return;
-
-      const video = document.getElementById("videoPlayer");
-      document.getElementById("playerBox").style.display = "block";
-      document.getElementById("nowPlayingTitle").textContent = lec.title;
-      document.getElementById("nowPlayingServer").textContent = `Playing via ${serverName}`;
-
-      video.src = url;
-      video.play().catch(() => {});
-      updateMarkDoneButton();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function setSpeed(rate) {
-      document.getElementById("videoPlayer").playbackRate = rate;
-    }
-
-    function playPrev() {
-      if (currentIndex > 0) {
-        playLectureByIndex(currentIndex - 1);
-      }
-    }
-
-    function playNext() {
-      if (currentIndex < currentPlaylist.length - 1) {
-        playLectureByIndex(currentIndex + 1);
-      }
-    }
-
-    function closePlayer() {
-      const video = document.getElementById("videoPlayer");
-      video.pause();
-      video.removeAttribute("src");
-      video.load();
-      document.getElementById("playerBox").style.display = "none";
-    }
-
-    function toggleComplete(id) {
-      if (completedIds.includes(id)) {
-        completedIds = completedIds.filter(x => x !== id);
+    function toggleEnroll(id) {
+      if (enrolledIds.includes(id)) {
+        enrolledIds = enrolledIds.filter(x => x !== id);
       } else {
-        completedIds.push(id);
+        enrolledIds.push(id);
       }
-      saveState();
-      updateBatchProgress();
-      updateMarkDoneButton();
-      renderLectures(currentPlaylist, currentPlaylist);
-    }
-
-    function toggleCompleteCurrent() {
-      if (currentLectureObj) toggleComplete(currentLectureObj.id);
-    }
-
-    function updateMarkDoneButton() {
-      const btn = document.getElementById("markDoneBtn");
-      if (!currentLectureObj) return;
-      const done = completedIds.includes(currentLectureObj.id);
-      btn.textContent = done ? "✓ Completed" : "✓ Mark Complete";
-    }
-
-    function toggleStar(id) {
-      if (starredIds.includes(id)) {
-        starredIds = starredIds.filter(x => x !== id);
-      } else {
-        starredIds.push(id);
-      }
-      saveState();
-      renderLectures(currentPlaylist, currentPlaylist);
-    }
-
-    function showStarred() {
-      const all = batchesData.flatMap(b => getBatchLectures(b)).filter(l => starredIds.includes(l.id));
-      activeBatch = null;
-      document.getElementById("batchesView").style.display = "none";
-      document.getElementById("insideView").style.display = "block";
-      document.getElementById("batchHeading").textContent = "⭐ Starred Lectures";
-      document.getElementById("batchProgressText").textContent = `${all.length} starred lectures`;
-      document.getElementById("chapterTabs").innerHTML = "";
-      renderLectures(all, all);
-    }
-
-    function backToBatches() {
-      closePlayer();
+      localStorage.setItem("nk_enrolled_batches", JSON.stringify(enrolledIds));
+      updateEnrolledBtn();
       renderBatches();
     }
 
+    function toggleEnrolledFilter() {
+      onlyEnrolled = !onlyEnrolled;
+      document.getElementById("myEnrolledBtn").classList.toggle("active", onlyEnrolled);
+      renderBatches();
+    }
+
+    function renderBatches() {
+      const q = document.getElementById("batchSearch").value.trim().toLowerCase();
+      const grid = document.getElementById("batchesGrid");
+
+      const list = portalBatches.filter(b => {
+        const matchQuery = !q || b.title.toLowerCase().includes(q) || b.meta.toLowerCase().includes(q);
+        const matchEnrolled = !onlyEnrolled || enrolledIds.includes(b.id);
+        return matchQuery && matchEnrolled;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="card"><div class="sub">Koi batch nahi mila.</div></div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(b => {
+        const isEnrolled = enrolledIds.includes(b.id);
+        return `
+          <div class="card">
+            <div>
+              <span class="badge">${b.tag}</span>
+              <div class="title">${b.title}</div>
+              <div class="sub">${b.meta} • ${b.subjects.length} Subjects</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn" onclick="toggleEnroll('${b.id}')">${isEnrolled ? "✓ Enrolled" : "+ Enroll"}</button>
+              <button class="btn btn-gold" onclick="openBatchDetail('${b.id}')">Open Batch →</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openBatchDetail(batchId) {
+      const batch = portalBatches.find(b => b.id === batchId);
+      if (!batch) return;
+      currentBatch = batch;
+
+      document.getElementById("batchesScreen").style.display = "none";
+      document.getElementById("subjectScreen").style.display = "none";
+      document.getElementById("batchDetailScreen").style.display = "block";
+
+      document.getElementById("detailBatchTitle").textContent = batch.title;
+      document.getElementById("detailBatchMeta").textContent = batch.meta;
+      switchBatchTab("subjects");
+    }
+
+    function switchBatchTab(tabName) {
+      ["subjects", "live", "tests", "notices"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("active", t === tabName);
+      });
+
+      const box = document.getElementById("batchTabContent");
+      if (tabName === "subjects") {
+        box.innerHTML = `<div class="grid">` + currentBatch.subjects.map((sub, idx) => `
+          <div class="card">
+            <div>
+              <div class="title">${sub.name}</div>
+              <div class="sub">${sub.topics.length} Topics</div>
+            </div>
+            <button class="btn btn-gold" onclick="openSubject(${idx})">Open Subject →</button>
+          </div>
+        `).join("") + `</div>`;
+        return;
+      }
+
+      const items = currentBatch[tabName] || [];
+      if (!items.length) {
+        box.innerHTML = `<div class="row-card"><span class="sub">Abhi koi item available nahi hai.</span></div>`;
+        return;
+      }
+
+      box.innerHTML = `<div class="list-col">` + items.map(item => `
+        <div class="row-card">
+          <div>
+            <div class="title">${item.title}</div>
+            <div class="sub">${item.info || ""}</div>
+          </div>
+          ${item.url ? `<a class="btn btn-gold" href="${item.url}" target="_blank" rel="noopener noreferrer">Open ↗</a>` : ""}
+        </div>
+      `).join("") + `</div>`;
+    }
+
+    function openSubject(subjectIdx) {
+      currentSubject = currentBatch.subjects[subjectIdx];
+      currentTopicIndex = 0;
+      currentContentType = "lectures";
+
+      document.getElementById("batchDetailScreen").style.display = "none";
+      document.getElementById("subjectScreen").style.display = "block";
+      document.getElementById("subjectTitle").textContent = `${currentBatch.title} — ${currentSubject.name}`;
+      document.getElementById("subjectSub").textContent = `${currentSubject.topics.length} Topics`;
+
+      renderTopicTabs();
+      renderTopicContent();
+    }
+
+    function renderTopicTabs() {
+      const tabs = document.getElementById("topicTabs");
+      tabs.innerHTML = currentSubject.topics.map((tp, idx) => `
+        <button class="btn ${idx === currentTopicIndex ? "active" : ""}" onclick="selectTopic(${idx})">${tp.name}</button>
+      `).join("");
+    }
+
+    function selectTopic(idx) {
+      currentTopicIndex = idx;
+      renderTopicTabs();
+      renderTopicContent();
+    }
+
+    function switchContentTab(type) {
+      currentContentType = type;
+      ["lectures", "notes", "dpp"].forEach(t => {
+        document.getElementById(`contentTab-${t}`).classList.toggle("active", t === type);
+      });
+      renderTopicContent();
+    }
+
+    function renderTopicContent() {
+      const topic = currentSubject.topics[currentTopicIndex];
+      const listBox = document.getElementById("topicContentList");
+      const items = (topic && topic[currentContentType]) || [];
+
+      if (!items.length) {
+        listBox.innerHTML = `<div class="row-card"><span class="sub">Is topic ke ${currentContentType.toUpperCase()} mein abhi koi item nahi hai.</span></div>`;
+        return;
+      }
+
+      if (currentContentType === "lectures") {
+        listBox.innerHTML = items.map((lec, i) => `
+          <div class="row-card">
+            <div>
+              <div class="title">${lec.title}</div>
+              <div class="sub">${lec.info || "Lecture"}</div>
+            </div>
+            <button class="btn btn-gold" onclick="fetchAndPlayStream(${i})">WATCH NOW ▶</button>
+          </div>
+        `).join("");
+      } else {
+        listBox.innerHTML = items.map(doc => `
+          <div class="row-card">
+            <div>
+              <div class="title">${doc.title}</div>
+              <div class="sub">${doc.info || "Resource"}</div>
+            </div>
+            <a class="btn btn-gold" href="${doc.url}" target="_blank" rel="noopener noreferrer">Open ↗</a>
+          </div>
+        `).join("");
+      }
+    }
+
+    function fetchAndPlayStream(lecIndex) {
+      const topic = currentSubject.topics[currentTopicIndex];
+      const lec = topic.lectures[lecIndex];
+      if (!lec || !lec.streamUrl) return;
+
+      const panel = document.getElementById("playerPanel");
+      const video = document.getElementById("streamVideo");
+      const statusEl = document.getElementById("playerStatus");
+      const directEl = document.getElementById("directStreamLink");
+
+      panel.style.display = "block";
+      document.getElementById("playerTitle").textContent = lec.title;
+      statusEl.textContent = "Fetching stream...";
+      directEl.href = lec.streamUrl;
+
+      setTimeout(() => {
+        video.src = lec.streamUrl;
+        video.play().then(() => {
+          statusEl.textContent = "Stream active • Playing";
+        }).catch(() => {
+          statusEl.textContent = "Player ready — click Play or Open Direct Stream if blocked";
+        });
+      }, 250);
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function changeSpeed(rate) {
+      document.getElementById("streamVideo").playbackRate = rate;
+    }
+
+    function closePlayer() {
+      const video = document.getElementById("streamVideo");
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      document.getElementById("playerPanel").style.display = "none";
+    }
+
+    function backToBatchDetail() {
+      document.getElementById("subjectScreen").style.display = "none";
+      document.getElementById("batchDetailScreen").style.display = "block";
+    }
+
+    function goBatches() {
+      closePlayer();
+      document.getElementById("batchDetailScreen").style.display = "none";
+      document.getElementById("subjectScreen").style.display = "none";
+      document.getElementById("batchesScreen").style.display = "block";
+      renderBatches();
+    }
+
+    updateEnrolledBtn();
     renderBatches();
   </script>
 </body>
