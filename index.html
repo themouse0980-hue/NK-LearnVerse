@@ -10,9 +10,11 @@
       --bg-royal: #091b47;
       --bg-royal-mid: #0e2a6e;
       --bg-card: rgba(10, 26, 68, 0.88);
+      --bg-glass: rgba(9, 24, 64, 0.72);
       --gold: #fbbf24;
       --gold-bright: #fde047;
       --gold-dark: #d97706;
+      --emerald: #34d399;
       --text-white: #ffffff;
       --text-soft: #cbd5e1;
       --border-gold: rgba(251, 191, 36, 0.45);
@@ -29,8 +31,8 @@
 
     body {
       background:
-        radial-gradient(circle at 15% 12%, rgba(251, 191, 36, 0.16) 0%, transparent 38%),
-        radial-gradient(circle at 85% 18%, rgba(37, 99, 235, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 12% 10%, rgba(251, 191, 36, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at 88% 16%, rgba(37, 99, 235, 0.3) 0%, transparent 45%),
         linear-gradient(180deg, #050d24 0%, #071538 45%, #030817 100%);
       color: var(--text-white);
       min-height: 100vh;
@@ -39,7 +41,7 @@
       overflow-x: hidden;
     }
 
-    /* Sticky Top Navbar */
+    /* Compact Top Navbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -48,23 +50,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 4%;
-      background: linear-gradient(90deg, rgba(5, 14, 42, 0.94), rgba(11, 30, 82, 0.94));
+      padding: 9px 4%;
+      background: linear-gradient(90deg, rgba(5, 14, 42, 0.95), rgba(11, 30, 82, 0.95));
       border-bottom: 1px solid var(--border-gold);
-      backdrop-filter: blur(12px);
-      flex-wrap: wrap;
+      backdrop-filter: blur(14px);
     }
 
     .brand-box {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .v-crest-badge {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #1d4ed8 0%, #061233 78%);
       border: 2px solid var(--gold);
@@ -77,9 +79,10 @@
 
     .brand-title {
       font-weight: 900;
-      font-size: 1.06rem;
+      font-size: 1rem;
       line-height: 1.1;
       color: #fff;
+      white-space: nowrap;
     }
 
     .brand-title span {
@@ -87,25 +90,32 @@
     }
 
     .brand-sub {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       color: #fde68a;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.25px;
+      white-space: nowrap;
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 1px;
+    }
+
+    .nav-actions::-webkit-scrollbar {
+      display: none;
     }
 
     .nav-btn {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: #e2e8f0;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 10px;
       cursor: pointer;
       transition: 0.2s;
@@ -113,6 +123,8 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .nav-btn:hover,
@@ -122,16 +134,18 @@
       border-color: var(--gold);
     }
 
-    .login-pill {
+    .saved-pill {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
       color: #07112b;
       border: none;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 800;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 10px;
       cursor: pointer;
-      box-shadow: 0 0 12px rgba(251, 191, 36, 0.3);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .container {
@@ -148,11 +162,11 @@
       overflow: hidden;
       border-radius: 22px;
       border: 1.5px solid var(--border-gold);
-      padding: 24px 18px;
-      background: rgba(6, 18, 52, 0.42);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 26px rgba(251, 191, 36, 0.2);
+      padding: 22px 16px;
+      background: rgba(6, 18, 52, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52), 0 0 28px rgba(251, 191, 36, 0.22);
       text-align: center;
     }
 
@@ -163,8 +177,8 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      opacity: 0.52;
-      filter: brightness(1.15) contrast(1.08) saturate(1.22);
+      opacity: 0.5;
+      filter: brightness(1.16) contrast(1.08) saturate(1.24);
       pointer-events: none;
       z-index: 0;
     }
@@ -174,9 +188,9 @@
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(5, 15, 44, 0.34) 0%,
-        rgba(5, 15, 44, 0.52) 55%,
-        rgba(4, 11, 33, 0.66) 100%
+        rgba(5, 15, 44, 0.36) 0%,
+        rgba(5, 15, 44, 0.55) 58%,
+        rgba(4, 11, 33, 0.7) 100%
       );
       pointer-events: none;
       z-index: 1;
@@ -189,14 +203,14 @@
 
     .hero-kicker {
       display: inline-block;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: #fef08a;
-      background: rgba(6, 17, 48, 0.65);
+      background: rgba(6, 17, 48, 0.68);
       border: 1px solid rgba(253, 224, 71, 0.5);
       padding: 3px 12px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       backdrop-filter: blur(6px);
     }
 
@@ -208,12 +222,12 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       line-height: 1.12;
-      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.75));
+      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.78));
     }
 
     .hero-tagline {
       margin-top: 6px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       font-style: italic;
       color: var(--gold-bright);
@@ -221,12 +235,12 @@
     }
 
     .hero-sub-pill {
-      margin: 10px auto 14px;
+      margin: 10px auto 13px;
       display: inline-block;
-      background: rgba(6, 17, 48, 0.62);
+      background: rgba(6, 17, 48, 0.65);
       border: 1px solid rgba(253, 224, 71, 0.45);
       color: #ffffff;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 5px 14px;
       border-radius: 999px;
@@ -236,15 +250,14 @@
     /* Search Box */
     .search-row {
       max-width: 640px;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
       display: flex;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.95);
       padding: 5px 6px 5px 14px;
       border-radius: 14px;
       border: 2px solid var(--gold);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(8px);
     }
 
     .search-row input {
@@ -269,7 +282,38 @@
       white-space: nowrap;
     }
 
-    /* Feature Strip */
+    /* Quick Filter Chips */
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      max-width: 780px;
+      margin: 0 auto 12px;
+    }
+
+    .chip-btn {
+      background: rgba(7, 20, 56, 0.72);
+      border: 1px solid rgba(253, 224, 71, 0.34);
+      color: #f1f5f9;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+      backdrop-filter: blur(6px);
+    }
+
+    .chip-btn:hover,
+    .chip-btn.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #07112b;
+      border-color: var(--gold-bright);
+    }
+
+    /* Perks Strip */
     .perks-strip {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -285,11 +329,11 @@
     }
 
     .perk-item {
-      background: rgba(6, 17, 48, 0.56);
+      background: rgba(6, 17, 48, 0.62);
       border: 1px solid rgba(253, 224, 71, 0.36);
       border-radius: 12px;
       padding: 8px 10px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: #ffffff;
       display: flex;
@@ -299,9 +343,74 @@
       backdrop-filter: blur(8px);
     }
 
-    /* Section Headings */
+    /* Recently Visited Bar */
+    .recent-strip {
+      display: none;
+      margin-top: 14px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-gold);
+      border-radius: 15px;
+      padding: 10px 13px;
+      backdrop-filter: blur(10px);
+    }
+
+    .recent-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .recent-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .recent-clear {
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .recent-items {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .recent-items::-webkit-scrollbar {
+      display: none;
+    }
+
+    .recent-pill {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: 0.2s;
+    }
+
+    .recent-pill:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    /* Sections */
     .section {
-      margin-top: 22px;
+      margin-top: 20px;
     }
 
     .section-header {
@@ -314,7 +423,7 @@
     }
 
     .section-title {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: #fff;
       display: flex;
@@ -323,11 +432,11 @@
     }
 
     .section-link {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--gold-bright);
-      background: rgba(251, 191, 36, 0.1);
-      border: 1px solid rgba(251, 191, 36, 0.3);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.34);
       padding: 4px 11px;
       border-radius: 999px;
       cursor: pointer;
@@ -347,11 +456,13 @@
     }
 
     .cat-tile {
+      position: relative;
+      overflow: hidden;
       border-radius: 16px;
       padding: 15px 14px;
       color: #fff;
       cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
       text-align: left;
@@ -359,31 +470,31 @@
 
     .cat-tile:hover {
       transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.48), 0 0 14px rgba(251, 191, 36, 0.2);
     }
 
-    .cat-math { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
-    .cat-reasoning { background: linear-gradient(135deg, #7e22ce, #581c87); }
+    .cat-math { background: linear-gradient(135deg, #2563eb, #1e3a8a); }
+    .cat-reasoning { background: linear-gradient(135deg, #7e22ce, #4c1d95); }
     .cat-science { background: linear-gradient(135deg, #16a34a, #14532d); }
-    .cat-gs { background: linear-gradient(135deg, #ea580c, #9a3412); }
+    .cat-gs { background: linear-gradient(135deg, #ea580c, #7c2d12); }
     .cat-english { background: linear-gradient(135deg, #db2777, #831843); }
-    .cat-ca { background: linear-gradient(135deg, #0284c7, #1e3a8a); }
+    .cat-ca { background: linear-gradient(135deg, #0284c7, #172554); }
 
     .cat-icon {
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       margin-bottom: 6px;
       display: block;
     }
 
     .cat-name {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       display: block;
     }
 
     .cat-cta {
-      font-size: 0.74rem;
-      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.73rem;
+      color: rgba(255, 255, 255, 0.9);
       margin-top: 3px;
       display: block;
     }
@@ -400,7 +511,7 @@
       padding: 14px;
       color: #fff;
       cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -418,13 +529,13 @@
     .qa-saved { background: linear-gradient(135deg, #6d28d9, #4c1d95); }
 
     .qa-title {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 800;
       display: block;
     }
 
     .qa-sub {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: #e2e8f0;
       display: block;
       margin-top: 2px;
@@ -444,7 +555,7 @@
     }
 
     .platform-card {
-      background: var(--bg-card);
+      background: linear-gradient(160deg, rgba(14, 34, 86, 0.92), rgba(7, 18, 49, 0.94));
       border: 1px solid var(--border-blue);
       border-radius: 16px;
       padding: 13px 12px;
@@ -455,12 +566,13 @@
       flex-direction: column;
       gap: 8px;
       transition: 0.2s;
+      backdrop-filter: blur(8px);
     }
 
     .platform-card:hover {
       border-color: var(--gold);
       transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45), 0 0 14px rgba(251, 191, 36, 0.18);
     }
 
     .platform-top {
@@ -481,6 +593,9 @@
       justify-content: center;
       overflow: hidden;
       padding: 2px;
+      font-weight: 900;
+      font-size: 0.8rem;
+      color: var(--gold-bright);
     }
 
     .platform-logo img {
@@ -490,7 +605,7 @@
     }
 
     .badge-gold {
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 999px;
@@ -498,6 +613,19 @@
       color: var(--gold-bright);
       border: 1px solid rgba(251, 191, 36, 0.45);
       text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-live {
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .platform-name {
@@ -506,7 +634,7 @@
     }
 
     .platform-meta {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--text-soft);
     }
 
@@ -525,8 +653,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
+    }
+
+    .tip-banner {
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px dashed rgba(253, 224, 71, 0.45);
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-size: 0.74rem;
+      color: #fef08a;
+      margin-bottom: 12px;
     }
 
     .back-btn {
@@ -587,10 +725,14 @@
       color: #fff;
       border-radius: 8px;
       padding: 5px 9px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--gold);
     }
 
     .mini-btn.open-btn {
@@ -623,7 +765,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: #fde68a;
     }
@@ -646,7 +788,7 @@
   <header class="topbar">
     <div class="brand-box" onclick="showHome()">
       <div class="v-crest-badge" aria-label="V Crest Logo">
-        <svg width="34" height="34" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg width="32" height="32" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="goldV" x1="15" y1="15" x2="65" y2="70" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#FFF7AD"/>
@@ -672,12 +814,12 @@
       <button class="nav-btn" onclick="openSection('batches')">⊞ Batches</button>
       <button class="nav-btn" onclick="openSection('mocks')">📄 PDFs &amp; Mocks</button>
       <a class="nav-btn" href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener noreferrer">✈️ Telegram</a>
-      <button class="login-pill" onclick="openSection('saved')">⭐ Saved</button>
+      <button class="saved-pill" onclick="openSection('saved')">⭐ Saved</button>
     </div>
   </header>
 
   <main class="container">
-    <!-- Hero Banner with Transparent Photo -->
+    <!-- Transparent Hero Banner -->
     <section class="hero-card" id="heroCard">
       <img src="1000141808_3.png" alt="NK LearnVerse Banner" class="hero-photo-layer" onerror="this.style.display='none'" />
       <div class="hero-glass-overlay"></div>
@@ -689,8 +831,16 @@
         <div class="hero-sub-pill">Your One Stop Destination for Study, Practice &amp; Success</div>
 
         <div class="search-row">
-          <input type="text" id="searchInput" placeholder="Search Batches, Notes, PDF..." oninput="runSearch()" />
+          <input type="text" id="searchInput" placeholder="Search Batches, Notes, PDF, Teacher..." oninput="runSearch()" />
           <button class="search-btn" onclick="runSearch()">Search &gt;</button>
+        </div>
+
+        <div class="filter-chips" id="filterChips">
+          <button class="chip-btn active" onclick="applyChip('all', this)">All</button>
+          <button class="chip-btn" onclick="applyChip('SSC', this)">SSC</button>
+          <button class="chip-btn" onclick="applyChip('Railway', this)">Railway</button>
+          <button class="chip-btn" onclick="applyChip('GK', this)">GS &amp; GK</button>
+          <button class="chip-btn" onclick="applyChip('Mocks', this)">Mocks &amp; Typing</button>
         </div>
 
         <div class="perks-strip">
@@ -702,10 +852,19 @@
       </div>
     </section>
 
-    <!-- Search Results -->
+    <!-- Recently Visited Strip -->
+    <section class="recent-strip" id="recentStrip">
+      <div class="recent-top">
+        <span class="recent-label">🕒 Recently Visited</span>
+        <button class="recent-clear" onclick="clearRecent()">Clear</button>
+      </div>
+      <div class="recent-items" id="recentItems"></div>
+    </section>
+
+    <!-- Search / Filter Results -->
     <section class="search-results-box" id="searchResultsBox">
       <div class="detail-head">
-        <h2 class="section-title" id="searchHeading">Search Results</h2>
+        <h2 class="section-title" id="searchHeading">Results</h2>
         <button class="back-btn" onclick="clearSearchBox()">Clear ✕</button>
       </div>
       <div class="server-list" id="searchResultsList"></div>
@@ -803,16 +962,16 @@
         <div class="platforms-grid">
           <div class="platform-card" onclick="openSection('selectionway')">
             <div class="platform-top">
-              <div class="platform-logo"><img src="selectionway.png" alt="Selection Way" /></div>
+              <div class="platform-logo"><img src="selectionway.png" alt="Selection Way" onerror="this.parentElement.textContent='SW'" /></div>
               <span class="badge-gold">4 Servers</span>
             </div>
             <div class="platform-name">Selection Way</div>
             <div class="platform-meta">SSC • Rani 8 Batch Ready</div>
           </div>
 
-          <a class="platform-card" href="https://studyastra.xyz/rwa" target="_blank" rel="noopener noreferrer">
+          <a class="platform-card" href="https://studyastra.xyz/rwa" target="_blank" rel="noopener noreferrer" onclick="recordRecent('RWA', 'https://studyastra.xyz/rwa')">
             <div class="platform-top">
-              <div class="platform-logo"><img src="rwa.png" alt="RWA" /></div>
+              <div class="platform-logo"><img src="rwa.png" alt="RWA" onerror="this.parentElement.textContent='RWA'" /></div>
               <span class="badge-gold">New</span>
             </div>
             <div class="platform-name">RWA</div>
@@ -821,7 +980,7 @@
 
           <div class="platform-card" onclick="openSection('pw')">
             <div class="platform-top">
-              <div class="platform-logo"><img src="pw.jpg" alt="PW" /></div>
+              <div class="platform-logo"><img src="pw.jpg" alt="PW" onerror="this.parentElement.textContent='PW'" /></div>
               <span class="badge-gold">3 Servers</span>
             </div>
             <div class="platform-name">PW</div>
@@ -830,7 +989,7 @@
 
           <div class="platform-card" onclick="openSection('parmar')">
             <div class="platform-top">
-              <div class="platform-logo"><img src="Parmar.png" alt="Parmar Academy" /></div>
+              <div class="platform-logo"><img src="Parmar.png" alt="Parmar Academy" onerror="this.parentElement.textContent='PA'" /></div>
               <span class="badge-gold">3 Servers</span>
             </div>
             <div class="platform-name">Parmar Academy</div>
@@ -839,7 +998,7 @@
 
           <div class="platform-card" onclick="openSection('vidyagram')">
             <div class="platform-top">
-              <div class="platform-logo"><img src="vidya.png" alt="Vidyagram" /></div>
+              <div class="platform-logo"><img src="vidya.png" alt="Vidyagram" onerror="this.parentElement.textContent='VG'" /></div>
               <span class="badge-gold">Soon</span>
             </div>
             <div class="platform-name">Vidyagram</div>
@@ -848,25 +1007,25 @@
 
           <div class="platform-card" onclick="openSection('nexttoppers')">
             <div class="platform-top">
-              <div class="platform-logo"><img src="topper.png" alt="Next Toppers" /></div>
+              <div class="platform-logo"><img src="topper.png" alt="Next Toppers" onerror="this.parentElement.textContent='NT'" /></div>
               <span class="badge-gold">2 Servers</span>
             </div>
             <div class="platform-name">Next Toppers</div>
             <div class="platform-meta">Backup Ready</div>
           </div>
 
-          <a class="platform-card" href="http://mjstudyhulk.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <a class="platform-card" href="http://mjstudyhulk.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="recordRecent('Mission Jeet', 'http://mjstudyhulk.vercel.app/')">
             <div class="platform-top">
-              <div class="platform-logo"><img src="mission.png" alt="Mission Jeet" /></div>
-              <span class="badge-gold">Live</span>
+              <div class="platform-logo"><img src="mission.png" alt="Mission Jeet" onerror="this.parentElement.textContent='MJ'" /></div>
+              <span class="badge-live">Live</span>
             </div>
             <div class="platform-name">Mission Jeet</div>
             <div class="platform-meta">Open Server</div>
           </a>
 
-          <a class="platform-card" href="https://all.codewithvivek.qzz.io/eduteria" target="_blank" rel="noopener noreferrer">
+          <a class="platform-card" href="https://all.codewithvivek.qzz.io/eduteria" target="_blank" rel="noopener noreferrer" onclick="recordRecent('Edu Teria', 'https://all.codewithvivek.qzz.io/eduteria')">
             <div class="platform-top">
-              <div class="platform-logo"><img src="eduteria.png" alt="Edu Teria" /></div>
+              <div class="platform-logo"><img src="eduteria.png" alt="Edu Teria" onerror="this.parentElement.textContent='ET'" /></div>
               <span class="badge-gold">GK</span>
             </div>
             <div class="platform-name">Edu Teria</div>
@@ -875,7 +1034,7 @@
 
           <div class="platform-card" onclick="openSection('futurekul')">
             <div class="platform-top">
-              <div class="platform-logo"><img src="futurekul.png" alt="Futurekul" /></div>
+              <div class="platform-logo"><img src="futurekul.png" alt="Futurekul" onerror="this.parentElement.textContent='FK'" /></div>
               <span class="badge-gold">2 Servers</span>
             </div>
             <div class="platform-name">Futurekul</div>
@@ -884,7 +1043,7 @@
 
           <div class="platform-card" onclick="openSection('careerwill')">
             <div class="platform-top">
-              <div class="platform-logo"><img src="cw.png" alt="Career Will" /></div>
+              <div class="platform-logo"><img src="cw.png" alt="Career Will" onerror="this.parentElement.textContent='CW'" /></div>
               <span class="badge-gold">3 Servers</span>
             </div>
             <div class="platform-name">Career Will</div>
@@ -899,6 +1058,9 @@
       <div class="detail-head">
         <h2 class="section-title" id="detailTitle">Servers</h2>
         <button class="back-btn" onclick="showHome()">← Back to Home</button>
+      </div>
+      <div class="tip-banner">
+        💡 Tip: Agar koi server slow ya busy dikhe to neeche diya gaya doosra server try karein, ya <strong>Copy</strong> se link share/save karein.
       </div>
       <div class="server-list" id="detailList"></div>
     </section>
@@ -945,9 +1107,9 @@
         { id: "e3", title: "Aman Sir VOD 7.0 — Pronoun", sub: "English • SSC", url: "https://dora-dora-rouge.vercel.app/Selection-Way/Aman-Vod/Pronoun" }
       ],
       selectionway: [
-        { id: "sw2", title: "Selection Way Server 2", sub: "StudyBison Portal", url: "https://sw-studybison.space-z.ai/" },
-        { id: "sw3", title: "Selection Way Server 3", sub: "Vivek Portal", url: "https://sw.codewithvivek.xyz/" },
-        { id: "sw5", title: "Selection Way Server 5", sub: "Cloud Run Portal", url: "https://ais-pre-44p3s4dkjz7od7x7g3qwu6-49225910278.asia-east1.run.app/" },
+        { id: "sw2", title: "Selection Way Server 2", sub: "StudyBison Portal • SSC", url: "https://sw-studybison.space-z.ai/" },
+        { id: "sw3", title: "Selection Way Server 3", sub: "Vivek Portal • SSC", url: "https://sw.codewithvivek.xyz/" },
+        { id: "sw5", title: "Selection Way Server 5", sub: "Cloud Run Portal • SSC", url: "https://ais-pre-44p3s4dkjz7od7x7g3qwu6-49225910278.asia-east1.run.app/" },
         { id: "sw6", title: "Rani 8 Batch", sub: "Selection Way • Batch Server", url: "https://rani8batch.edgeone.dev" }
       ],
       pw: [
@@ -956,9 +1118,9 @@
         { id: "pw3", title: "PW Server 3", sub: "Nexus Learnings", url: "https://nexuslearnings.ai.studio/pw" }
       ],
       parmar: [
-        { id: "p1", title: "Parmar Academy Main", sub: "GS & Toppers Batch", url: "https://parmartoppers.edgeone.dev/" },
+        { id: "p1", title: "Parmar Academy Main", sub: "GS & GK Toppers Batch", url: "https://parmartoppers.edgeone.dev/" },
         { id: "p2", title: "Parmar 5.0 GK", sub: "GK Special • SSC & Railway", url: "https://dora-dora-rouge.vercel.app/Parmar-Academy/Parmar-5.0-GK/" },
-        { id: "p3", title: "Parmar Academy Combo", sub: "Combo Batch", url: "https://parmar-academy-combo.vercel.app/" }
+        { id: "p3", title: "Parmar Academy Combo", sub: "Combo Batch • GS & GK", url: "https://parmar-academy-combo.vercel.app/" }
       ],
       vidyagram: [
         { id: "v1", title: "Vidyagram Server Updating", sub: "Coming Soon • Check Telegram for updates", url: "https://t.me/+ci3EnMDrgswxMjc1" }
@@ -977,7 +1139,7 @@
         { id: "cw3", title: "Career Will Server 3", sub: "StudyMonkeyCW Portal", url: "https://studymonkeycw.netlify.app/" }
       ],
       mocks: [
-        { id: "mk1", title: "SPH Typing Test Portal", sub: "Hindi & English Typing", url: "https://sphtypingtest.pages.dev/" },
+        { id: "mk1", title: "SPH Typing Test Portal", sub: "Hindi & English Typing • Mocks", url: "https://sphtypingtest.pages.dev/" },
         { id: "mk2", title: "All-in-One Educational Portal", sub: "Study Hub & Notes", url: "https://ankitspecial.silentpreparationhub.workers.dev/" },
         { id: "mk3", title: "GK Compilation Practice", sub: "GK Practice Sets", url: "https://lingering-poetry-7369.gkcompilation.workers.dev/" },
         { id: "mk4", title: "Black Book Vocab Practice", sub: "English Vocabulary", url: "https://share.google/w5VyTSVOEn0vwZ1wn" },
@@ -1005,9 +1167,52 @@
     };
 
     let savedIds = JSON.parse(localStorage.getItem("nk_royal_saved") || "[]");
+    let recentItems = JSON.parse(localStorage.getItem("nk_royal_recent") || "[]");
 
     function allServersFlat() {
       return Object.values(serverData).flat();
+    }
+
+    function recordRecent(title, url) {
+      recentItems = [
+        { title, url },
+        ...recentItems.filter(item => item.url !== url)
+      ].slice(0, 6);
+      localStorage.setItem("nk_royal_recent", JSON.stringify(recentItems));
+      renderRecent();
+    }
+
+    function renderRecent() {
+      const strip = document.getElementById("recentStrip");
+      const box = document.getElementById("recentItems");
+      if (!recentItems.length) {
+        strip.style.display = "none";
+        return;
+      }
+      strip.style.display = "block";
+      box.innerHTML = recentItems.map(item =>
+        `<a class="recent-pill" href="${item.url}" target="_blank" rel="noopener noreferrer">↗ ${escapeHtml(item.title)}</a>`
+      ).join("");
+    }
+
+    function clearRecent() {
+      recentItems = [];
+      localStorage.removeItem("nk_royal_recent");
+      renderRecent();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function copyLink(url, btn) {
+      navigator.clipboard?.writeText(url).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "✓ Copied";
+        setTimeout(() => { btn.textContent = old; }, 1200);
+      });
     }
 
     function toggleSave(id) {
@@ -1030,15 +1235,18 @@
       }
       box.innerHTML = items.map(item => {
         const isSaved = savedIds.includes(item.id);
+        const safeTitle = escapeHtml(item.title);
+        const safeSub = escapeHtml(item.sub);
         return `
           <div class="server-item">
             <div>
-              <a class="server-link-title" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.title}</a>
-              <div class="server-sub">${item.sub}</div>
+              <a class="server-link-title" href="${item.url}" target="_blank" rel="noopener noreferrer" onclick="recordRecent('${safeTitle}', '${item.url}')">${safeTitle}</a>
+              <div class="server-sub">${safeSub}</div>
             </div>
             <div class="item-actions">
+              <button class="mini-btn" onclick="copyLink('${item.url}', this)">📋 Copy</button>
               <button class="mini-btn" onclick="toggleSave('${item.id}'); this.textContent = this.textContent === '⭐' ? '☆' : '⭐';">${isSaved ? "⭐" : "☆"}</button>
-              <a class="mini-btn open-btn" href="${item.url}" target="_blank" rel="noopener noreferrer">Open ↗</a>
+              <a class="mini-btn open-btn" href="${item.url}" target="_blank" rel="noopener noreferrer" onclick="recordRecent('${safeTitle}', '${item.url}')">Open ↗</a>
             </div>
           </div>
         `;
@@ -1077,6 +1285,23 @@
       document.getElementById("platformsSection").scrollIntoView({ behavior: "smooth" });
     }
 
+    function applyChip(tag, btn) {
+      document.querySelectorAll("#filterChips .chip-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const box = document.getElementById("searchResultsBox");
+      if (tag === "all") {
+        box.style.display = "none";
+        return;
+      }
+      const q = tag.toLowerCase();
+      const matches = allServersFlat().filter(x =>
+        x.title.toLowerCase().includes(q) || x.sub.toLowerCase().includes(q)
+      );
+      document.getElementById("searchHeading").textContent = `${tag} Results (${matches.length})`;
+      renderItemsList(matches, "searchResultsList");
+      box.style.display = "block";
+    }
+
     function runSearch() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const box = document.getElementById("searchResultsBox");
@@ -1095,7 +1320,12 @@
     function clearSearchBox() {
       document.getElementById("searchInput").value = "";
       document.getElementById("searchResultsBox").style.display = "none";
+      document.querySelectorAll("#filterChips .chip-btn").forEach((b, idx) => {
+        b.classList.toggle("active", idx === 0);
+      });
     }
+
+    renderRecent();
   </script>
 </body>
 </html>
