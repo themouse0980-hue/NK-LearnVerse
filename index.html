@@ -1,139 +1,1432 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071538">
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152f">
 <title>SHARDA VERSE — A Universe of Learning</title>
+
 <style>
-:root{--bg:#050d24;--panel:#0b1d4b;--gold:#fbbf24;--bright:#fde047;--text:#fff;--soft:#cbd5e1}
-*{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI,system-ui,sans-serif;scroll-behavior:smooth}
-body{min-height:100vh;color:var(--text);background:radial-gradient(circle at 12% 8%,#fbbf2422,transparent 36%),radial-gradient(circle at 90% 12%,#2563eb55,transparent 42%),linear-gradient(#050d24,#071538 55%,#030817)}
-button,input{font:inherit;cursor:pointer}.top{position:sticky;top:0;z-index:5;background:#061333f2;border-bottom:1px solid #fbbf2477;backdrop-filter:blur(12px);padding:10px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;cursor:pointer}.seal{width:43px;height:43px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;background:radial-gradient(#1d4ed8,#061233);box-shadow:0 0 16px #fbbf2455}.seal svg{width:30px}.brand b{font-size:1rem}.brand b span{color:var(--bright)}.sub{font-size:.63rem;color:#fde68a}
-nav{display:flex;gap:6px;overflow:auto}.nav,.saved{white-space:nowrap;padding:7px 10px;border-radius:9px;font-size:.75rem;font-weight:800;text-decoration:none}.nav{background:#ffffff12;color:white;border:1px solid #ffffff30}.nav:hover{background:var(--gold);color:#07112b}.saved{background:linear-gradient(120deg,var(--bright),var(--gold));border:0;color:#07112b}
-main{max-width:1120px;width:100%;margin:auto;padding:14px}.hero{position:relative;text-align:center;padding:25px 14px;border:1px solid #fbbf2488;border-radius:22px;background:linear-gradient(135deg,#102b68dd,#040b1ddd);box-shadow:0 15px 35px #0008}.kicker{font-size:.72rem;color:#fef08a;border:1px solid #fde04788;border-radius:30px;padding:4px 13px;display:inline-block}.hero h1{font-size:clamp(2rem,6vw,3.2rem);margin-top:8px;font-weight:950;background:linear-gradient(white,#fde047,#f59e0b);color:transparent;background-clip:text}.tagline{font-weight:850;color:var(--bright);margin:5px}.intro{font-size:.78rem;margin:10px auto 14px;color:#f8fafc}
-.search{display:flex;max-width:640px;margin:0 auto 12px;background:white;border:2px solid var(--gold);border-radius:13px;padding:5px;gap:6px}.search input{flex:1;min-width:0;border:0;outline:0;padding:6px;color:#111}.search button,.join{border:0;border-radius:9px;padding:8px 14px;background:linear-gradient(120deg,var(--bright),var(--gold));color:#07112b;font-weight:900}
-.chips{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:13px}.chip{border:1px solid #fde04766;border-radius:30px;padding:5px 12px;background:#071438;color:white;font-size:.72rem;font-weight:800}.chip.active,.chip:hover{background:var(--gold);color:#07112b}
-.perks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:780px;margin:auto}.perk{background:#061130aa;border:1px solid #fde04766;border-radius:10px;padding:9px;font-size:.74rem;font-weight:800}
-section{margin-top:21px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:11px}.head h2{font-size:1.1rem}.linkbtn,.back,.clear{border:1px solid #fbbf2477;background:#fbbf2418;color:var(--bright);padding:5px 11px;border-radius:20px;font-size:.74rem;font-weight:800}
-.cats,.quick,.platforms{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.cat,.quickcard{border:1px solid #ffffff40;border-radius:15px;padding:14px;color:white;text-align:left;box-shadow:0 7px 18px #0005}.cat{min-height:105px}.cat span{display:block;font-size:1.35rem}.cat b{display:block;margin:4px 0}.cat small,.quickcard small{color:#e2e8f0}.c1{background:linear-gradient(130deg,#2563eb,#1e3a8a)}.c2{background:linear-gradient(130deg,#7e22ce,#4c1d95)}.c3{background:linear-gradient(130deg,#16a34a,#14532d)}.c4{background:linear-gradient(130deg,#ea580c,#7c2d12)}.c5{background:linear-gradient(130deg,#db2777,#831843)}.c6{background:linear-gradient(130deg,#0284c7,#172554)}
-.quickcard{display:flex;justify-content:space-between;align-items:center;gap:8px}.quickcard b{display:block;font-size:.86rem}.q1{background:linear-gradient(130deg,#b91c1c,#7f1d1d)}.q2{background:linear-gradient(130deg,#1d4ed8,#1e3a8a)}.q3{background:linear-gradient(130deg,#15803d,#14532d)}.q4{background:linear-gradient(130deg,#6d28d9,#4c1d95)}
-.platform{background:linear-gradient(150deg,#10265f,#071231);border:1px solid #60a5fa55;border-radius:15px;padding:12px;color:white;text-decoration:none;display:flex;flex-direction:column;gap:7px;cursor:pointer;text-align:left;min-width:0}.platform:hover{border-color:var(--gold);transform:translateY(-2px)}.ptop{display:flex;justify-content:space-between;align-items:center;gap:5px}.logo{width:39px;height:39px;border-radius:9px;background:#061029;border:1px solid #fbbf2466;display:grid;place-items:center;overflow:hidden;color:var(--bright);font-weight:900;font-size:.72rem}.logo img{width:100%;height:100%;object-fit:contain}.tag{font-size:.6rem;color:var(--bright);border:1px solid #fbbf2477;border-radius:20px;padding:3px 7px;font-weight:900}.platform b{font-size:.87rem}.platform small{font-size:.7rem;color:var(--soft)}
-.panel{display:none;background:#0b1a43eF;border:1px solid #fbbf2488;border-radius:16px;padding:13px}.recent{display:none;background:#0b1a43dd;border:1px solid #fbbf2488;border-radius:14px;padding:12px}.recentitems{display:flex;gap:7px;overflow:auto;margin-top:9px}.recentitems a{white-space:nowrap;color:white;text-decoration:none;background:#ffffff15;border:1px solid #ffffff30;border-radius:20px;padding:5px 9px;font-size:.72rem}
-.list{display:flex;flex-direction:column;gap:8px}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#06112eee;border:1px solid #60a5fa44;border-radius:11px;padding:11px}.item a.title{color:white;text-decoration:none;font-weight:800;font-size:.86rem}.item a.title:hover{color:var(--bright)}.item small{display:block;color:var(--soft);margin-top:3px}.actions{display:flex;gap:5px}.mini{padding:6px 9px;border:1px solid #ffffff40;border-radius:8px;background:#ffffff12;color:white;font-size:.72rem;text-decoration:none}.mini.open{background:var(--gold);color:#07112b;border:0;font-weight:900}.empty{padding:12px;color:var(--soft);font-size:.82rem}
-footer{text-align:center;padding:16px;background:#07163d;border-top:1px solid #fbbf2477;margin-top:24px}.trust{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:#fde68a;font-size:.72rem;font-weight:800;margin-bottom:12px}.join{display:inline-block;text-decoration:none;border-radius:30px}
-@media(min-width:640px){.perks{grid-template-columns:repeat(4,1fr)}}@media(min-width:768px){.cats{grid-template-columns:repeat(3,1fr)}.platforms{grid-template-columns:repeat(5,1fr)}}@media(max-width:560px){.top{display:block}.brand{margin-bottom:9px}nav{padding-bottom:2px}.item{align-items:flex-start}.actions{width:100%;justify-content:flex-end}.head h2{font-size:1rem}}
-</style></head><body>
-<header class="top">
- <div class="brand" onclick="home()"><div class="seal"><svg viewBox="0 0 80 80" fill="none"><path d="M40 8C27 20 22 30 22 42c0 13 8 22 18 30 10-8 18-17 18-30C58 30 53 20 40 8Z" stroke="#fde047" stroke-width="3"/><path d="M40 17v44M25 38h30M29 26l11 12 11-12M29 51l11-10 11 10" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="38" r="5" fill="#fbbf24"/></svg></div><div><b><span>SHARDA</span> VERSE</b><div class="sub">ज्ञान की नई दुनिया • A Universe of Learning</div></div></div>
- <nav><button class="nav" onclick="home()">🏠 Home</button><button class="nav" onclick="openSection('batches')">⊞ Batches</button><button class="nav" onclick="openSection('mocks')">📄 PDFs &amp; Mocks</button><a class="nav" href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener">✈️ Telegram</a><button class="saved" onclick="openSection('saved')">⭐ Saved</button></nav>
+:root{
+  --bg:#061329;
+  --panel:#10264b;
+  --gold:#f4c65e;
+  --gold2:#ffe6a0;
+  --text:#f8fafc;
+  --muted:#aebbd0;
+  --line:rgba(244,198,94,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  color:var(--text);
+  font-family:Arial,system-ui,sans-serif;
+  background:
+  radial-gradient(ellipse at 15% 5%,rgba(37,99,235,.22),transparent 35%),
+  radial-gradient(ellipse at 90% 20%,rgba(244,198,94,.10),transparent 30%),
+  linear-gradient(145deg,#040d1d,#081a37 52%,#061329);
+}
+button,input{font:inherit}
+button,a{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+.shell{
+  max-width:1440px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:245px 1fr;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+  height:100vh;
+  position:sticky;
+  top:0;
+  padding:24px 16px;
+  border-right:1px solid var(--line);
+  background:rgba(4,14,31,.88);
+  display:flex;
+  flex-direction:column;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:5px 8px 28px;
+}
+.brand-mark{
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  border-radius:15px;
+  background:linear-gradient(145deg,#173d75,#08172f);
+  border:1px solid var(--gold);
+  font-size:26px;
+  color:var(--gold);
+}
+.brand-name{
+  font-size:17px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.brand-name span{color:var(--gold)}
+.brand-tag{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:4px;
+  letter-spacing:1px;
+}
+.side-label{
+  font-size:10px;
+  color:#8293ad;
+  padding:13px 12px 8px;
+  letter-spacing:1.5px;
+}
+.side-nav{display:grid;gap:7px}
+.side-link{
+  border:1px solid transparent;
+  background:transparent;
+  color:#c7d3e6;
+  padding:12px;
+  border-radius:12px;
+  text-align:left;
+  font-size:13px;
+}
+.side-link:hover,.side-link.active{
+  background:rgba(244,198,94,.12);
+  border-color:var(--line);
+  color:var(--gold2);
+}
+.side-bottom{margin-top:auto}
+.side-note{
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:rgba(244,198,94,.07);
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.6;
+}
+.side-note b{
+  color:var(--gold2);
+  display:block;
+  margin-bottom:5px;
+}
+
+/* MAIN */
+.main{min-width:0;padding:0 30px 28px}
+.topbar{
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  margin-bottom:25px;
+}
+.mobile-brand{display:none;align-items:center;gap:9px}
+.top-actions{display:flex;align-items:center;gap:9px}
+.top-link,.saved-btn{
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.045);
+  color:#dce6f5;
+  padding:10px 13px;
+  border-radius:10px;
+  font-size:12px;
+}
+.saved-btn{
+  background:linear-gradient(135deg,var(--gold2),#d8a33f);
+  color:#17233a;
+  border:0;
+  font-weight:800;
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:27px;
+  padding:clamp(27px,5vw,58px);
+  background:
+  linear-gradient(105deg,rgba(5,17,40,.97),rgba(9,37,77,.86)),
+  radial-gradient(circle at 84% 45%,rgba(244,198,94,.22),transparent 28%);
+  box-shadow:0 18px 50px rgba(0,0,0,.3);
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  width:350px;
+  height:350px;
+  right:-60px;
+  top:-100px;
+  border:1px solid rgba(244,198,94,.2);
+  border-radius:50%;
+  box-shadow:0 0 0 30px rgba(244,198,94,.025),
+             0 0 0 65px rgba(244,198,94,.02);
+}
+.hero-content{max-width:720px;position:relative}
+.hero-pill{
+  display:inline-block;
+  padding:8px 13px;
+  border-radius:30px;
+  border:1px solid rgba(244,198,94,.35);
+  color:var(--gold2);
+  background:rgba(244,198,94,.08);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.hero h1{
+  font-size:clamp(38px,6vw,66px);
+  line-height:1.05;
+  margin:20px 0 13px;
+  font-weight:950;
+}
+.hero h1 span{
+  background:linear-gradient(100deg,#fff5d8,var(--gold),#fff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero-sub{
+  font-size:15px;
+  color:#c4d1e5;
+  line-height:1.8;
+  max-width:570px;
+}
+.hero-sub strong{color:var(--gold2)}
+.hero-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+.primary-btn,.ghost-btn{
+  padding:12px 17px;
+  border-radius:11px;
+  font-size:12px;
+  font-weight:850;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:0;
+}
+.primary-btn{
+  background:linear-gradient(135deg,#ffe9ad,#d8a33f);
+  color:#17243b;
+}
+.ghost-btn{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.16);
+  color:#edf4ff;
+}
+.hero-art{
+  position:absolute;
+  right:7%;
+  bottom:12%;
+  font-size:125px;
+  color:rgba(244,198,94,.35);
+}
+
+/* STATS */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-top:18px;
+}
+.stat{
+  padding:15px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:15px;
+  background:rgba(10,31,63,.68);
+}
+.stat strong{
+  display:block;
+  font-size:20px;
+  color:var(--gold2);
+}
+.stat span{
+  font-size:11px;
+  color:var(--muted);
+}
+
+/* SEARCH */
+.search-panel{
+  margin-top:22px;
+  padding:13px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;
+  background:rgba(8,25,52,.8);
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.search-panel input{
+  flex:1;
+  min-width:0;
+  background:transparent;
+  border:0;
+  outline:0;
+  color:white;
+  font-size:14px;
+}
+.search-panel input::placeholder{color:#8393ad}
+.search-panel button{
+  border:0;
+  border-radius:9px;
+  background:var(--gold);
+  color:#17243b;
+  padding:10px 15px;
+  font-size:12px;
+  font-weight:900;
+}
+.chips{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:13px;
+}
+.chip{
+  border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.035);
+  color:#b9c7dc;
+  border-radius:30px;
+  padding:8px 13px;
+  font-size:11px;
+}
+.chip.active,.chip:hover{
+  background:rgba(244,198,94,.14);
+  border-color:var(--gold);
+  color:var(--gold2);
+}
+
+/* SECTIONS */
+.section{margin-top:35px;scroll-margin-top:20px}
+.section-head{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:16px;
+}
+.section-kicker{
+  font-size:10px;
+  letter-spacing:1.7px;
+  color:var(--gold);
+  font-weight:850;
+  margin-bottom:6px;
+}
+.section-title{
+  font-size:21px;
+  font-weight:900;
+}
+.section-desc{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
+}
+.text-btn{
+  border:0;
+  background:transparent;
+  color:var(--gold2);
+  font-size:11px;
+  font-weight:850;
+  padding:7px;
+}
+
+/* CATEGORIES */
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.category{
+  text-align:left;
+  padding:18px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.12);
+  color:white;
+  min-height:115px;
+  transition:.2s;
+}
+.category:hover{
+  transform:translateY(-3px);
+  border-color:var(--gold);
+}
+.category .cat-icon{
+  font-size:23px;
+  display:block;
+  margin-bottom:12px;
+}
+.category b{font-size:14px;display:block}
+.category small{
+  font-size:10px;
+  color:rgba(255,255,255,.75);
+  display:block;
+  margin-top:5px;
+}
+.c1{background:linear-gradient(130deg,#174d91,#102a5d)}
+.c2{background:linear-gradient(130deg,#62328c,#321d62)}
+.c3{background:linear-gradient(130deg,#16765f,#124536)}
+.c4{background:linear-gradient(130deg,#a95722,#653015)}
+.c5{background:linear-gradient(130deg,#a52c65,#5e1d4b)}
+.c6{background:linear-gradient(130deg,#176e91,#153d69)}
+
+/* QUICK ACCESS */
+.quick-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:11px;
+}
+.quick{
+  border:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(145deg,#11315b,#081932);
+  padding:15px;
+  border-radius:14px;
+  text-align:left;
+  color:white;
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+.quick:hover{border-color:var(--gold)}
+.quick-icon{
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:rgba(244,198,94,.13);
+  font-size:17px;
+}
+.quick b{font-size:12px;display:block}
+.quick small{
+  font-size:10px;
+  color:var(--muted);
+  display:block;
+  margin-top:4px;
+}
+
+/* PLATFORMS */
+.platform-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+}
+.platform-card{
+  min-width:0;
+  border:1px solid rgba(255,255,255,.105);
+  border-radius:16px;
+  padding:15px;
+  background:linear-gradient(150deg,#112d55,#07162e);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  transition:.2s;
+}
+.platform-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--gold);
+}
+.platform-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.logo{
+  width:43px;
+  height:43px;
+  border-radius:11px;
+  background:#06152d;
+  border:1px solid rgba(244,198,94,.27);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  color:var(--gold2);
+  font-size:12px;
+  font-weight:900;
+}
+.logo img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:3px;
+}
+.tag{
+  font-size:9px;
+  padding:5px 8px;
+  border-radius:20px;
+  background:rgba(244,198,94,.11);
+  border:1px solid rgba(244,198,94,.28);
+  color:var(--gold2);
+}
+.tag.live{color:#6de0b0}
+.platform-card b{font-size:13px}
+.platform-card small{
+  font-size:10px;
+  color:var(--muted);
+  line-height:1.5;
+}
+.platform-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:auto;
+  padding-top:5px;
+  color:var(--gold2);
+  font-size:10px;
+  font-weight:800;
+}
+
+/* RESULTS */
+.results,.detail{
+  display:none;
+  margin-top:22px;
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:rgba(8,26,54,.92);
+}
+.result-list{display:grid;gap:9px;margin-top:13px}
+.item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px;
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(3,15,34,.58);
+  border-radius:12px;
+}
+.item-title{font-size:12px;font-weight:800}
+.item-sub{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:4px;
+}
+.item-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.mini{
+  border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.05);
+  color:#e7edf7;
+  border-radius:8px;
+  padding:7px 9px;
+  font-size:10px;
+  font-weight:800;
+}
+.mini.open{
+  background:var(--gold);
+  color:#17243b;
+  border-color:var(--gold);
+}
+.back{
+  border:1px solid var(--line);
+  background:rgba(244,198,94,.1);
+  color:var(--gold2);
+  border-radius:9px;
+  padding:8px 12px;
+  font-size:11px;
+}
+.tip{
+  font-size:10px;
+  color:var(--gold2);
+  padding:10px;
+  background:rgba(244,198,94,.07);
+  border:1px dashed var(--line);
+  border-radius:10px;
+}
+.empty{
+  padding:20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  border:1px dashed rgba(255,255,255,.15);
+  border-radius:12px;
+}
+.hidden{display:none!important}
+
+/* RECENT */
+.recent{
+  display:none;
+  margin-top:18px;
+  padding:13px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;
+  background:rgba(8,25,52,.75);
+}
+.recent-head{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:9px;
+  font-size:11px;
+  color:var(--gold2);
+}
+.recent-list{display:flex;gap:7px;overflow:auto}
+.recent-pill{
+  white-space:nowrap;
+  padding:7px 10px;
+  border-radius:20px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  font-size:10px;
+}
+
+/* FOOTER */
+.footer{
+  margin-top:42px;
+  border-top:1px solid var(--line);
+  padding:25px 5px 8px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  color:var(--muted);
+  font-size:10px;
+}
+.footer strong{color:var(--gold2);font-size:12px}
+
+@media(max-width:1100px){
+  .platform-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:800px){
+  .shell{display:block}
+  .sidebar{display:none}
+  .main{padding:0 18px 25px}
+  .topbar{height:66px;margin-bottom:18px}
+  .mobile-brand{display:flex}
+  .topbar .top-link{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .quick-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .main{padding:0 13px 20px}
+  .hero{padding:26px 19px}
+  .hero-art{opacity:.22;right:0}
+  .hero h1{font-size:39px}
+  .hero-sub{font-size:13px}
+  .search-panel{padding:9px;gap:7px}
+  .search-panel input{font-size:12px}
+  .search-panel button{padding:9px 11px;font-size:10px}
+  .category-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+  .category{padding:14px;min-height:105px}
+  .platform-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .platform-card{padding:12px;gap:9px}
+  .platform-card b{font-size:12px}
+  .logo{width:38px;height:38px}
+  .section-title{font-size:18px}
+  .section{margin-top:28px}
+  .item{align-items:flex-start;flex-direction:column}
+  .item-actions{width:100%;justify-content:flex-end}
+  .footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+
+<body>
+<div class="shell">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <a class="brand" href="#" onclick="showHome();return false">
+    <div class="brand-mark">ॐ</div>
+    <div>
+      <div class="brand-name">SHARDA <span>VERSE</span></div>
+      <div class="brand-tag">A Universe of Learning</div>
+    </div>
+  </a>
+
+  <div class="side-label">WORKSPACE</div>
+  <nav class="side-nav">
+    <button class="side-link active" onclick="showHome()">⌂ &nbsp; Overview</button>
+    <button class="side-link" onclick="openSection('batches')">▦ &nbsp; All Batches</button>
+    <button class="side-link" onclick="scrollToId('categories')">✿ &nbsp; Categories</button>
+    <button class="side-link" onclick="openSection('mocks')">▤ &nbsp; PDFs & Mocks</button>
+    <button class="side-link" onclick="openSection('saved')">☆ &nbsp; Saved Resources</button>
+  </nav>
+
+  <div class="side-label">COMMUNITY</div>
+  <nav class="side-nav">
+    <a class="side-link" href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank">➤ &nbsp; Telegram Community</a>
+  </nav>
+
+  <div class="side-bottom">
+    <div class="side-note">
+      <b>✦ Learn with purpose</b>
+      Explore study platforms, notes and practice material — all in one place.
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="mobile-brand">
+    <div class="brand-mark">ॐ</div>
+    <div>
+      <div class="brand-name">SHARDA <span>VERSE</span></div>
+      <div class="brand-tag">A Universe of Learning</div>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <a class="top-link" href="#categories">Explore Subjects</a>
+    <a class="top-link" href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank">✈ Telegram</a>
+    <button class="saved-btn" onclick="openSection('saved')">
+      ☆ Saved <span id="savedCount">0</span>
+    </button>
+  </div>
 </header>
-<main>
-<div class="hero"><span class="kicker">WELCOME TO</span><h1>SHARDA VERSE</h1><div class="tagline">ज्ञान की नई दुनिया • A Universe of Learning</div><p class="intro">Your One Stop Destination for Study, Practice &amp; Success</p>
- <div class="search"><input id="search" placeholder="Search batches, notes, PDF, teacher..." oninput="searchItems()"><button onclick="searchItems()">Search ›</button></div>
- <div class="chips" id="chips"><button class="chip active" onclick="chip('all',this)">All</button><button class="chip" onclick="chip('SSC',this)">SSC</button><button class="chip" onclick="chip('Railway',this)">Railway</button><button class="chip" onclick="chip('GK',this)">GS &amp; GK</button><button class="chip" onclick="chip('Mocks',this)">Mocks &amp; Typing</button></div>
- <div class="perks"><div class="perk">⚡ Free Study Material</div><div class="perk">🎓 Expert Classes</div><div class="perk">📄 Latest PDFs</div><div class="perk">🏆 Quiz &amp; Mocks</div></div>
+
+<!-- HERO -->
+<section class="hero" id="homeHero">
+  <div class="hero-content">
+    <div class="hero-pill">✦ WELCOME TO YOUR LEARNING SPACE</div>
+
+    <h1>
+      Learn. Grow.<br>
+      <span>Rise Beyond Limits.</span>
+    </h1>
+
+    <p class="hero-sub">
+      A smarter place for your preparation journey.
+      Explore <strong>batches, notes, practice resources</strong>
+      and learning platforms — beautifully organized in one universe.
+    </p>
+
+    <div class="hero-actions">
+      <button class="primary-btn" onclick="scrollToId('platforms')">
+        Explore Platforms ↗
+      </button>
+      <a class="ghost-btn" href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank">
+        Join Community ↗
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-art">✿</div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><strong>10+</strong><span>Learning Platforms</span></div>
+  <div class="stat"><strong>30+</strong><span>Study Resources</span></div>
+  <div class="stat"><strong>06</strong><span>Subject Categories</span></div>
+  <div class="stat"><strong>24×7</strong><span>Learn at Your Pace</span></div>
 </div>
-<div class="recent" id="recent"><b style="color:#fde047;font-size:.8rem">🕒 Recently Visited</b> <button class="clear" onclick="clearRecent()">Clear</button><div class="recentitems" id="recentitems"></div></div>
-<div class="panel" id="results"><div class="head"><h2 id="resulttitle">Results</h2><button class="back" onclick="clearSearch()">Clear ✕</button></div><div class="list" id="resultlist"></div></div>
-<div id="homecontent">
-<section><div class="head"><h2>📖 Explore Categories</h2><button class="linkbtn" onclick="openSection('batches')">View All →</button></div><div class="cats">
-<button class="cat c1" onclick="openSection('math')"><span>🧮</span><b>Mathematics</b><small>Explore Now ›</small></button><button class="cat c2" onclick="openSection('reasoning')"><span>🧠</span><b>Reasoning</b><small>Explore Now ›</small></button><button class="cat c3" onclick="openSection('science')"><span>🧪</span><b>Science</b><small>Explore Now ›</small></button><button class="cat c4" onclick="openSection('parmar')"><span>🌐</span><b>General Studies</b><small>Explore Now ›</small></button><button class="cat c5" onclick="openSection('english')"><span>📘</span><b>English</b><small>Explore Now ›</small></button><button class="cat c6" onclick="openSection('mocks')"><span>📰</span><b>Current Affairs &amp; Mocks</b><small>Explore Now ›</small></button>
-</div></section>
-<section><div class="head"><h2>🚀 Quick Access</h2><button class="linkbtn" onclick="document.getElementById('platformsection').scrollIntoView({behavior:'smooth'})">More Resources →</button></div><div class="quick">
-<button class="quickcard q1" onclick="openSection('batches')"><span><b>▶ All Batches</b><small>Live + Recorded</small></span>→</button><button class="quickcard q2" onclick="openSection('mocks')"><span><b>📄 PDF Notes &amp; PYQs</b><small>Open Study Hub</small></span>→</button><button class="quickcard q3" onclick="openSection('mocks')"><span><b>✅ Practice Sets</b><small>Test Your Preparation</small></span>→</button><button class="quickcard q4" onclick="openSection('saved')"><span><b>⭐ Saved Items</b><small>Your Pinned Servers</small></span>→</button>
-</div></section>
-<section id="platformsection"><div class="head"><h2>🏫 Platforms &amp; Batches</h2><span class="tag">10 PLATFORMS</span></div><div class="platforms" id="platforms"></div></section>
+
+<!-- SEARCH -->
+<section class="search-panel">
+  <span style="color:var(--gold);font-size:20px">⌕</span>
+  <input id="searchInput" type="search"
+    placeholder="Search batches, teachers, PDFs, subjects..."
+    oninput="runSearch()">
+  <button onclick="runSearch()">Search ↗</button>
+</section>
+
+<div class="chips" id="filterChips">
+  <button class="chip active" onclick="applyChip('all',this)">All Resources</button>
+  <button class="chip" onclick="applyChip('SSC',this)">SSC</button>
+  <button class="chip" onclick="applyChip('Railway',this)">Railway</button>
+  <button class="chip" onclick="applyChip('GK',this)">GS & GK</button>
+  <button class="chip" onclick="applyChip('Mocks',this)">Mocks & Typing</button>
 </div>
-<section class="panel" id="detail"><div class="head"><h2 id="detailtitle">Servers</h2><button class="back" onclick="home()">← Back to Home</button></div><p style="font-size:.75rem;color:#fde68a;margin-bottom:10px">💡 Tip: Agar koi server slow ya busy dikhe, doosra server try karein. Copy se link share/save kar sakte hain.</p><div class="list" id="detailList"></div></section>
+
+<!-- RECENT -->
+<section class="recent" id="recentStrip">
+  <div class="recent-head">
+    <span>◷ Recently Visited</span>
+    <button class="text-btn" onclick="clearRecent()">Clear history</button>
+  </div>
+  <div class="recent-list" id="recentItems"></div>
+</section>
+
+<!-- SEARCH RESULTS -->
+<section class="results" id="searchResultsBox">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">FIND WHAT YOU NEED</div>
+      <h2 class="section-title" id="searchHeading">Search Results</h2>
+    </div>
+    <button class="back" onclick="clearSearchBox()">Clear ✕</button>
+  </div>
+  <div class="result-list" id="searchResultsList"></div>
+</section>
+
+<div id="homeContent">
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">CHOOSE YOUR PATH</div>
+      <h2 class="section-title">Explore Subjects</h2>
+      <p class="section-desc">Jump directly into the topic you want to study.</p>
+    </div>
+  </div>
+
+  <div class="category-grid">
+    <button class="category c1" onclick="openSection('math')">
+      <span class="cat-icon">∑</span>
+      <b>Mathematics</b>
+      <small>Concepts, calculation & practice ↗</small>
+    </button>
+
+    <button class="category c2" onclick="openSection('reasoning')">
+      <span class="cat-icon">◈</span>
+      <b>Reasoning</b>
+      <small>Logic and problem solving ↗</small>
+    </button>
+
+    <button class="category c3" onclick="openSection('science')">
+      <span class="cat-icon">⚗</span>
+      <b>Science</b>
+      <small>Physics, Chemistry & Biology ↗</small>
+    </button>
+
+    <button class="category c4" onclick="openSection('parmar')">
+      <span class="cat-icon">◎</span>
+      <b>General Studies</b>
+      <small>GS and GK preparation ↗</small>
+    </button>
+
+    <button class="category c5" onclick="openSection('english')">
+      <span class="cat-icon">A</span>
+      <b>English</b>
+      <small>Grammar, vocabulary & RC ↗</small>
+    </button>
+
+    <button class="category c6" onclick="openSection('mocks')">
+      <span class="cat-icon">▤</span>
+      <b>Current Affairs & Mocks</b>
+      <small>Practice and test yourself ↗</small>
+    </button>
+  </div>
+</section>
+
+<!-- QUICK ACCESS -->
+<section class="section">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">QUICK NAVIGATION</div>
+      <h2 class="section-title">Quick Access</h2>
+      <p class="section-desc">Your most-used study areas, one tap away.</p>
+    </div>
+  </div>
+
+  <div class="quick-grid">
+    <button class="quick" onclick="openSection('batches')">
+      <span class="quick-icon">▦</span>
+      <span><b>All Batches</b><small>Study resources</small></span>
+    </button>
+
+    <button class="quick" onclick="openSection('mocks')">
+      <span class="quick-icon">▤</span>
+      <span><b>PDF Notes & PYQs</b><small>Study hub and notes</small></span>
+    </button>
+
+    <button class="quick" onclick="openSection('mocks')">
+      <span class="quick-icon">✓</span>
+      <span><b>Practice Sets</b><small>Test your preparation</small></span>
+    </button>
+
+    <button class="quick" onclick="openSection('saved')">
+      <span class="quick-icon">☆</span>
+      <span><b>Saved Items</b><small>Your bookmarks</small></span>
+    </button>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="section" id="platforms">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">YOUR LEARNING NETWORK</div>
+      <h2 class="section-title">Platforms & Batches</h2>
+      <p class="section-desc">Select a platform to explore its available servers.</p>
+    </div>
+    <button class="text-btn" id="platformToggle" onclick="togglePlatforms()">
+      View All Platforms ↓
+    </button>
+  </div>
+
+  <div class="platform-grid" id="platformGrid">
+
+    <button class="platform-card" onclick="openSection('selectionway')">
+      <div class="platform-top">
+        <span class="logo"><img src="selectionway.png" alt="Selection Way" onerror="this.parentElement.textContent='SW'"></span>
+        <span class="tag">4 Servers</span>
+      </div>
+      <b>Selection Way</b>
+      <small>SSC · Rani 8 Batch Ready</small>
+      <span class="platform-footer">Explore servers <span>↗</span></span>
+    </button>
+
+    <a class="platform-card" href="https://studyastra.xyz/rwa" target="_blank" onclick="recordRecent('RWA',this.href)">
+      <div class="platform-top">
+        <span class="logo"><img src="rwa.png" alt="RWA" onerror="this.parentElement.textContent='RWA'"></span>
+        <span class="tag">New</span>
+      </div>
+      <b>RWA</b>
+      <small>SSC · Railway</small>
+      <span class="platform-footer">Open platform <span>↗</span></span>
+    </a>
+
+    <button class="platform-card" onclick="openSection('pw')">
+      <div class="platform-top">
+        <span class="logo"><img src="pw.jpg" alt="PW" onerror="this.parentElement.textContent='PW'"></span>
+        <span class="tag">3 Servers</span>
+      </div>
+      <b>Physics Wallah</b>
+      <small>Study portal · Backup ready</small>
+      <span class="platform-footer">Explore servers <span>↗</span></span>
+    </button>
+
+    <button class="platform-card" onclick="openSection('parmar')">
+      <div class="platform-top">
+        <span class="logo"><img src="Parmar.png" alt="Parmar" onerror="this.parentElement.textContent='PA'"></span>
+        <span class="tag">3 Servers</span>
+      </div>
+      <b>Parmar Academy</b>
+      <small>General Studies · GK</small>
+      <span class="platform-footer">Explore servers <span>↗</span></span>
+    </button>
+
+    <button class="platform-card" onclick="openSection('vidyagram')">
+      <div class="platform-top">
+        <span class="logo"><img src="vidya.png" alt="Vidyagram" onerror="this.parentElement.textContent='VG'"></span>
+        <span class="tag">Updating</span>
+      </div>
+      <b>Vidyagram</b>
+      <small>New resources coming soon</small>
+      <span class="platform-footer">View updates <span>↗</span></span>
+    </button>
+
+    <button class="platform-card" onclick="openSection('nexttoppers')">
+      <div class="platform-top">
+        <span class="logo"><img src="topper.png" alt="Next Toppers" onerror="this.parentElement.textContent='NT'"></span>
+        <span class="tag">2 Servers</span>
+      </div>
+      <b>Next Toppers</b>
+      <small>Backup portal available</small>
+      <span class="platform-footer">Explore servers <span>↗</span></span>
+    </button>
+
+    <a class="platform-card" href="http://mjstudyhulk.vercel.app/" target="_blank" onclick="recordRecent('Mission Jeet',this.href)">
+      <div class="platform-top">
+        <span class="logo"><img src="mission.png" alt="Mission Jeet" onerror="this.parentElement.textContent='MJ'"></span>
+        <span class="tag live">Live</span>
+      </div>
+      <b>Mission Jeet</b>
+      <small>Open study server</small>
+      <span class="platform-footer">Open platform <span>↗</span></span>
+    </a>
+
+    <a class="platform-card" href="https://all.codewithvivek.qzz.io/eduteria" target="_blank" onclick="recordRecent('Edu Teria',this.href)">
+      <div class="platform-top">
+        <span class="logo"><img src="eduteria.png" alt="Edu Teria" onerror="this.parentElement.textContent='ET'"></span>
+        <span class="tag">GK</span>
+      </div>
+      <b>Edu Teria</b>
+      <small>Open study server</small>
+      <span class="platform-footer">Open platform <span>↗</span></span>
+    </a>
+
+    <button class="platform-card" onclick="openSection('futurekul')">
+      <div class="platform-top">
+        <span class="logo"><img src="futurekul.png" alt="Futurekul" onerror="this.parentElement.textContent='FK'"></span>
+        <span class="tag">2 Servers</span>
+      </div>
+      <b>Futurekul</b>
+      <small>Main + backup portal</small>
+      <span class="platform-footer">Explore servers <span>↗</span></span>
+    </button>
+
+    <button class="platform-card" onclick="openSection('careerwill')">
+      <div class="platform-top">
+        <span class="logo"><img src="cw.png" alt="Careerwill" onerror="this.parentElement.textContent='CW'"></span>
+        <span class="tag">3 Servers</span>
+      </div>
+      <b>Careerwill</b>
+      <small>Main + backup portal</small>
+      <span class="platform-footer">Explore servers <span>↗</span></span>
+    </button>
+
+  </div>
+</section>
+</div>
+
+<!-- DETAIL PANEL -->
+<section class="detail" id="detailPanel">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">RESOURCE LIBRARY</div>
+      <h2 class="section-title" id="detailTitle">Servers</h2>
+    </div>
+    <button class="back" onclick="showHome()">← Back Home</button>
+  </div>
+
+  <div class="tip">
+    💡 Tip: Agar koi server slow ya busy ho, to doosra server try karein.
+    Copy button se link share bhi kar sakte hain.
+  </div>
+
+  <div class="result-list" id="detailList"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>
+    <strong>SHARDA VERSE</strong><br>
+    A Universe of Learning
+  </div>
+  <div>Made for curious minds · Learn with consistency ✦</div>
+  <a class="ghost-btn" href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank">
+    Join Telegram ↗
+  </a>
+</footer>
+
 </main>
-<footer><div class="trust"><span>👥 Learning Community</span><span>🎯 Quality Study Resources</span><span>📈 Keep Learning, Keep Growing</span></div><a class="join" href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener">Join SHARDA VERSE Today →</a></footer>
+</div>
+
 <script>
-const data={
+/* ALL YOUR STUDY LINKS */
+
+const serverData = {
+
 math:[
-["m1","Bhuteshwar Sir","Mathematics • SSC","https://shivering-beige-nufdeci7.edgeone.dev/"],
-["m2","Aditya Ranjan Sir","Mathematics • SSC & Railway","https://stiff-turquoise-szlc17jn.edgeone.dev/"],
-["m3","Rakesh Sir","Mathematics • SSC","https://compatible-peach-nxcc4lra.edgeone.dev/"],
-["m4","Abhinay Sir","Mathematics • SSC","https://straight-olive-0gfzpouc.edgeone.dev/"],
-["m5","Maths Mania","Mathematics • SSC & Railway","https://electric-black-ssbibzw7.edgeone.dev/"],
-["m6","Spartan Foundation","Foundation Batch","https://wonderful-gold-9eg5wvn9.edgeone.dev/"],
-["m7","Super 100","Special Batch","https://unchanged-olive-tsad0som.edgeone.dev/"],
-["m8","Ultra Calc","Calculation Batch","https://dora-dora-rouge.vercel.app/Vidyagram/Ultra-Calci-1.1"],
-["m9","Champions 5.0 — Quadratic Equations","Mathematics","https://dora-dora-rouge.vercel.app/Vidyagram/Champions-5.0/Quadratic-Equations/index.html"],
-["m10","Champions 5.0 — Profit And Loss","Mathematics","https://dora-dora-rouge.vercel.app/Vidyagram/Champions-5.0/Proft-And-Loss/index.html"],
-["m11","Station Master DI Aditya Ranjan","DI & Maths • Railway","https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/Maths/"],
-["m12","Abhinay Mains Practice — Algebra","Mains Practice • SSC","https://dora-dora-rouge.vercel.app/Vidyagram/Abhinay-Mains-Practice/Algebra"]],
+{id:"m1",title:"Bhuteshwar Sir",sub:"Mathematics • SSC",url:"https://shivering-beige-nufdeci7.edgeone.dev/"},
+{id:"m2",title:"Aditya Ranjan Sir",sub:"Mathematics • SSC & Railway",url:"https://stiff-turquoise-szlc17jn.edgeone.dev/"},
+{id:"m3",title:"Rakesh Sir",sub:"Mathematics • SSC",url:"https://compatible-peach-nxcc4lra.edgeone.dev/"},
+{id:"m4",title:"Abhinay Sir",sub:"Mathematics • SSC",url:"https://straight-olive-0gfzpouc.edgeone.dev/"},
+{id:"m5",title:"Maths Mania",sub:"Mathematics • SSC & Railway",url:"https://electric-black-ssbibzw7.edgeone.dev/"},
+{id:"m6",title:"Spartan Foundation",sub:"Foundation Batch",url:"https://wonderful-gold-9eg5wvn9.edgeone.dev/"},
+{id:"m7",title:"Super 100",sub:"Special Batch",url:"https://unchanged-olive-tsad0som.edgeone.dev/"},
+{id:"m8",title:"Ultra Calc",sub:"Calculation Batch",url:"https://dora-dora-rouge.vercel.app/Vidyagram/Ultra-Calci-1.1"},
+{id:"m9",title:"Champions 5.0 — Quadratic Equations",sub:"Mathematics",url:"https://dora-dora-rouge.vercel.app/Vidyagram/Champions-5.0/Quadratic-Equations/index.html"},
+{id:"m10",title:"Champions 5.0 — Profit And Loss",sub:"Mathematics",url:"https://dora-dora-rouge.vercel.app/Vidyagram/Champions-5.0/Proft-And-Loss/index.html"},
+{id:"m11",title:"Station Master DI Aditya Ranjan",sub:"DI & Maths • Railway",url:"https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/Maths/"},
+{id:"m12",title:"Abhinay Mains Practice — Algebra",sub:"Mains Practice • SSC",url:"https://dora-dora-rouge.vercel.app/Vidyagram/Abhinay-Mains-Practice/Algebra"}
+],
+
 science:[
-["s1","Science Batch","Physics, Chemistry & Biology","https://troubled-beige-d2ktwr2j.edgeone.dev/"],
-["s2","Station Master Physics","Physics • Railway","https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/Physics/"]],
-reasoning:[["r1","Piyush Sir Reasoning","Reasoning • SSC & Railway","https://reasspl61gg.edgeone.dev/"]],
+{id:"s1",title:"Science Batch",sub:"Physics, Chemistry & Biology",url:"https://troubled-beige-d2ktwr2j.edgeone.dev/"},
+{id:"s2",title:"Station Master Physics",sub:"Physics • Railway",url:"https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/Physics/"}
+],
+
+reasoning:[
+{id:"r1",title:"Piyush Sir Reasoning",sub:"Reasoning • SSC & Railway",url:"https://reasspl61gg.edgeone.dev/"}
+],
+
 english:[
-["e1","Station Master English — RC","English Batch","https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/English/Reading-Comprehension"],
-["e2","Aman Sir VOD 7.0 — Basics Of English","English • SSC","https://dora-dora-rouge.vercel.app/Selection-Way/Aman-Vod/Basics-Of-English"],
-["e3","Aman Sir VOD 7.0 — Pronoun","English • SSC","https://dora-dora-rouge.vercel.app/Selection-Way/Aman-Vod/Pronoun"]],
+{id:"e1",title:"Station Master English — RC",sub:"English Batch",url:"https://dora-dora-rouge.vercel.app/Vidyagram/Station-Master/English/Reading-Comprehension"},
+{id:"e2",title:"Aman Sir VOD 7.0 — Basics Of English",sub:"English • SSC",url:"https://dora-dora-rouge.vercel.app/Selection-Way/Aman-Vod/Basics-Of-English"},
+{id:"e3",title:"Aman Sir VOD 7.0 — Pronoun",sub:"English • SSC",url:"https://dora-dora-rouge.vercel.app/Selection-Way/Aman-Vod/Pronoun"}
+],
+
 selectionway:[
-["sw2","Selection Way Server 2","StudyBison Portal • SSC","https://sw-studybison.space-z.ai/"],
-["sw3","Selection Way Server 3","Vivek Portal • SSC","https://sw.codewithvivek.xyz/"],
-["sw5","Selection Way Server 5","Cloud Run Portal • SSC","https://ais-pre-44p3s4dkjz7od7x7g3qwu6-49225910278.asia-east1.run.app/"],
-["sw6","Rani 8 Batch","Selection Way • Batch Server","https://rani8batch.edgeone.dev"]],
+{id:"sw2",title:"Selection Way Server 2",sub:"StudyBison Portal • SSC",url:"https://sw-studybison.space-z.ai/"},
+{id:"sw3",title:"Selection Way Server 3",sub:"Vivek Portal • SSC",url:"https://sw.codewithvivek.xyz/"},
+{id:"sw5",title:"Selection Way Server 5",sub:"Cloud Run Portal • SSC",url:"https://ais-pre-44p3s4dkjz7od7x7g3qwu6-49225910278.asia-east1.run.app/"},
+{id:"sw6",title:"Rani 8 Batch",sub:"Selection Way • Batch Server",url:"https://rani8batch.edgeone.dev"}
+],
+
 pw:[
-["pw1","PW Server 1","Main Server","http://studyhulkxpw.ai.studio/"],
-["pw2","PW Server 2","Batches Stream","https://stream.aryavidya.cc/#/batches"],
-["pw3","PW Server 3","Nexus Learnings","https://nexuslearnings.ai.studio/pw"]],
+{id:"pw1",title:"PW Server 1",sub:"Main Server",url:"http://studyhulkxpw.ai.studio/"},
+{id:"pw2",title:"PW Server 2",sub:"Batches Stream",url:"https://stream.aryavidya.cc/#/batches"},
+{id:"pw3",title:"PW Server 3",sub:"Nexus Learnings",url:"https://nexuslearnings.ai.studio/pw"}
+],
+
 parmar:[
-["p1","Parmar Academy Main","GS & GK Toppers Batch","https://parmartoppers.edgeone.dev/"],
-["p2","Parmar 5.0 GK","GK Special • SSC & Railway","https://dora-dora-rouge.vercel.app/Parmar-Academy/Parmar-5.0-GK/"],
-["p3","Parmar Academy Combo","Combo Batch • GS & GK","https://parmar-academy-combo.vercel.app/"]],
-vidyagram:[["v1","Vidyagram Server Updating","Coming Soon • Check Telegram for updates","https://t.me/+ci3EnMDrgswxMjc1"]],
+{id:"p1",title:"Parmar Academy Main",sub:"GS & GK Toppers Batch",url:"https://parmartoppers.edgeone.dev/"},
+{id:"p2",title:"Parmar 5.0 GK",sub:"GK Special • SSC & Railway",url:"https://dora-dora-rouge.vercel.app/Parmar-Academy/Parmar-5.0-GK/"},
+{id:"p3",title:"Parmar Academy Combo",sub:"Combo Batch • GS & GK",url:"https://parmar-academy-combo.vercel.app/"}
+],
+
+vidyagram:[
+{id:"v1",title:"Vidyagram Server Updating",sub:"Coming Soon • Check Telegram for updates",url:"https://t.me/+ci3EnMDrgswxMjc1"}
+],
+
 nexttoppers:[
-["nt1","Next Toppers Server 1","Main Server","http://mjstudyhulk.vercel.app"],
-["nt2","Next Toppers Server 2","EduLearnX Backup","https://edulearnx-nxt.edgeone.dev/"]],
+{id:"nt1",title:"Next Toppers Server 1",sub:"Main Server",url:"http://mjstudyhulk.vercel.app"},
+{id:"nt2",title:"Next Toppers Server 2",sub:"EduLearnX Backup",url:"https://edulearnx-nxt.edgeone.dev/"}
+],
+
 futurekul:[
-["fk1","Futurekul Server 1","Main Portal","https://all.codewithvivek.qzz.io/futurekul"],
-["fk2","Futurekul Server 2","Backup Portal","https://studybison-fc.space-z.ai/"]],
+{id:"fk1",title:"Futurekul Server 1",sub:"Main Portal",url:"https://all.codewithvivek.qzz.io/futurekul"},
+{id:"fk2",title:"Futurekul Server 2",sub:"Backup Portal",url:"https://studybison-fc.space-z.ai/"}
+],
+
 careerwill:[
-["cw1","Career Will Server 1","Main Server","https://runtkyp.xo.je/?i=1"],
-["cw2","Career Will Server 2","PWNexus Portal","https://pwnexus.eu.cc/career-will"],
-["cw3","Career Will Server 3","StudyMonkeyCW Portal","https://studymonkeycw.netlify.app/"]],
+{id:"cw1",title:"Career Will Server 1",sub:"Main Server",url:"https://runtkyp.xo.je/?i=1"},
+{id:"cw2",title:"Career Will Server 2",sub:"PWNexus Portal",url:"https://pwnexus.eu.cc/career-will"},
+{id:"cw3",title:"Career Will Server 3",sub:"StudyMonkeyCW Portal",url:"https://studymonkeycw.netlify.app/"}
+],
+
 mocks:[
-["mk1","SPH Typing Test Portal","Hindi & English Typing • Mocks","https://sphtypingtest.pages.dev/"],
-["mk2","All-in-One Educational Portal","Study Hub & Notes","https://ankitspecial.silentpreparationhub.workers.dev/"],
-["mk3","GK Compilation Practice","GK Practice Sets","https://lingering-poetry-7369.gkcompilation.workers.dev/"],
-["mk4","Black Book Vocab Practice","English Vocabulary","https://share.google/w5VyTSVOEn0vwZ1wn"],
-["mk5","Chapter-Wise Mock Test Platform","Chapter-Wise Mocks","https://ankitprep.silentpreparationhub.workers.dev/"],
-["mk6","Pareeksha Kendra Mock Portal","Full & Sectional Mocks","https://pareekshakendra.pareekshakendraankit.workers.dev/"],
-["mk7","SPH SSC & Railway PYQ","Previous Year Questions","https://sph-math.silentpreparationhub.workers.dev/"]]
+{id:"mk1",title:"SPH Typing Test Portal",sub:"Hindi & English Typing • Mocks",url:"https://sphtypingtest.pages.dev/"},
+{id:"mk2",title:"All-in-One Educational Portal",sub:"Study Hub & Notes",url:"https://ankitspecial.silentpreparationhub.workers.dev/"},
+{id:"mk3",title:"GK Compilation Practice",sub:"GK Practice Sets",url:"https://lingering-poetry-7369.gkcompilation.workers.dev/"},
+{id:"mk4",title:"Black Book Vocab Practice",sub:"English Vocabulary",url:"https://share.google/w5VyTSVOEn0vwZ1wn"},
+{id:"mk5",title:"Chapter-Wise Mock Test Platform",sub:"Chapter-Wise Mocks",url:"https://ankitprep.silentpreparationhub.workers.dev/"},
+{id:"mk6",title:"Pareeksha Kendra Mock Portal",sub:"Full & Sectional Mocks",url:"https://pareekshakendra.pareekshakendraankit.workers.dev/"},
+{id:"mk7",title:"SPH SSC & Railway PYQ",sub:"Previous Year Questions",url:"https://sph-math.silentpreparationhub.workers.dev/"}
+]
+
 };
-const titles={batches:"All Batches & Platforms",math:"Mathematics Servers",reasoning:"Reasoning Servers",science:"Science Servers",english:"English Servers",selectionway:"Selection Way Servers",pw:"PW Servers",parmar:"Parmar Academy Servers",vidyagram:"Vidyagram",nexttoppers:"Next Toppers Servers",futurekul:"Futurekul Servers",careerwill:"Career Will Servers",mocks:"Mocks, Typing & PDFs Hub",saved:"Saved / Pinned Items"};
-const platforms=[
-["selectionway","Selection Way","SSC • Rani 8 Batch Ready","selectionway.png","SW","4 Servers"],
-["rwa","RWA","SSC • Railway","rwa.png","RWA","New","https://studyastra.xyz/rwa"],
-["pw","PW","Backup Ready","pw.jpg","PW","3 Servers"],
-["parmar","Parmar Academy","GS • GK","Parmar.png","PA","3 Servers"],
-["vidyagram","Vidyagram","Updating","vidya.png","VG","Soon"],
-["nexttoppers","Next Toppers","Backup Ready","topper.png","NT","2 Servers"],
-["mission","Mission Jeet","Open Server","mission.png","MJ","Live","http://mjstudyhulk.vercel.app/"],
-["eduteria","Edu Teria","Open Server","eduteria.png","ET","GK","https://all.codewithvivek.qzz.io/eduteria"],
-["futurekul","Futurekul","Backup Ready","futurekul.png","FK","2 Servers"],
-["careerwill","Career Will","Backup Ready","cw.png","CW","3 Servers"]];
-const flat=()=>Object.values(data).flat().map(x=>({id:x[0],title:x[1],sub:x[2],url:x[3]}));
-function load(key,old){try{return JSON.parse(localStorage.getItem(key)||"null")||JSON.parse(localStorage.getItem(old)||"[]")}catch(e){return[]}}
-let saved=load("sharda_saved","nk_royal_saved"),recent=load("sharda_recent","nk_royal_recent");
-function persist(){localStorage.setItem("sharda_saved",JSON.stringify(saved));localStorage.setItem("sharda_recent",JSON.stringify(recent))}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function safeURL(s){try{let u=new URL(s);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch(e){return "#"}}
-function visit(title,url){url=safeURL(url);recent=[{title,url},...recent.filter(x=>x.url!==url)].slice(0,6);persist();renderRecent()}
-function renderRecent(){let el=document.getElementById("recent");if(!recent.length){el.style.display="none";return}el.style.display="block";document.getElementById("recentitems").innerHTML=recent.map(x=>`<a href="${safeURL(x.url)}" target="_blank" rel="noopener">↗ ${esc(x.title)}</a>`).join("")}
-function clearRecent(){recent=[];persist();renderRecent()}
-function copy(url,b){let old=b.textContent;let done=()=>{b.textContent="✓ Copied";setTimeout(()=>b.textContent=old,1200)};if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url).then(done).catch(()=>fallback(url,b,old));else fallback(url,b,old)}
-function fallback(url,b,old){let t=document.createElement("textarea");t.value=url;document.body.append(t);t.select();try{document.execCommand("copy");b.textContent="✓ Copied"}catch(e){b.textContent="Copy failed"}t.remove();setTimeout(()=>b.textContent=old,1200)}
-function renderList(items,id){let el=document.getElementById(id);if(!items.length){el.innerHTML='<div class="empty">Koi item nahi mila.</div>';return}el.innerHTML=items.map(x=>`<div class="item"><div><a class="title" href="${safeURL(x.url)}" target="_blank" rel="noopener" data-visit="${esc(x.id)}">${esc(x.title)}</a><small>${esc(x.sub)}</small></div><div class="actions"><button class="mini" data-copy="${esc(x.id)}">📋 Copy</button><button class="mini" data-save="${esc(x.id)}">${saved.includes(x.id)?"⭐":"☆"}</button><a class="mini open" href="${safeURL(x.url)}" target="_blank" rel="noopener" data-visit="${esc(x.id)}">Open ↗</a></div></div>`).join("")}
-function openSection(k){document.getElementById("homecontent").style.display="none";document.getElementById("results").style.display="none";document.getElementById("detail").style.display="block";document.getElementById("detailtitle").textContent=titles[k]||"Servers";let items=k==="batches"?flat():k==="saved"?flat().filter(x=>saved.includes(x.id)):(data[k]||[]).map(x=>({id:x[0],title:x[1],sub:x[2],url:x[3]}));renderList(items,"detailList");window.scrollTo({top:0,behavior:"smooth"})}
-function home(){document.getElementById("homecontent").style.display="block";document.getElementById("detail").style.display="none";document.getElementById("results").style.display="none"}
-function results(label,items){document.getElementById("resulttitle").textContent=label+" ("+items.length+")";renderList(items,"resultlist");document.getElementById("results").style.display="block"}
-function searchItems(){let q=document.getElementById("search").value.trim().toLowerCase();if(!q){document.getElementById("results").style.display="none";return}results("Search Results",flat().filter(x=>(x.title+" "+x.sub).toLowerCase().includes(q)))}
-function chip(tag,b){document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");if(tag==="all"){document.getElementById("results").style.display="none";return}let re=tag==="Mocks"?/mock|typing|pyq|practice|pdf/i:new RegExp(tag,"i");results(tag+" Results",flat().filter(x=>re.test(x.title+" "+x.sub)))}
-function clearSearch(){document.getElementById("search").value="";document.getElementById("results").style.display="none";document.querySelectorAll(".chip").forEach((x,i)=>x.classList.toggle("active",i===0))}
-function renderPlatforms(){document.getElementById("platforms").innerHTML=platforms.map(p=>{let inside=`<div class="ptop"><div class="logo"><img src="${esc(p[3])}" alt="${esc(p[1])}" onerror="this.parentElement.textContent='${esc(p[4])}'"></div><span class="tag">${esc(p[5])}</span></div><b>${esc(p[1])}</b><small>${esc(p[2])}</small>`;return p[6]?`<a class="platform" href="${safeURL(p[6])}" target="_blank" rel="noopener" data-platform="${esc(p[1])}">${inside}</a>`:`<button class="platform" onclick="openSection('${esc(p[0])}')">${inside}</button>`}).join("")}
-document.addEventListener("click",e=>{let v=e.target.closest("[data-visit]");if(v){let x=flat().find(z=>z.id===v.dataset.visit);if(x)visit(x.title,x.url)}let c=e.target.closest("[data-copy]");if(c){let x=flat().find(z=>z.id===c.dataset.copy);if(x)copy(x.url,c)}let s=e.target.closest("[data-save]");if(s){let id=s.dataset.save;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];persist();s.textContent=saved.includes(id)?"⭐":"☆";if(document.getElementById("detailtitle").textContent===titles.saved)openSection("saved")}let p=e.target.closest("[data-platform]");if(p)visit(p.dataset.platform,p.href)});
-renderPlatforms();renderRecent();
-</script></body></html>
+
+/* SECTION TITLES */
+
+const titles={
+batches:"All Batches & Study Resources",
+math:"Mathematics Resources",
+reasoning:"Reasoning Resources",
+science:"Science Resources",
+english:"English Resources",
+selectionway:"Selection Way Servers",
+pw:"Physics Wallah Servers",
+parmar:"Parmar Academy Servers",
+vidyagram:"Vidyagram",
+nexttoppers:"Next Toppers Servers",
+futurekul:"Futurekul Servers",
+careerwill:"Careerwill Servers",
+mocks:"PDFs, Typing & Mock Tests",
+saved:"Your Saved Resources"
+};
+
+/* STORAGE */
+
+function storageGet(key,fallback){
+  try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}
+  catch(e){return fallback}
+}
+
+let savedIds=storageGet("nk_royal_saved",[]);
+let recentItems=storageGet("nk_royal_recent",[]);
+
+function safeStore(key,value){
+  try{localStorage.setItem(key,JSON.stringify(value))}
+  catch(e){}
+}
+
+function allServersFlat(){
+  return Object.values(serverData).flat();
+}
+
+/* RECENT HISTORY */
+
+function recordRecent(title,url){
+  recentItems=[
+    {title,url},
+    ...recentItems.filter(x=>x.url!==url)
+  ].slice(0,7);
+
+  safeStore("nk_royal_recent",recentItems);
+  renderRecent();
+}
+
+function renderRecent(){
+  const strip=document.getElementById("recentStrip");
+  const box=document.getElementById("recentItems");
+
+  if(!recentItems.length){
+    strip.style.display="none";
+    return;
+  }
+
+  strip.style.display="block";
+
+  box.innerHTML=recentItems.map(x=>`
+    <a class="recent-pill"
+       href="${escapeHtml(x.url)}"
+       target="_blank"
+       rel="noopener noreferrer"
+       onclick="recordRecent('${escapeHtml(x.title)}','${escapeHtml(x.url)}')">
+       ↗ ${escapeHtml(x.title)}
+    </a>
+  `).join("");
+}
+
+function clearRecent(){
+  recentItems=[];
+  try{localStorage.removeItem("nk_royal_recent")}catch(e){}
+  renderRecent();
+}
+
+/* SECURITY / HTML TEXT */
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g,m=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[m]));
+}
+
+/* COPY LINK */
+
+function copyLink(url,btn){
+  const old=btn.textContent;
+
+  function done(){
+    btn.textContent="✓ Copied";
+    setTimeout(()=>btn.textContent=old,1300);
+  }
+
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url)
+      .then(done)
+      .catch(()=>fallbackCopy(url,btn,old));
+  }else{
+    fallbackCopy(url,btn,old);
+  }
+}
+
+function fallbackCopy(url,btn,old){
+  const el=document.createElement("textarea");
+  el.value=url;
+  document.body.appendChild(el);
+  el.select();
+
+  try{
+    document.execCommand("copy");
+    btn.textContent="✓ Copied";
+  }catch(e){
+    btn.textContent="Copy failed";
+  }
+
+  el.remove();
+  setTimeout(()=>btn.textContent=old,1300);
+}
+
+/* SAVED RESOURCES */
+
+function toggleSave(id){
+  savedIds=savedIds.includes(id)
+    ?savedIds.filter(x=>x!==id)
+    :[...savedIds,id];
+
+  safeStore("nk_royal_saved",savedIds);
+  updateSavedCount();
+
+  if(document.getElementById("detailTitle").textContent===titles.saved){
+    openSection("saved");
+  }else{
+    const key=Object.keys(titles).find(
+      k=>titles[k]===document.getElementById("detailTitle").textContent
+    );
+
+    if(key)openSection(key);
+  }
+}
+
+function updateSavedCount(){
+  document.getElementById("savedCount").textContent=savedIds.length;
+}
+
+/* RESOURCE LIST */
+
+function renderItemsList(items,containerId){
+  const box=document.getElementById(containerId);
+
+  if(!items.length){
+    box.innerHTML='<div class="empty">No resources found here yet.</div>';
+    return;
+  }
+
+  box.innerHTML=items.map(item=>{
+    const isSaved=savedIds.includes(item.id);
+
+    const title=escapeHtml(item.title);
+    const sub=escapeHtml(item.sub);
+    const url=escapeHtml(item.url);
+    const id=escapeHtml(item.id);
+
+    return `
+      <article class="item">
+        <div>
+          <a class="item-title"
+             href="${url}"
+             target="_blank"
+             rel="noopener noreferrer"
+             onclick="recordRecent('${title}','${url}')">
+             ${title}
+          </a>
+          <div class="item-sub">${sub}</div>
+        </div>
+
+        <div class="item-actions">
+          <button class="mini"
+            onclick="copyLink('${url}',this)">▣ Copy</button>
+
+          <button class="mini"
+            onclick="toggleSave('${id}')">
+            ${isSaved?"★ Saved":"☆ Save"}
+          </button>
+
+          <a class="mini open"
+             href="${url}"
+             target="_blank"
+             rel="noopener noreferrer"
+             onclick="recordRecent('${title}','${url}')">
+             Open ↗
+          </a>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+/* OPEN SECTIONS */
+
+function openSection(key){
+  document.getElementById("homeContent").style.display="none";
+  document.getElementById("searchResultsBox").style.display="none";
+  document.getElementById("detailPanel").style.display="block";
+
+  document.getElementById("detailTitle").textContent=
+    titles[key]||"Resources";
+
+  let items=[];
+
+  if(key==="batches"){
+    items=allServersFlat();
+  }
+  else if(key==="saved"){
+    items=allServersFlat().filter(x=>savedIds.includes(x.id));
+  }
+  else{
+    items=serverData[key]||[];
+  }
+
+  renderItemsList(items,"detailList");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* HOME */
+
+function showHome(){
+  document.getElementById("detailPanel").style.display="none";
+  document.getElementById("searchResultsBox").style.display="none";
+  document.getElementById("homeContent").style.display="block";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function scrollToId(id){
+  document.getElementById(id)?.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+
+/* SEARCH */
+
+function runSearch(){
+  const q=document.getElementById("searchInput").value.trim().toLowerCase();
+  const box=document.getElementById("searchResultsBox");
+
+  if(!q){
+    box.style.display="none";
+    return;
+  }
+
+  const matches=allServersFlat().filter(x=>
+    (x.title+" "+x.sub).toLowerCase().includes(q)
+  );
+
+  document.getElementById("searchHeading").textContent=
+    `Search Results (${matches.length})`;
+
+  renderItemsList(matches,"searchResultsList");
+
+  box.style.display="block";
+  document.getElementById("detailPanel").style.display="none";
+  document.getElementById("homeContent").style.display="block";
+}
+
+function clearSearchBox(){
+  document.getElementById("searchInput").value="";
+  document.getElementById("searchResultsBox").style.display="none";
+
+  document.querySelectorAll("#filterChips .chip")
+    .forEach((x,i)=>x.classList.toggle("active",i===0));
+}
+
+/* FILTER CHIPS */
+
+function applyChip(tag,btn){
+  document.querySelectorAll("#filterChips .chip")
+    .forEach(x=>x.classList.remove("active"));
+
+  btn.classList.add("active");
+
+  const box=document.getElementById("searchResultsBox");
+
+  if(tag==="all"){
+    box.style.display="none";
+    return;
+  }
+
+  const matches=allServersFlat().filter(x=>
+    (x.title+" "+x.sub).toLowerCase().includes(tag.toLowerCase())
+  );
+
+  document.getElementById("searchHeading").textContent=
+    `${tag} Resources (${matches.length})`;
+
+  renderItemsList(matches,"searchResultsList");
+
+  box.style.display="block";
+  document.getElementById("detailPanel").style.display="none";
+  document.getElementById("homeContent").style.display="block";
+}
+
+/* PLATFORM SHOW ALL */
+
+let showAllPlatforms=false;
+
+function togglePlatforms(){
+  showAllPlatforms=!showAllPlatforms;
+
+  document.querySelectorAll("#platformGrid .platform-card")
+    .forEach((card,i)=>{
+      if(i>=4){
+        card.classList.toggle("hidden",!showAllPlatforms);
+      }
+    });
+
+  document.getElementById("platformToggle").textContent=
+    showAllPlatforms
+      ?"Show Featured Platforms ↑"
+      :"View All Platforms ↓";
+}
+
+/* INITIALIZE */
+
+document.querySelectorAll("#platformGrid .platform-card")
+  .forEach((card,i)=>{
+    if(i>=4)card.classList.add("hidden");
+  });
+
+renderRecent();
+updateSavedCount();
+
+</script>
+</body>
+</html>
