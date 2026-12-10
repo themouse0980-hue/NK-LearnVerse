@@ -3,71 +3,274 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d25">
-<meta name="description" content="SHARDA VERSE - UPSC Civil Services, State & Central Government, SSC, Banking, Railway, Defence and study resources in one place.">
+<meta name="theme-color" content="#071229">
+<meta name="description" content="SHARDA VERSE - UPSC Civil Services, State & Central Government, Defence and study resources in one place.">
 <title>SHARDA VERSE | Government Exam Learning Hub</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
-:root{--bg:#080d25;--panel:#111d3d;--panel2:#17294d;--gold:#d9b66d;--gold2:#f8e4ad;--white:#fffaf0;--muted:#aebbd3;--line:rgba(217,182,109,.22);--shadow:0 20px 55px rgba(0,0,0,.25)}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:20px}body{font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 10% 0%,rgba(49,76,143,.23),transparent 36%),radial-gradient(ellipse at 95% 45%,rgba(174,130,57,.09),transparent 32%),linear-gradient(145deg,#070b20,#0b1532 48%,#080d25);color:var(--white);min-height:100vh}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}::selection{background:var(--gold);color:#10172c}
+:root{
+  --bg:#071229;
+  --panel:#0d1e3e;
+  --panel2:#132952;
+  --gold:#dfb96b;
+  --gold2:#fae7b4;
+  --white:#fffaf0;
+  --muted:#b4c3de;
+  --line:rgba(223,185,107,.28);
+  --shadow:0 22px 60px rgba(2,8,24,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(29,78,163,.34),transparent 42%),
+    radial-gradient(ellipse at 92% 25%,rgba(14,116,144,.16),transparent 38%),
+    radial-gradient(ellipse at 70% 85%,rgba(217,182,109,.10),transparent 36%),
+    linear-gradient(150deg,#050d1f 0%,#091836 52%,#061026 100%);
+  color:var(--white);
+  min-height:100vh;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:#0b1329}
+
 .layout{width:min(1500px,100%);margin:auto;min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
-.sidebar{height:100vh;position:sticky;top:0;display:flex;flex-direction:column;padding:22px 16px;background:rgba(6,11,30,.9);border-right:1px solid var(--line);backdrop-filter:blur(20px);z-index:5}
-.brand{display:flex;align-items:center;gap:11px;padding:4px 5px 25px}.brand-logo{width:49px;height:49px;flex-shrink:0;display:grid;place-items:center;border-radius:15px;border:1px solid rgba(248,228,173,.55);background:linear-gradient(145deg,#253969,#10182f);color:var(--gold2);font-size:25px}.brand-name{font-size:15px;font-weight:900;letter-spacing:1px;white-space:nowrap}.brand-name span{color:var(--gold)}.brand-tag{color:var(--muted);font-size:8px;letter-spacing:1px;margin-top:4px}
-.nav-label{font-size:9px;color:#7889a9;letter-spacing:2px;font-weight:800;padding:12px 11px 8px}.nav-list{display:grid;gap:5px}.nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:11px;text-align:left;color:#bdc9dd;background:transparent;border:1px solid transparent;border-radius:11px;font-size:11px}.nav-item:hover,.nav-item.active{color:var(--gold2);border-color:var(--line);background:rgba(217,182,109,.09)}.nav-icon{width:20px;text-align:center;color:var(--gold);font-size:15px}.sidebar-bottom{margin-top:auto}.quote{padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(217,182,109,.07)}.quote p{font-family:'Playfair Display',serif;font-size:13px;line-height:1.6;margin:7px 0;color:#e7d7b1}.quote small{font-size:8px;color:var(--gold);letter-spacing:1px}
-.main{min-width:0;padding:0 30px 28px}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:23px}.mobile-brand{display:none;align-items:center;gap:8px}.top-actions{display:flex;align-items:center;gap:8px}.top-link,.saved-button{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.035);color:#dce5f4;font-size:10px;font-weight:700}.saved-button{color:#18203a;border:0;background:linear-gradient(135deg,#f7e4b2,#c79b4e);font-weight:900}
-.hero{min-height:340px;position:relative;overflow:hidden;border:1px solid rgba(248,228,173,.34);border-radius:24px;background:linear-gradient(100deg,rgba(7,13,35,.98),rgba(13,27,61,.94) 58%,rgba(25,37,69,.82));box-shadow:var(--shadow);display:flex;align-items:center;padding:clamp(24px,5vw,54px)}.hero:after{content:"";position:absolute;width:300px;height:300px;right:7%;top:50%;transform:translateY(-50%);border:1px solid rgba(248,228,173,.18);border-radius:50%;box-shadow:0 0 0 20px rgba(248,228,173,.025),0 0 0 45px rgba(248,228,173,.018)}.hero-content{max-width:690px;position:relative;z-index:1}.eyebrow{color:var(--gold);font-size:9px;font-weight:900;letter-spacing:2px;margin-bottom:7px}.hero-label{display:inline-flex;gap:8px;align-items:center;padding:7px 12px;color:var(--gold2);background:rgba(217,182,109,.09);border:1px solid rgba(217,182,109,.38);border-radius:30px;font-size:9px;letter-spacing:1.4px;font-weight:800}.hero-label i{width:6px;height:6px;border-radius:50%;background:var(--gold)}h1{font-family:'Playfair Display',serif;font-size:clamp(37px,5vw,62px);line-height:1.1;margin:19px 0 12px;letter-spacing:-1px}h1 span{display:block;background:linear-gradient(100deg,#fff6d9,#e5c47d 55%,#fff0c3);color:transparent;background-clip:text;-webkit-background-clip:text}.hero-desc{color:#c3cde0;font-size:12px;line-height:1.9;max-width:560px}.hero-desc strong{color:var(--gold2)}.hero-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:21px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 16px;border-radius:10px;font-size:10px;font-weight:900;border:1px solid transparent}.btn-gold{color:#18213a;background:linear-gradient(120deg,#fff0c7,#d4ad61);border-color:#f4dfad}.btn-outline{color:var(--gold2);border-color:rgba(217,182,109,.4);background:rgba(255,255,255,.035)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}.stat{padding:14px;border-radius:13px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(140deg,rgba(19,37,73,.88),rgba(10,21,46,.9))}.stat strong{display:block;font-family:'Playfair Display',serif;font-size:21px;color:var(--gold2)}.stat span{font-size:9px;color:var(--muted)}
-.search-wrap{margin-top:22px;padding:10px 12px;border:1px solid var(--line);background:rgba(12,25,53,.86);border-radius:14px;display:flex;align-items:center;gap:10px}.search-icon{color:var(--gold);font-size:20px}.search-wrap input{flex:1;min-width:0;background:transparent;outline:none;border:0;color:white;font-size:12px}.search-wrap input::placeholder{color:#8190ac}.search-wrap button{padding:9px 14px;border:0;border-radius:9px;color:#17203a;background:linear-gradient(120deg,#f8e4ad,#d2a95c);font-weight:900;font-size:10px}
-.section{margin-top:34px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:15px}.section-title{font-family:'Playfair Display',serif;font-size:23px}.section-sub{font-size:10px;color:var(--muted);margin-top:5px}.view-link{border:0;background:transparent;color:var(--gold2);font-size:10px;font-weight:800;padding:7px}
-.exam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.exam-card{position:relative;overflow:hidden;min-height:150px;padding:17px;text-align:left;color:white;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:linear-gradient(135deg,#1c3969,#111e42);transition:.2s}.exam-card:hover{transform:translateY(-3px);border-color:var(--gold)}.exam-card:after{content:"";position:absolute;width:105px;height:105px;right:-35px;bottom:-48px;border:1px solid rgba(255,255,255,.15);border-radius:50%;box-shadow:0 0 0 13px rgba(255,255,255,.025)}.exam-card .emoji{font-size:24px;display:block;margin-bottom:10px}.exam-card b{display:block;font-size:13px}.exam-card small{display:block;font-size:9px;color:rgba(255,255,255,.72);margin-top:5px}.exam-card .card-foot{display:block;margin-top:13px;color:var(--gold2);font-size:9px;font-weight:800}.upsc{background:linear-gradient(135deg,#5c452b,#2b2540)}.state-central{background:linear-gradient(135deg,#244d83,#172e4d)}.defence{background:linear-gradient(135deg,#315d42,#1b3c36)}.other{background:linear-gradient(135deg,#4b587d,#263453)}
-.sub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.sub-card{display:flex;align-items:center;gap:10px;padding:13px;text-align:left;color:white;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:linear-gradient(140deg,#17294d,#0d1935)}.sub-card:hover{border-color:var(--gold)}.sub-icon{width:35px;height:35px;flex-shrink:0;display:grid;place-items:center;border-radius:10px;color:var(--gold2);background:rgba(217,182,109,.12);font-size:16px}.sub-card b{display:block;font-size:10px}.sub-card small{display:block;font-size:8px;color:var(--muted);margin-top:3px}
-.platform-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.platform-card{min-width:0;display:flex;flex-direction:column;gap:10px;padding:13px;text-align:left;color:white;border:1px solid rgba(255,255,255,.1);border-radius:15px;background:linear-gradient(145deg,rgba(24,43,79,.94),rgba(10,20,43,.98));transition:.2s}.platform-card:hover{transform:translateY(-3px);border-color:rgba(217,182,109,.65)}.platform-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.platform-logo{width:42px;height:42px;display:grid;place-items:center;overflow:hidden;border-radius:11px;color:var(--gold2);font-size:12px;font-weight:900;border:1px solid rgba(217,182,109,.3);background:linear-gradient(145deg,#263c65,#0c1831)}.platform-logo img{width:100%;height:100%;object-fit:contain;padding:4px}.platform-badge{font-size:8px;color:var(--gold2);background:rgba(217,182,109,.1);border:1px solid rgba(217,182,109,.22);padding:5px 7px;border-radius:20px}.platform-card h3{font-size:12px}.platform-card p{font-size:9px;line-height:1.6;color:var(--muted)}.platform-bottom{display:flex;justify-content:space-between;padding-top:6px;margin-top:auto;color:var(--gold2);font-size:9px;font-weight:800}.hidden{display:none!important}
-.results,.detail-panel{display:none;margin-top:23px;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(12,25,53,.94)}.result-list{display:grid;gap:9px;margin-top:14px}.resource{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid rgba(255,255,255,.085);border-radius:11px;background:rgba(5,14,33,.62)}.resource-left{display:flex;align-items:center;gap:11px;min-width:0}.resource-thumb{width:40px;height:40px;flex-shrink:0;display:grid;place-items:center;overflow:hidden;border-radius:10px;color:var(--gold2);font-size:11px;font-weight:900;border:1px solid rgba(217,182,109,.3);background:linear-gradient(145deg,#263c65,#0c1831)}.resource-thumb img{width:100%;height:100%;object-fit:contain;padding:4px}.resource-title{font-size:11px;font-weight:800;color:#fff4d8}.resource-sub{font-size:9px;color:var(--muted);margin-top:4px}.resource-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.small-btn,.back-btn{padding:8px 10px;color:#dce5f4;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:rgba(255,255,255,.045);font-size:9px;font-weight:800}.small-btn.open{background:linear-gradient(120deg,#f5dfaa,#c99f55);border:0;color:#172039}.back-btn{color:var(--gold2);border-color:var(--line)}.empty,.info-note{padding:20px;text-align:center;border:1px dashed rgba(255,255,255,.15);border-radius:11px;color:var(--muted);font-size:10px;line-height:1.7}.info-note{text-align:left;padding:11px;color:#d9c99f;border-color:var(--line);background:rgba(217,182,109,.05)}
-.recent{display:none;margin-top:17px;padding:13px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(13,26,54,.75)}.recent-head{display:flex;justify-content:space-between;color:var(--gold2);font-size:9px;font-weight:800;margin-bottom:9px}.recent-items{display:flex;gap:7px;overflow:auto}.recent-item{flex-shrink:0;padding:7px 10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);border-radius:30px;font-size:9px;color:#d7dfed}
-.footer{margin-top:40px;padding:22px 5px 7px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--muted);font-size:9px}.footer-brand{color:var(--gold2);font-weight:900;font-size:14px;letter-spacing:1px}.footer-center{text-align:center;line-height:1.8}.footer a{color:var(--gold2)}
-@media(max-width:1100px){.platform-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sidebar{height:100vh;position:sticky;top:0;display:flex;flex-direction:column;padding:22px 16px;background:rgba(5,13,30,.92);border-right:1px solid var(--line);backdrop-filter:blur(20px);z-index:5}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 5px 25px}
+.brand-logo{width:49px;height:49px;flex-shrink:0;display:grid;place-items:center;border-radius:15px;border:1px solid rgba(250,231,180,.62);background:linear-gradient(145deg,#1d3b75,#0b1733);color:var(--gold2);font-size:22px;box-shadow:0 0 18px rgba(223,185,107,.2)}
+.brand-name{font-size:15px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.brand-name span{color:var(--gold)}
+.brand-tag{color:var(--muted);font-size:8px;letter-spacing:1px;margin-top:4px}
+
+.nav-label{font-size:9px;color:#7e93b8;letter-spacing:2px;font-weight:800;padding:12px 11px 8px}
+.nav-list{display:grid;gap:5px}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:11px;text-align:left;color:#c5d2e8;background:transparent;border:1px solid transparent;border-radius:11px;font-size:11px;transition:.2s}
+.nav-item:hover,.nav-item.active{color:var(--gold2);border-color:var(--line);background:rgba(223,185,107,.11)}
+.nav-icon{width:20px;text-align:center;color:var(--gold);font-size:15px}
+.sidebar-bottom{margin-top:auto}
+.quote{padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(223,185,107,.08)}
+.quote p{font-family:'Playfair Display',serif;font-size:13px;line-height:1.6;margin:7px 0;color:#f2e2bc}
+.quote small{font-size:8px;color:var(--gold);letter-spacing:1px}
+
+.main{min-width:0;padding:0 30px 28px}
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:23px}
+.mobile-brand{display:none;align-items:center;gap:8px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.top-link,.saved-button{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(16,36,74,.55);color:#e2ebfa;font-size:10px;font-weight:700}
+.saved-button{color:#111b33;border:0;background:linear-gradient(135deg,#fae7b4,#cfa04e);font-weight:900}
+
+.hero{min-height:340px;position:relative;overflow:hidden;border:1px solid rgba(250,231,180,.36);border-radius:24px;background:linear-gradient(105deg,rgba(6,15,36,.98),rgba(12,31,71,.94) 58%,rgba(22,52,110,.84));box-shadow:var(--shadow);display:flex;align-items:center;padding:clamp(24px,5vw,54px)}
+.hero:after{content:"";position:absolute;width:300px;height:300px;right:7%;top:50%;transform:translateY(-50%);border:1px solid rgba(250,231,180,.2);border-radius:50%;box-shadow:0 0 0 20px rgba(250,231,180,.03),0 0 0 45px rgba(250,231,180,.02)}
+.hero-content{max-width:690px;position:relative;z-index:1}
+.eyebrow{color:var(--gold);font-size:9px;font-weight:900;letter-spacing:2px;margin-bottom:7px}
+.hero-label{display:inline-flex;gap:8px;align-items:center;padding:7px 12px;color:var(--gold2);background:rgba(223,185,107,.12);border:1px solid rgba(223,185,107,.42);border-radius:30px;font-size:9px;letter-spacing:1.4px;font-weight:800}
+.hero-label i{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+h1{font-family:'Playfair Display',serif;font-size:clamp(37px,5vw,62px);line-height:1.1;margin:19px 0 12px;letter-spacing:-1px}
+h1 span{display:block;background:linear-gradient(100deg,#fff7de,#e7c57c 55%,#fff1c7);color:transparent;background-clip:text;-webkit-background-clip:text}
+.hero-desc{color:#c9d5ea;font-size:12px;line-height:1.9;max-width:560px}
+.hero-desc strong{color:var(--gold2)}
+.hero-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:21px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 16px;border-radius:10px;font-size:10px;font-weight:900;border:1px solid transparent}
+.btn-gold{color:#131d36;background:linear-gradient(120deg,#fff1c9,#d7af60);border-color:#f6e2b2}
+.btn-outline{color:var(--gold2);border-color:rgba(223,185,107,.45);background:rgba(12,28,62,.55)}
+
+.search-wrap{margin-top:22px;padding:10px 12px;border:1px solid var(--line);background:rgba(10,24,56,.9);border-radius:14px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 28px rgba(3,10,26,.35)}
+.search-icon{color:var(--gold);font-size:20px}
+.search-wrap input{flex:1;min-width:0;background:transparent;outline:none;border:0;color:white;font-size:12px}
+.search-wrap input::placeholder{color:#889bc0}
+.search-wrap button{padding:9px 14px;border:0;border-radius:9px;color:#121c34;background:linear-gradient(120deg,#fae7b4,#d5ab5b);font-weight:900;font-size:10px}
+
+.section{margin-top:34px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:15px}
+.section-title{font-family:'Playfair Display',serif;font-size:23px}
+.section-sub{font-size:10px;color:var(--muted);margin-top:5px}
+.view-link{border:0;background:transparent;color:var(--gold2);font-size:10px;font-weight:800;padding:7px}
+
+.exam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.exam-card{
+  position:relative;overflow:hidden;min-height:150px;padding:17px;text-align:left;color:white;
+  border:1px solid rgba(250,231,180,.24);border-radius:16px;
+  background:linear-gradient(135deg,#122959,#0b1938);
+  box-shadow:0 12px 30px rgba(3,10,27,.38),0 0 18px rgba(223,185,107,.08);
+  transition:.22s;
+}
+.exam-card:hover{
+  transform:translateY(-3px);
+  border-color:var(--gold2);
+  box-shadow:0 16px 34px rgba(3,10,27,.5),0 0 24px rgba(223,185,107,.24);
+}
+.exam-card:after{content:"";position:absolute;width:105px;height:105px;right:-35px;bottom:-48px;border:1px solid rgba(255,255,255,.15);border-radius:50%;box-shadow:0 0 0 13px rgba(255,255,255,.025)}
+.exam-card .emoji{font-size:24px;display:block;margin-bottom:10px}
+.exam-card b{display:block;font-size:13px}
+.exam-card small{display:block;font-size:9px;color:rgba(255,255,255,.78);margin-top:5px}
+.exam-card .card-foot{display:block;margin-top:13px;color:var(--gold2);font-size:9px;font-weight:800}
+.upsc{background:linear-gradient(135deg,#19356e,#252854)}
+.state-central{background:linear-gradient(135deg,#123975,#0d234a)}
+.defence{background:linear-gradient(135deg,#124359,#0c2438)}
+.other{background:linear-gradient(135deg,#192f63,#101d40)}
+
+.sub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sub-card{
+  display:flex;align-items:center;gap:10px;padding:13px;text-align:left;color:white;
+  border:1px solid rgba(223,185,107,.22);border-radius:13px;
+  background:linear-gradient(140deg,#112652,#0a1733);
+  box-shadow:0 8px 22px rgba(2,9,24,.3),0 0 14px rgba(223,185,107,.07);
+  transition:.2s;
+}
+.sub-card:hover{
+  border-color:var(--gold2);
+  box-shadow:0 12px 26px rgba(2,9,24,.45),0 0 20px rgba(223,185,107,.22);
+}
+.sub-icon{width:35px;height:35px;flex-shrink:0;display:grid;place-items:center;border-radius:10px;color:var(--gold2);background:rgba(223,185,107,.14);font-size:16px}
+.sub-card b{display:block;font-size:10px}
+.sub-card small{display:block;font-size:8px;color:var(--muted);margin-top:3px}
+
+/* Shining Platform / Side-by-Side Grid inside Detail & Search Views */
+.results,.detail-panel{
+  display:none;margin-top:23px;padding:18px;
+  border:1px solid rgba(250,231,180,.32);border-radius:16px;
+  background:rgba(8,20,48,.95);
+  box-shadow:0 18px 45px rgba(2,8,23,.45);
+}
+.result-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:14px}
+.result-list.single-col{grid-template-columns:1fr}
+
+@keyframes platformShine{
+  0%{transform:translateX(-135%) skewX(-18deg)}
+  55%,100%{transform:translateX(240%) skewX(-18deg)}
+}
+
+.resource{
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+  padding:14px;
+  border:1px solid rgba(250,231,180,.34);
+  border-radius:14px;
+  background:linear-gradient(145deg,rgba(22,49,102,.92),rgba(9,21,49,.97));
+  box-shadow:0 10px 26px rgba(2,9,25,.42),0 0 18px rgba(223,185,107,.16);
+  transition:.22s;
+}
+.resource::before{
+  content:"";
+  position:absolute;top:0;left:0;width:45%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(250,231,180,.14),transparent);
+  animation:platformShine 4.5s ease-in-out infinite;
+  pointer-events:none;
+}
+.resource:hover{
+  transform:translateY(-2px);
+  border-color:var(--gold2);
+  box-shadow:0 14px 32px rgba(2,9,25,.55),0 0 26px rgba(250,231,180,.3);
+}
+.resource-left{position:relative;z-index:1;display:flex;align-items:center;gap:11px;min-width:0}
+.resource-thumb{
+  width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;overflow:hidden;
+  border-radius:11px;color:var(--gold2);font-size:11px;font-weight:900;
+  border:1px solid rgba(250,231,180,.45);
+  background:linear-gradient(145deg,#1e4182,#0a1734);
+  box-shadow:0 0 12px rgba(223,185,107,.2);
+}
+.resource-thumb img{width:100%;height:100%;object-fit:contain;padding:4px}
+.resource-title{font-size:11.5px;font-weight:800;color:#fff5dc;display:block}
+.resource-title:hover{color:var(--gold2)}
+.resource-sub{font-size:9px;color:var(--muted);margin-top:4px}
+.resource-actions{position:relative;z-index:1;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.small-btn,.back-btn{padding:8px 10px;color:#e2ebfa;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(13,29,63,.75);font-size:9px;font-weight:800}
+.small-btn:hover{border-color:var(--gold)}
+.small-btn.open{background:linear-gradient(120deg,#fae7b4,#cfa04e);border:0;color:#121c34;box-shadow:0 0 12px rgba(223,185,107,.25)}
+.back-btn{color:var(--gold2);border-color:var(--line)}
+
+.empty,.info-note{grid-column:1/-1;padding:18px;text-align:center;border:1px dashed rgba(255,255,255,.16);border-radius:11px;color:var(--muted);font-size:10px;line-height:1.7}
+.info-note{text-align:left;padding:11px;color:#e6d5ab;border-color:var(--line);background:rgba(223,185,107,.08)}
+
+.recent{display:none;margin-top:17px;padding:13px;border:1px solid rgba(255,255,255,.1);border-radius:13px;background:rgba(11,25,58,.82)}
+.recent-head{display:flex;justify-content:space-between;color:var(--gold2);font-size:9px;font-weight:800;margin-bottom:9px}
+.recent-items{display:flex;gap:7px;overflow:auto}
+.recent-item{flex-shrink:0;padding:7px 10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);border-radius:30px;font-size:9px;color:#dce6f7}
+
+.footer{margin-top:40px;padding:22px 5px 7px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--muted);font-size:9px}
+.footer-brand{color:var(--gold2);font-weight:900;font-size:14px;letter-spacing:1px}
+.footer-center{text-align:center;line-height:1.8}
+.footer a{color:var(--gold2)}
+
+@media(max-width:1100px){.sub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:850px){.layout{display:block}.sidebar{display:none}.main{padding:0 19px 24px}.mobile-brand{display:flex}.topbar{height:65px;margin-bottom:17px}.topbar .top-link{display:none}.hero:after{right:-90px;opacity:.6}}
-@media(max-width:600px){.main{padding:0 12px 18px}.hero{min-height:340px;padding:24px 17px}.hero h1{font-size:38px}.hero-desc{font-size:10px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:11px}.stat strong{font-size:18px}.exam-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.exam-card{min-height:137px;padding:13px}.exam-card b{font-size:11px}.sub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sub-card{padding:10px}.platform-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.platform-card{padding:10px;gap:8px}.platform-card h3{font-size:10px}.platform-card p{font-size:8px}.platform-logo{width:37px;height:37px}.section{margin-top:28px}.section-title{font-size:20px}.search-wrap{gap:7px;padding:8px}.search-wrap input{font-size:10px}.search-wrap button{padding:8px;font-size:9px}.resource{align-items:flex-start;flex-direction:column}.resource-actions{width:100%;justify-content:flex-end}.footer{flex-direction:column;text-align:center}}
+@media(max-width:600px){
+  .main{padding:0 12px 18px}
+  .hero{min-height:340px;padding:24px 17px}
+  .hero h1{font-size:38px}
+  .hero-desc{font-size:10px}
+  .exam-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .exam-card{min-height:137px;padding:13px}
+  .exam-card b{font-size:11px}
+  .sub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .sub-card{padding:10px}
+  .result-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .resource{padding:11px;gap:9px}
+  .resource-left{gap:8px}
+  .resource-thumb{width:34px;height:34px;font-size:10px}
+  .resource-title{font-size:10px}
+  .resource-sub{font-size:8px}
+  .small-btn{padding:6px 8px;font-size:8px}
+  .section{margin-top:28px}
+  .section-title{font-size:20px}
+  .search-wrap{gap:7px;padding:8px}
+  .search-wrap input{font-size:10px}
+  .search-wrap button{padding:8px;font-size:9px}
+  .footer{flex-direction:column;text-align:center}
+}
 @media(max-width:360px){.hero h1{font-size:33px}.brand-name{font-size:12px}.saved-button{padding:8px}}
 </style>
 </head>
 <body>
 <div class="layout">
 <aside class="sidebar">
-  <a class="brand" href="#" onclick="showHome();return false"><div class="brand-logo">श्री</div><div><div class="brand-name">SHARDA <span>VERSE</span></div><div class="brand-tag">GOVERNMENT EXAM HUB</div></div></a>
+  <a class="brand" href="#" onclick="showHome();return false">
+    <div class="brand-logo" title="माँ सरस्वती प्रतीक">🪷</div>
+    <div><div class="brand-name">SHARDA <span>VERSE</span></div><div class="brand-tag">GOVERNMENT EXAM HUB</div></div>
+  </a>
   <div class="nav-label">EXAM CATEGORIES</div>
   <nav class="nav-list">
     <button class="nav-item active" data-nav="home" onclick="showHome()"><span class="nav-icon">⌂</span> Dashboard</button>
     <button class="nav-item" data-nav="upsc" onclick="openSection('upsc')"><span class="nav-icon">🏛</span> UPSC Civil Services</button>
-    <button class="nav-item" data-nav="state_central" onclick="openSection('state_central')"><span class="nav-icon">🇮🇳</span> State & Central Govt</button>
-    <button class="nav-item" data-nav="ssc" onclick="openSection('ssc')"><span class="nav-icon">▦</span> SSC</button>
-    <button class="nav-item" data-nav="bank" onclick="openSection('bank')"><span class="nav-icon">₹</span> Banking</button>
-    <button class="nav-item" data-nav="railway" onclick="openSection('railway')"><span class="nav-icon">🚆</span> Railway</button>
-    <button class="nav-item" data-nav="all_states" onclick="openSection('all_states')"><span class="nav-icon">🗺</span> All States Exams</button>
-    <button class="nav-item" data-nav="defence" onclick="openSection('defence')"><span class="nav-icon">★</span> Defence & Uniformed</button>
-    <button class="nav-item" data-nav="mocks" onclick="openSection('mocks')"><span class="nav-icon">▤</span> Practice & Test Zone</button>
+    <button class="nav-item" data-nav="state_central" onclick="openSection('state_central')"><span class="nav-icon">🇮🇳</span> State &amp; Central Govt</button>
+    <button class="nav-item" data-nav="defence" onclick="openSection('defence')"><span class="nav-icon">★</span> Defence &amp; Uniformed</button>
+    <button class="nav-item" data-nav="mocks" onclick="openSection('mocks')"><span class="nav-icon">▤</span> Practice &amp; Test Zone</button>
     <button class="nav-item" data-nav="saved" onclick="openSection('saved')"><span class="nav-icon">☆</span> Saved Resources</button>
+  </nav>
+  <div class="nav-label">SUBJECT LIBRARY</div>
+  <nav class="nav-list">
+    <button class="nav-item" data-nav="math" onclick="openSection('math')"><span class="nav-icon">∑</span> Mathematics</button>
+    <button class="nav-item" data-nav="reasoning" onclick="openSection('reasoning')"><span class="nav-icon">◈</span> Reasoning</button>
+    <button class="nav-item" data-nav="parmar" onclick="openSection('parmar')"><span class="nav-icon">◎</span> General Studies</button>
+    <button class="nav-item" data-nav="science" onclick="openSection('science')"><span class="nav-icon">⚗</span> General Science</button>
+    <button class="nav-item" data-nav="english" onclick="openSection('english')"><span class="nav-icon">A</span> English</button>
   </nav>
   <div class="nav-label">COMMUNITY</div>
   <nav class="nav-list"><a class="nav-item" href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener"><span class="nav-icon">➤</span> Telegram Community</a></nav>
-  <div class="sidebar-bottom"><div class="quote"><div style="color:var(--gold);font-size:20px">❝</div><p>सा विद्या या विमुक्तये</p><small>WISDOM IS THE PATH TO FREEDOM</small></div></div>
+  <div class="sidebar-bottom"><div class="quote"><div style="color:var(--gold);font-size:20px">🪷</div><p>सा विद्या या विमुक्तये</p><small>WISDOM IS THE PATH TO FREEDOM</small></div></div>
 </aside>
 <main class="main">
 <header class="topbar">
-  <div class="mobile-brand"><div class="brand-logo" style="width:39px;height:39px">श्री</div><div><div class="brand-name">SHARDA <span>VERSE</span></div><div class="brand-tag">GOVERNMENT EXAM HUB</div></div></div>
-  <div class="top-actions"><a class="top-link" href="#examCategories">Explore Exams</a><a class="top-link" href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener">✈ Telegram</a><button class="saved-button" onclick="openSection('saved')">☆ Saved <span id="savedCount">0</span></button></div>
+  <div class="mobile-brand">
+    <div class="brand-logo" style="width:39px;height:39px;font-size:18px" title="माँ सरस्वती प्रतीक">🪷</div>
+    <div><div class="brand-name">SHARDA <span>VERSE</span></div><div class="brand-tag">GOVERNMENT EXAM HUB</div></div>
+  </div>
+  <div class="top-actions">
+    <a class="top-link" href="#examCategories">Explore Exams</a>
+    <a class="top-link" href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener">✈ Telegram</a>
+    <button class="saved-button" onclick="openSection('saved')">☆ Saved <span id="savedCount">0</span></button>
+  </div>
 </header>
 
 <section class="hero" id="homeHero"><div class="hero-content">
   <div class="hero-label"><i></i> YOUR COMPLETE GOVERNMENT EXAM HUB</div>
   <h1>Prepare for Your <span>Dream Career</span></h1>
-  <p class="hero-desc">UPSC Civil Services से लेकर <strong>State & Central Government (SSC, Banking, Railway, All States)</strong> और <strong>Defence</strong> तक — अपनी परीक्षा चुनें और उससे जुड़े batches, notes, practice और mock tests एक ही जगह पाएँ।</p>
+  <p class="hero-desc">UPSC Civil Services से लेकर <strong>State &amp; Central Government</strong> और <strong>Defence</strong> तक — अपनी परीक्षा चुनें और उससे जुड़े batches, notes, practice और mock tests एक ही जगह पाएँ।</p>
   <div class="hero-buttons"><button class="btn btn-gold" onclick="scrollToId('examCategories')">Explore Exam Categories ↗</button><a class="btn btn-outline" href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener">Join Community ↗</a></div>
 </div></section>
-
-<div class="stats">
-  <div class="stat"><strong>04</strong><span>Main Exam Hubs</span></div><div class="stat"><strong>30+</strong><span>Study Resources</span></div><div class="stat"><strong>05</strong><span>Core Subjects</span></div><div class="stat"><strong>24×7</strong><span>Learning Access</span></div>
-</div>
 
 <div class="search-wrap"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search exam, subject, teacher, batch or PDF..." oninput="runSearch()"><button onclick="runSearch()">SEARCH ↗</button></div>
 <section class="recent" id="recentBox"><div class="recent-head"><span>◷ RECENTLY VISITED</span><button class="view-link" onclick="clearRecent()">Clear History</button></div><div class="recent-items" id="recentItems"></div></section>
@@ -76,18 +279,10 @@
 <div id="homeContent">
 <section class="section" id="examCategories"><div class="section-head"><div><div class="eyebrow">CHOOSE YOUR EXAM</div><h2 class="section-title">Government Exam Categories</h2><p class="section-sub">अपनी तैयारी के लक्ष्य के अनुसार category चुनें।</p></div></div>
 <div class="exam-grid">
-<button class="exam-card upsc" onclick="openSection('upsc')"><span class="emoji">🏛️</span><b>UPSC Civil Services</b><small>IAS · IPS · IFS · Study IQ & Sarrthi IAS</small><span class="card-foot">Explore UPSC Resources ↗</span></button>
-<button class="exam-card state-central" onclick="openSection('state_central')"><span class="emoji">🇮🇳</span><b>State & Central Government</b><small>SSC · Banking · Railway · All States Exams</small><span class="card-foot">Explore State & Central ↗</span></button>
-<button class="exam-card defence" onclick="openSection('defence')"><span class="emoji">🛡️</span><b>Defence & Uniformed</b><small>NDA · CDS Journey · CAPF · Police</small><span class="card-foot">Explore Defence Resources ↗</span></button>
-<button class="exam-card other" onclick="openSection('mocks')"><span class="emoji">📚</span><b>Practice & Test Zone</b><small>PYQ · Mock Tests · Typing · PDFs</small><span class="card-foot">Open Practice Test Zone ↗</span></button>
-</div></section>
-
-<section class="section"><div class="section-head"><div><div class="eyebrow">STATE & CENTRAL HUB</div><h2 class="section-title">State & Central Government Exams</h2><p class="section-sub">SSC, Banking, Railway और All States Exams के resources यहाँ देखें।</p></div><button class="view-link" onclick="openSection('state_central')">VIEW ALL ↗</button></div>
-<div class="sub-grid">
-<button class="sub-card" onclick="openSection('ssc')"><span class="sub-icon">📋</span><span><b>SSC</b><small>CGL · CHSL · MTS · GD · CPO</small></span></button>
-<button class="sub-card" onclick="openSection('bank')"><span class="sub-icon">🏦</span><span><b>Banking</b><small>IBPS · SBI · RBI · RRB</small></span></button>
-<button class="sub-card" onclick="openSection('railway')"><span class="sub-icon">🚆</span><span><b>Railway</b><small>NTPC · Group D · ALP · Tech</small></span></button>
-<button class="sub-card" onclick="openSection('all_states')"><span class="sub-icon">🗺</span><span><b>All States Exams</b><small>UP · Bihar · MP · RJ · HR & More</small></span></button>
+<button class="exam-card upsc" onclick="openSection('upsc')"><span class="emoji">🏛️</span><b>UPSC Civil Services</b><small>Study IQ · Sarrthi IAS · IAS &amp; IPS</small><span class="card-foot">Explore UPSC Resources ↗</span></button>
+<button class="exam-card state-central" onclick="openSection('state_central')"><span class="emoji">🇮🇳</span><b>State &amp; Central Government</b><small>Selection Way · PW · Parmar · Futurekul · Edu Teria · Mission Jeet · Next Toppers &amp; More</small><span class="card-foot">Explore State &amp; Central ↗</span></button>
+<button class="exam-card defence" onclick="openSection('defence')"><span class="emoji">🛡️</span><b>Defence &amp; Uniformed</b><small>CDS Journey · NDA · CAPF · Police</small><span class="card-foot">Explore Defence Resources ↗</span></button>
+<button class="exam-card other" onclick="openSection('mocks')"><span class="emoji">📚</span><b>Practice &amp; Test Zone</b><small>PYQ · Mock Tests · Typing · PDFs</small><span class="card-foot">Open Practice Test Zone ↗</span></button>
 </div></section>
 
 <section class="section"><div class="section-head"><div><div class="eyebrow">COMMON STUDY MATERIAL</div><h2 class="section-title">Subject Library</h2><p class="section-sub">कई competitive exams के लिए common subjects।</p></div><button class="view-link" onclick="openSection('subjects')">VIEW ALL ↗</button></div>
@@ -97,12 +292,12 @@
 <button class="sub-card" onclick="openSection('parmar')"><span class="sub-icon">◎</span><span><b>General Studies</b><small>Static GK · GS</small></span></button>
 <button class="sub-card" onclick="openSection('science')"><span class="sub-icon">⚗</span><span><b>General Science</b><small>Physics · Chemistry · Biology</small></span></button>
 <button class="sub-card" onclick="openSection('english')"><span class="sub-icon">A</span><span><b>English</b><small>Grammar · Vocabulary</small></span></button>
-<button class="sub-card" onclick="openSection('mocks')"><span class="sub-icon">✓</span><span><b>PYQ & Mock Tests</b><small>Practice & Test Zone</small></span></button>
+<button class="sub-card" onclick="openSection('mocks')"><span class="sub-icon">✓</span><span><b>PYQ &amp; Mock Tests</b><small>Practice &amp; Test Zone</small></span></button>
 </div></section>
 </div>
 
 <section class="detail-panel" id="detailPanel"><div class="section-head"><div><div class="eyebrow">SHARDA VERSE LIBRARY</div><h2 class="section-title" id="detailTitle">Study Resources</h2></div><button class="back-btn" onclick="showHome()">← Back Home</button></div><div class="info-note" id="detailNote">✦ अपनी जरूरत का resource चुनें।</div><div class="result-list" id="detailList"></div></section>
-<footer class="footer"><div><div class="footer-brand">SHARDA VERSE</div><div>Government Exam Learning Hub</div></div><div class="footer-center">ज्ञान की नई दुनिया ✦<br>Learn with dedication. Grow with wisdom.</div><a href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener">Telegram Community ↗</a></footer>
+<footer class="footer"><div><div class="footer-brand">🪷 SHARDA VERSE</div><div>Government Exam Learning Hub</div></div><div class="footer-center">ज्ञान की नई दुनिया ✦<br>Learn with dedication. Grow with wisdom.</div><a href="https://t.me/+ci3EnMDrgswxMjc1" target="_blank" rel="noopener">Telegram Community ↗</a></footer>
 </main></div>
 
 <script>
@@ -115,8 +310,6 @@ defence:[
 {id:"def_cds_1",title:"CDS Journey — Server 1",sub:"Defence & CDS • Stream Portal",logo:"cds.png",fallback:"CDS",url:"http://cds.streamfiles.eu.org/"},
 {id:"def_cds_2",title:"CDS Journey — Server 2",sub:"Defence & CDS • Study Portal",logo:"cds.png",fallback:"CDS",url:"http://spidyuniversecds.vercel.app/"}
 ],
-all_states:[],
-bank:[],
 math:[
 {id:"m1",title:"Bhuteshwar Sir",sub:"Mathematics • SSC",url:"https://shivering-beige-nufdeci7.edgeone.dev/"},
 {id:"m2",title:"Aditya Ranjan Sir",sub:"Mathematics • SSC & Railway",url:"https://stiff-turquoise-szlc17jn.edgeone.dev/"},
@@ -187,39 +380,64 @@ const directStateCentralPlatforms=[
 {id:"sc_et",title:"Edu Teria",sub:"State & Central • GK Portal",logo:"eduteria.png",fallback:"ET",url:"https://all.codewithvivek.qzz.io/eduteria"}
 ];
 
+/* Paired order as requested:
+   Selection Way | PW
+   Parmar | Vidyagram
+   Futurekul | Edu Teria
+   Mission Jeet | Next Toppers
+   + RWA & Careerwill */
+function getPairedStateCentralItems(){
+  const byId = id => allResources().find(x => x.id === id);
+  const sw = serverData.selectionway || [];
+  const pw = serverData.pw || [];
+  const parmar = serverData.parmar || [];
+  const vidya = serverData.vidyagram || [];
+  const fk = serverData.futurekul || [];
+  const nt = serverData.nexttoppers || [];
+  const cw = serverData.careerwill || [];
+
+  const paired = [
+    sw[0], pw[0],
+    parmar[0], vidya[0],
+    fk[0], byId("sc_et"),
+    byId("sc_mj"), nt[0],
+    sw[1], pw[1],
+    parmar[1], fk[1],
+    byId("sc_rwa"), nt[1],
+    sw[2], pw[2],
+    parmar[2], cw[0],
+    sw[3], cw[1],
+    cw[2]
+  ].filter(Boolean);
+
+  const seen = new Set(paired.map(x => x.id));
+  const rest = [
+    ...directStateCentralPlatforms,
+    ...sw, ...pw, ...parmar, ...vidya, ...fk, ...nt, ...cw
+  ].filter(x => !seen.has(x.id));
+
+  return [...paired, ...rest];
+}
+
 const titles={
-upsc:"UPSC Civil Services",
-state_central:"State & Central Government Exams",
-ssc:"SSC Exams",
-bank:"Banking Exams",
-railway:"Railway Exams",
-all_states:"All States Exams",
+upsc:"UPSC Civil Services — Study IQ & Sarrthi IAS",
+state_central:"State & Central Government Platforms",
 defence:"Defence & Uniformed Exams",
 subjects:"Subject Library",
 math:"Mathematics Resources",
 reasoning:"Reasoning Resources",
 science:"General Science Resources",
 english:"English Resources",
-selectionway:"Selection Way Servers",
-pw:"Physics Wallah Servers",
 parmar:"General Studies & GK Resources",
-vidyagram:"Vidyagram Resources",
-nexttoppers:"Next Toppers Servers",
-futurekul:"Futurekul Servers",
-careerwill:"Careerwill Servers",
 mocks:"Practice & Test Zone (PYQ, Mocks, Typing & PDFs)",
 saved:"Your Saved Resources"
 };
 
 const categoryNotes={
-upsc:"UPSC Civil Services के लिए Study IQ और Sarrthi IAS के resources नीचे दिए गए हैं।",
-state_central:"State & Central Government के सभी platforms और SSC, Railway, GK resources यहाँ उपलब्ध हैं।",
-ssc:"SSC की तैयारी के लिए Mathematics, Reasoning, English, GK और mock-test resources नीचे दिए गए हैं।",
-bank:"Banking के dedicated links यहाँ जोड़े जा सकते हैं।",
-railway:"Railway preparation के लिए Maths, Reasoning, Science और practice resources नीचे दिए गए हैं।",
-all_states:"All States Exams (UP, Bihar, MP, Rajasthan, Haryana आदि) के resources यहाँ जोड़े जा सकते हैं।",
+upsc:"UPSC Civil Services के लिए सीधा Study IQ और Sarrthi IAS नीचे दिए गए हैं।",
+state_central:"State & Central Government के सभी platforms — Selection Way, PW, Parmar, Vidyagram, Futurekul, Edu Teria, Mission Jeet, Next Toppers और बाकी servers side-by-side दिए गए हैं।",
 defence:"Defence & Uniformed exams के लिए CDS Journey के servers नीचे दिए गए हैं।",
-mocks:"Practice & Test Zone — PYQ, Mock Tests, Typing और PDFs के सभी links नीचे दिए गए हैं।",
+mocks:"Practice & Test Zone — PYQ, Mock Tests, Typing और PDFs side-by-side दिए गए हैं।",
 subjects:"Common subjects के लिए उपलब्ध study material नीचे दिया गया है।"
 };
 
@@ -240,16 +458,17 @@ function toggleSave(id){savedIds=savedIds.includes(id)?savedIds.filter(x=>x!==id
 function copyLink(url,button){let old=button.textContent;const done=()=>{button.textContent="✓ Copied";setTimeout(()=>button.textContent=old,1300)};if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url).then(done).catch(()=>fallbackCopy(url,button,old));else fallbackCopy(url,button,old)}
 function fallbackCopy(url,button,old){let t=document.createElement("textarea");t.value=url;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy");button.textContent="✓ Copied"}catch(e){button.textContent="Copy failed"}t.remove();setTimeout(()=>button.textContent=old,1300)}
 
-function renderResources(items,target){
+function renderResources(items,target,options={}){
   let box=document.getElementById(target);
+  box.classList.toggle("single-col",Boolean(options.singleCol));
   if(!items.length){
-    box.innerHTML='<div class="empty">इस section में अभी direct links नहीं जोड़े गए हैं। नए links/logos उपलब्ध होने पर यहाँ दिखेंगे।</div>';
+    box.innerHTML='<div class="empty">इस section में अभी direct links नहीं जोड़े गए हैं।</div>';
     return;
   }
   box.innerHTML=items.map(x=>{
     let t=esc(x.title),s=esc(x.sub),u=esc(x.url),id=esc(x.id),saved=savedIds.includes(x.id);
     let fb=esc(x.fallback||x.title.slice(0,2).toUpperCase());
-    let thumb=x.logo?`<div class="resource-thumb"><img src="${esc(x.logo)}" alt="${t}" onerror="this.parentElement.textContent='${fb}'"></div>`:"";
+    let thumb=x.logo?`<div class="resource-thumb"><img src="${esc(x.logo)}" alt="${t}" onerror="this.parentElement.textContent='${fb}'"></div>`:`<div class="resource-thumb">${fb}</div>`;
     return `<article class="resource"><div class="resource-left">${thumb}<div><a class="resource-title" href="${u}" target="_blank" rel="noopener" data-title="${t}" data-url="${u}" onclick="recordRecent(this.dataset.title,this.dataset.url)">${t}</a><div class="resource-sub">${s}</div></div></div><div class="resource-actions"><button class="small-btn" data-url="${u}" onclick="copyLink(this.dataset.url,this)">▣ Copy</button><button class="small-btn" data-id="${id}" onclick="toggleSave(this.dataset.id)">${saved?"★ Saved":"☆ Save"}</button><a class="small-btn open" href="${u}" target="_blank" rel="noopener" data-title="${t}" data-url="${u}" onclick="recordRecent(this.dataset.title,this.dataset.url)">Open ↗</a></div></article>`;
   }).join("");
 }
@@ -263,26 +482,26 @@ function openSection(key){
   document.getElementById("detailTitle").textContent=titles[key]||"Study Resources";
 
   let items=[];
+  let singleCol=false;
   if(key==="state_central"){
-    items=[
-      ...directStateCentralPlatforms,
-      ...serverData.selectionway,
-      ...serverData.pw,
-      ...serverData.parmar,
-      ...serverData.vidyagram,
-      ...serverData.nexttoppers,
-      ...serverData.futurekul,
-      ...serverData.careerwill
-    ];
+    items=getPairedStateCentralItems();
   }
-  else if(key==="ssc")items=[...serverData.math,...serverData.reasoning,...serverData.english,...serverData.parmar,...serverData.mocks];
-  else if(key==="railway")items=[...serverData.math,...serverData.reasoning,...serverData.science,...serverData.english,...serverData.mocks];
-  else if(key==="subjects")items=[...serverData.math,...serverData.reasoning,...serverData.parmar,...serverData.science,...serverData.english];
-  else if(key==="saved")items=allResources().filter(x=>savedIds.includes(x.id));
-  else items=serverData[key]||[];
+  else if(key==="upsc"){
+    items=serverData.upsc||[];
+    singleCol=true;
+  }
+  else if(key==="subjects"){
+    items=[...serverData.math,...serverData.reasoning,...serverData.parmar,...serverData.science,...serverData.english];
+  }
+  else if(key==="saved"){
+    items=allResources().filter(x=>savedIds.includes(x.id));
+  }
+  else{
+    items=serverData[key]||[];
+  }
 
   document.getElementById("detailNote").textContent=categoryNotes[key]||"✦ अपनी जरूरत का resource चुनें।";
-  renderResources(items,"detailList");
+  renderResources(items,"detailList",{singleCol});
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
